@@ -4,74 +4,222 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Registration System</title>
+    <title>Student Management System</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>Student Registration System</h1>
-        <p>Register your student information</p>
+    <header class="main-header">
+        <div class="brand">
+            <div class="brand-icon">🎓</div>
+            <div>
+                <h1>Student Management System</h1>
+                <p>University Student Registration Portal</p>
+            </div>
+        </div>
     </header>
 
-    <main>
-        <section class="card">
-            <h2>Student Registration</h2>
+    <main class="container">
+
+        <!-- STUDENT REGISTRATION -->
+        <section class="panel" id="registrationSection">
+            <div class="section-heading">
+                <span class="heading-icon">📝</span>
+                <div>
+                    <h2>Student Registration</h2>
+                    <p>Enter your information to register.</p>
+                </div>
+            </div>
 
             <form id="registrationForm">
-                <label for="full_name">Full Name</label>
-                <input type="text" id="full_name"
-                    placeholder="Enter your full name" required>
 
-                <label for="email">Email Address</label>
-                <input type="email" id="email"
-                    placeholder="Enter your email" required>
+                <div class="form-group">
+                    <label for="full_name">Full Name</label>
+                    <input
+                        type="text"
+                        id="full_name"
+                        placeholder="Enter your full name"
+                        minlength="2"
+                        maxlength="100"
+                        required
+                    >
+                </div>
 
-                <label for="department">Department</label>
-                <select id="department" required>
-                    <option value="">Select Department</option>
-                    <option>Software Engineering</option>
-                    <option>Computer Science</option>
-                    <option>Information Technology</option>
-                    <option>Electrical Engineering</option>
-                </select>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="example@email.com"
+                        required
+                    >
+                </div>
 
-                <button type="submit">Register Student</button>
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <select id="department" required>
+                        <option value="">Select your department</option>
+                        <option value="Software Engineering">Software Engineering</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Information Technology">Information Technology</option>
+                        <option value="Electrical Engineering">Electrical Engineering</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="primary-button" id="registerButton">
+                    Register Student
+                </button>
+
+                <p id="message" class="message" role="status" aria-live="polite"></p>
             </form>
-
-            <p id="message"></p>
         </section>
 
-        <section class="card">
-            <h2>Admin Login</h2>
+        <!-- ADMIN LOGIN -->
+        <section class="panel" id="loginSection">
+            <div class="section-heading">
+                <span class="heading-icon">🔐</span>
+                <div>
+                    <h2>Admin Login</h2>
+                    <p>Authorized administrators only.</p>
+                </div>
+            </div>
 
             <form id="loginForm">
-                <label for="adminEmail">Admin Email</label>
-                <input type="email" id="adminEmail"
-                    placeholder="Admin email" required>
 
-                <label for="adminPassword">Password</label>
-                <input type="password" id="adminPassword"
-                    placeholder="Password" required>
+                <div class="form-group">
+                    <label for="adminEmail">Admin Email</label>
+                    <input
+                        type="email"
+                        id="adminEmail"
+                        placeholder="Enter admin email"
+                        required
+                    >
+                </div>
 
-                <button type="submit">Login</button>
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input
+                        type="password"
+                        id="adminPassword"
+                        placeholder="Enter password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="primary-button" id="loginButton">
+                    Login to Dashboard
+                </button>
+
+                <p id="loginMessage" class="message" role="status" aria-live="polite"></p>
             </form>
         </section>
 
-        <section id="dashboard" class="card" hidden>
-            <h2>Admin Dashboard</h2>
+        <!-- ADMIN DASHBOARD -->
+        <section id="dashboard" hidden>
 
-            <button id="logoutButton">Logout</button>
+            <div class="dashboard-top">
+                <div>
+                    <span class="eyebrow">ADMINISTRATION</span>
+                    <h2>Admin Dashboard</h2>
+                    <p>Manage and organize registered students.</p>
+                </div>
 
-            <input type="search" id="searchInput"
-                placeholder="Search students">
+                <button id="logoutButton" class="logout-button">
+                    Logout
+                </button>
+            </div>
 
-            <div id="studentList"></div>
+            <!-- STATISTICS -->
+            <div class="statistics-grid">
+
+                <div class="stat-card total-card">
+                    <div class="stat-icon">👥</div>
+                    <div>
+                        <p>Total Students</p>
+                        <h3 id="totalStudents">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💻</div>
+                    <div>
+                        <p>Software Engineering</p>
+                        <h3 id="softwareCount">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🖥️</div>
+                    <div>
+                        <p>Computer Science</p>
+                        <h3 id="computerCount">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🌐</div>
+                    <div>
+                        <p>Information Technology</p>
+                        <h3 id="itCount">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div>
+                        <p>Electrical Engineering</p>
+                        <h3 id="electricalCount">0</h3>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SEARCH AND FILTER -->
+            <div class="panel management-panel">
+
+                <div class="management-heading">
+                    <div>
+                        <h2>Student Directory</h2>
+                        <p>Find and manage student information.</p>
+                    </div>
+
+                    <button id="refreshButton" class="refresh-button">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <div class="filter-section">
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search by name or email..."
+                    >
+
+                    <select id="departmentFilter">
+                        <option value="all">All Departments</option>
+                        <option value="Software Engineering">Software Engineering</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Information Technology">Information Technology</option>
+                        <option value="Electrical Engineering">Electrical Engineering</option>
+                    </select>
+
+                </div>
+
+                <p id="resultCount" class="result-count"></p>
+
+                <!-- DEPARTMENT GROUPS -->
+                <div id="studentList"></div>
+
+            </div>
+
         </section>
+
     </main>
 
     <footer>
-        <p>Student Registration System</p>
+        <p>Student Management System © 2026</p>
+        <p>Powered by Supabase</p>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -79,4 +227,3 @@
 
 </body>
 </html>
-
