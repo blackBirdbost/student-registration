@@ -1,6 +1,6 @@
 
 /* =====================================
-   SUPABASE CONNECTION
+   1. SUPABASE CONNECTION
 ===================================== */
 
 const SUPABASE_URL =
@@ -16,101 +16,53 @@ const supabaseClient = window.supabase.createClient(
 
 
 /* =====================================
-   GET HTML ELEMENTS
+   2. HTML ELEMENTS
 ===================================== */
 
-const registrationForm =
-  document.getElementById("registrationForm");
+const registrationForm = document.getElementById("registrationForm");
+const fullNameInput = document.getElementById("fullName");
+const emailInput = document.getElementById("email");
+const gradeSelect = document.getElementById("grade");
+const streamSelect = document.getElementById("stream");
+const streamContainer = document.getElementById("streamContainer");
 
-const fullNameInput =
-  document.getElementById("fullName");
+const registrationMessage = document.getElementById("registrationMessage");
+const registrationError = document.getElementById("registrationError");
+const registerBtn = document.getElementById("registerBtn");
 
-const emailInput =
-  document.getElementById("email");
+const successStudentName = document.getElementById("successStudentName");
+const successGrade = document.getElementById("successGrade");
+const successStream = document.getElementById("successStream");
+const registerAnotherBtn = document.getElementById("registerAnotherBtn");
 
-const gradeSelect =
-  document.getElementById("grade");
+const loginForm = document.getElementById("loginForm");
+const adminEmail = document.getElementById("adminEmail");
+const adminPassword = document.getElementById("adminPassword");
+const loginMessage = document.getElementById("loginMessage");
 
-const streamSelect =
-  document.getElementById("stream");
+const adminLoginSection = document.getElementById("adminLoginSection");
+const dashboardSection = document.getElementById("dashboardSection");
+const logoutBtn = document.getElementById("logoutBtn");
 
-const streamContainer =
-  document.getElementById("streamContainer");
+const studentList = document.getElementById("studentList");
+const searchInput = document.getElementById("searchInput");
+const gradeFilter = document.getElementById("gradeFilter");
+const streamFilter = document.getElementById("streamFilter");
 
-const registrationMessage =
-  document.getElementById("registrationMessage");
-
-const registrationError =
-  document.getElementById("registrationError");
-
-const registerBtn =
-  document.getElementById("registerBtn");
-
-const successStudentName =
-  document.getElementById("successStudentName");
-
-const successGrade =
-  document.getElementById("successGrade");
-
-const successStream =
-  document.getElementById("successStream");
-
-const registerAnotherBtn =
-  document.getElementById("registerAnotherBtn");
-
-const loginForm =
-  document.getElementById("loginForm");
-
-const adminEmail =
-  document.getElementById("adminEmail");
-
-const adminPassword =
-  document.getElementById("adminPassword");
-
-const loginMessage =
-  document.getElementById("loginMessage");
-
-const adminLoginSection =
-  document.getElementById("adminLoginSection");
-
-const dashboardSection =
-  document.getElementById("dashboardSection");
-
-const logoutBtn =
-  document.getElementById("logoutBtn");
-
-const studentList =
-  document.getElementById("studentList");
-
-const searchInput =
-  document.getElementById("searchInput");
-
-const gradeFilter =
-  document.getElementById("gradeFilter");
-
-const streamFilter =
-  document.getElementById("streamFilter");
-
-const totalStudentsCard =
-  document.getElementById("totalStudentsCard");
-
-const refreshBtn =
-  document.getElementById("refreshBtn");
+const totalStudentsCard = document.getElementById("totalStudentsCard");
+const refreshBtn = document.getElementById("refreshBtn");
 
 
 /* =====================================
-   GLOBAL VARIABLES
+   3. GLOBAL VARIABLES
 ===================================== */
 
 let students = [];
-let alphabeticalOrder = false;
 
 
 /* =====================================
-   STUDENT REGISTRATION
+   4. GRADE AND STREAM SELECTION
 ===================================== */
-
-// Show stream selection only for grades 11 and 12
 
 gradeSelect.addEventListener("change", () => {
 
@@ -132,7 +84,9 @@ gradeSelect.addEventListener("change", () => {
 });
 
 
-// Register student
+/* =====================================
+   5. STUDENT REGISTRATION
+===================================== */
 
 registrationForm.addEventListener("submit", async (event) => {
 
@@ -144,8 +98,12 @@ registrationForm.addEventListener("submit", async (event) => {
   const email = emailInput.value.trim();
   const grade = Number(gradeSelect.value);
 
-  const stream =
-    grade >= 11 ? streamSelect.value : null;
+  const stream = grade >= 11
+    ? streamSelect.value
+    : null;
+
+
+  // Validate information
 
   if (!fullName || !email || !grade) {
 
@@ -174,12 +132,18 @@ registrationForm.addEventListener("submit", async (event) => {
 
   }
 
+
   registerBtn.disabled = true;
   registerBtn.textContent = "Registering...";
 
+
   try {
 
-    const { data, error } = await supabaseClient
+    // IMPORTANT:
+    // No .select() here.
+    // Anonymous users only have INSERT permission.
+
+    const { error } = await supabaseClient
       .from("students")
       .insert([
         {
@@ -188,14 +152,14 @@ registrationForm.addEventListener("submit", async (event) => {
           grade: grade,
           stream: stream
         }
-      ])
-      .select();
+      ]);
 
     if (error) {
       throw error;
     }
 
-    // Display successful registration information
+
+    // Display success information
 
     successStudentName.textContent = fullName;
 
@@ -205,6 +169,9 @@ registrationForm.addEventListener("submit", async (event) => {
     successStream.textContent =
       stream ? stream + " Stream" : "";
 
+
+    // Hide form and show success card
+
     registrationForm.classList.add("hidden");
 
     registrationMessage.classList.remove("hidden");
@@ -213,6 +180,7 @@ registrationForm.addEventListener("submit", async (event) => {
       behavior: "smooth",
       block: "center"
     });
+
 
   } catch (error) {
 
@@ -231,7 +199,9 @@ registrationForm.addEventListener("submit", async (event) => {
 });
 
 
-// Register another student
+/* =====================================
+   6. REGISTER ANOTHER STUDENT
+===================================== */
 
 registerAnotherBtn.addEventListener("click", () => {
 
@@ -256,7 +226,7 @@ registerAnotherBtn.addEventListener("click", () => {
 
 
 /* =====================================
-   ADMIN LOGIN
+   7. ADMIN LOGIN
 ===================================== */
 
 loginForm.addEventListener("submit", async (event) => {
@@ -297,7 +267,7 @@ loginForm.addEventListener("submit", async (event) => {
 
 
 /* =====================================
-   SHOW DASHBOARD
+   8. SHOW ADMIN DASHBOARD
 ===================================== */
 
 async function showDashboard() {
@@ -312,7 +282,7 @@ async function showDashboard() {
 
 
 /* =====================================
-   LOGOUT
+   9. ADMIN LOGOUT
 ===================================== */
 
 logoutBtn.addEventListener("click", async () => {
@@ -322,6 +292,7 @@ logoutBtn.addEventListener("click", async () => {
   if (error) {
 
     alert(error.message);
+
     return;
 
   }
@@ -338,7 +309,7 @@ logoutBtn.addEventListener("click", async () => {
 
 
 /* =====================================
-   CHECK EXISTING SESSION
+   10. CHECK ADMIN SESSION
 ===================================== */
 
 async function checkSession() {
@@ -347,8 +318,11 @@ async function checkSession() {
     await supabaseClient.auth.getSession();
 
   if (error) {
+
     console.error(error);
+
     return;
+
   }
 
   if (data.session) {
@@ -363,7 +337,7 @@ checkSession();
 
 
 /* =====================================
-   LOAD STUDENTS FROM DATABASE
+   11. LOAD STUDENTS
 ===================================== */
 
 async function loadStudents() {
@@ -401,7 +375,7 @@ async function loadStudents() {
 
 
 /* =====================================
-   UPDATE DASHBOARD STATISTICS
+   12. UPDATE STATISTICS
 ===================================== */
 
 function updateStatistics() {
@@ -431,7 +405,7 @@ function updateStatistics() {
 
 
 /* =====================================
-   DISPLAY STUDENTS
+   13. DISPLAY STUDENTS
 ===================================== */
 
 function displayStudents() {
@@ -440,11 +414,9 @@ function displayStudents() {
 
   let filteredStudents = [...students];
 
-  // Search by name or email
+  // Search
 
-  const search = searchInput.value
-    .trim()
-    .toLowerCase();
+  const search = searchInput.value.trim().toLowerCase();
 
   if (search) {
 
@@ -459,7 +431,7 @@ function displayStudents() {
   }
 
 
-  // Filter by grade
+  // Grade filter
 
   if (gradeFilter.value) {
 
@@ -472,7 +444,7 @@ function displayStudents() {
   }
 
 
-  // Filter by stream
+  // Stream filter
 
   if (streamFilter.value) {
 
@@ -487,13 +459,11 @@ function displayStudents() {
 
   // Alphabetical order
 
-  filteredStudents.sort((a, b) => {
+  filteredStudents.sort((a, b) =>
 
-    return (a.full_name || "").localeCompare(
-      b.full_name || ""
-    );
+    (a.full_name || "").localeCompare(b.full_name || "")
 
-  });
+  );
 
 
   if (filteredStudents.length === 0) {
@@ -505,6 +475,8 @@ function displayStudents() {
 
   }
 
+
+  // Create student cards
 
   filteredStudents.forEach((student, index) => {
 
@@ -519,18 +491,19 @@ function displayStudents() {
 
     const email = document.createElement("p");
 
-    email.textContent =
-      "Email: " + student.email;
+    email.textContent = "Email: " + student.email;
 
     const grade = document.createElement("p");
 
-    grade.textContent =
-      "Grade: " + student.grade;
+    grade.textContent = "Grade: " + student.grade;
 
     const stream = document.createElement("p");
 
     stream.textContent =
       "Stream: " + (student.stream || "Not applicable");
+
+
+    // Action buttons
 
     const actions = document.createElement("div");
 
@@ -586,15 +559,15 @@ function displayStudents() {
 
 
 /* =====================================
-   TOTAL CARD: SHOW ALL A-Z
+   14. TOTAL STUDENTS: A-Z
 ===================================== */
 
 totalStudentsCard.addEventListener("click", () => {
 
-  alphabeticalOrder = true;
-
   searchInput.value = "";
+
   gradeFilter.value = "";
+
   streamFilter.value = "";
 
   document.getElementById("listHeading").textContent =
@@ -612,7 +585,7 @@ totalStudentsCard.addEventListener("click", () => {
 
 
 /* =====================================
-   SEARCH AND FILTER EVENTS
+   15. SEARCH AND FILTER
 ===================================== */
 
 searchInput.addEventListener("input", displayStudents);
@@ -623,7 +596,7 @@ streamFilter.addEventListener("change", displayStudents);
 
 
 /* =====================================
-   REFRESH STUDENTS
+   16. REFRESH
 ===================================== */
 
 refreshBtn.addEventListener("click", async () => {
@@ -634,7 +607,7 @@ refreshBtn.addEventListener("click", async () => {
 
 
 /* =====================================
-   EDIT STUDENT
+   17. EDIT STUDENT
 ===================================== */
 
 async function editStudent(student) {
@@ -646,6 +619,7 @@ async function editStudent(student) {
 
   if (newName === null) return;
 
+
   const newEmail = prompt(
     "Enter new email:",
     student.email
@@ -653,12 +627,14 @@ async function editStudent(student) {
 
   if (newEmail === null) return;
 
+
   const newGradeInput = prompt(
     "Enter grade (9, 10, 11 or 12):",
     String(student.grade)
   );
 
   if (newGradeInput === null) return;
+
 
   const newGrade = Number(newGradeInput);
 
@@ -674,6 +650,7 @@ async function editStudent(student) {
 
   }
 
+
   let newStream = null;
 
   if (newGrade === 11 || newGrade === 12) {
@@ -685,7 +662,8 @@ async function editStudent(student) {
 
     if (streamInput === null) return;
 
-    const normalizedStream = streamInput.trim().toLowerCase();
+    const normalizedStream =
+      streamInput.trim().toLowerCase();
 
     if (
       normalizedStream !== "social" &&
@@ -699,7 +677,9 @@ async function editStudent(student) {
     }
 
     newStream =
-      normalizedStream === "social" ? "Social" : "Natural";
+      normalizedStream === "social"
+        ? "Social"
+        : "Natural";
 
   }
 
@@ -707,15 +687,10 @@ async function editStudent(student) {
   const { error } = await supabaseClient
     .from("students")
     .update({
-
       full_name: newName.trim(),
-
       email: newEmail.trim(),
-
       grade: newGrade,
-
       stream: newStream
-
     })
     .eq("id", student.id);
 
@@ -736,7 +711,7 @@ async function editStudent(student) {
 
 
 /* =====================================
-   DELETE STUDENT
+   18. DELETE STUDENT
 ===================================== */
 
 async function deleteStudent(student) {
