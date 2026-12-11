@@ -1,1 +1,82 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Student Registration System</h1>
+        <p>Register your student information</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Student Registration</h2>
+
+            <form id="registrationForm">
+                <label for="full_name">Full Name</label>
+                <input type="text" id="full_name"
+                    placeholder="Enter your full name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email"
+                    placeholder="Enter your email" required>
+
+                <label for="department">Department</label>
+                <select id="department" required>
+                    <option value="">Select Department</option>
+                    <option>Software Engineering</option>
+                    <option>Computer Science</option>
+                    <option>Information Technology</option>
+                    <option>Electrical Engineering</option>
+                </select>
+
+                <button type="submit">Register Student</button>
+            </form>
+
+            <p id="message"></p>
+        </section>
+
+        <section class="card">
+            <h2>Admin Login</h2>
+
+            <form id="loginForm">
+                <label for="adminEmail">Admin Email</label>
+                <input type="email" id="adminEmail"
+                    placeholder="Admin email" required>
+
+                <label for="adminPassword">Password</label>
+                <input type="password" id="adminPassword"
+                    placeholder="Password" required>
+
+                <button type="submit">Login</button>
+            </form>
+        </section>
+
+        <section id="dashboard" class="card" hidden>
+            <h2>Admin Dashboard</h2>
+
+            <button id="logoutButton">Logout</button>
+
+            <input type="search" id="searchInput"
+                placeholder="Search students">
+
+            <div id="studentList"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Student Registration System</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
+
