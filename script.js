@@ -1,229 +1,385 @@
 
-// =====================================
-// SUPABASE CONNECTION
-// =====================================
+/* =====================================
+   SUPABASE CONNECTION
+===================================== */
 
 const SUPABASE_URL =
-    "https://jlmrsnbpavxgugjzjrde.supabase.co";
+  "https://jlmrsnbpavxgugjzjrde.supabase.co";
 
-const SUPABASE_ANON_KEY =
-    "sb_publishable_M1wE0gEnYzCTE-SnFlbU1A_O03aaGxr";
+const SUPABASE_KEY =
+  "sb_publishable_M1wE0gEnYzCTE-SnFlbU1A_O03aaGxr";
 
 const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY
+  SUPABASE_URL,
+  SUPABASE_KEY
 );
 
 
-// =====================================
-// ELEMENTS
-// =====================================
+/* =====================================
+   GET HTML ELEMENTS
+===================================== */
 
-const registrationForm = document.getElementById("registrationForm");
-const registrationMessage = document.getElementById("registrationMessage");
+const registrationForm =
+  document.getElementById("registrationForm");
 
-const gradeSelect = document.getElementById("grade");
-const streamSelect = document.getElementById("stream");
-const streamContainer = document.getElementById("streamContainer");
+const fullNameInput =
+  document.getElementById("fullName");
 
-const loginForm = document.getElementById("loginForm");
-const loginMessage = document.getElementById("loginMessage");
+const emailInput =
+  document.getElementById("email");
 
-const adminLoginSection = document.getElementById("adminLoginSection");
-const dashboardSection = document.getElementById("dashboardSection");
+const gradeSelect =
+  document.getElementById("grade");
 
-const totalStudents = document.getElementById("totalStudents");
-const totalStudentsCard = document.getElementById("totalStudentsCard");
+const streamSelect =
+  document.getElementById("stream");
 
-const searchInput = document.getElementById("searchInput");
-const gradeFilter = document.getElementById("gradeFilter");
-const streamFilter = document.getElementById("streamFilter");
+const streamContainer =
+  document.getElementById("streamContainer");
 
-const studentList = document.getElementById("studentList");
-const listHeading = document.getElementById("listHeading");
+const registrationMessage =
+  document.getElementById("registrationMessage");
 
-const logoutBtn = document.getElementById("logoutBtn");
-const refreshBtn = document.getElementById("refreshBtn");
+const registrationError =
+  document.getElementById("registrationError");
+
+const registerBtn =
+  document.getElementById("registerBtn");
+
+const successStudentName =
+  document.getElementById("successStudentName");
+
+const successGrade =
+  document.getElementById("successGrade");
+
+const successStream =
+  document.getElementById("successStream");
+
+const registerAnotherBtn =
+  document.getElementById("registerAnotherBtn");
+
+const loginForm =
+  document.getElementById("loginForm");
+
+const adminEmail =
+  document.getElementById("adminEmail");
+
+const adminPassword =
+  document.getElementById("adminPassword");
+
+const loginMessage =
+  document.getElementById("loginMessage");
+
+const adminLoginSection =
+  document.getElementById("adminLoginSection");
+
+const dashboardSection =
+  document.getElementById("dashboardSection");
+
+const logoutBtn =
+  document.getElementById("logoutBtn");
+
+const studentList =
+  document.getElementById("studentList");
+
+const searchInput =
+  document.getElementById("searchInput");
+
+const gradeFilter =
+  document.getElementById("gradeFilter");
+
+const streamFilter =
+  document.getElementById("streamFilter");
+
+const totalStudentsCard =
+  document.getElementById("totalStudentsCard");
+
+const refreshBtn =
+  document.getElementById("refreshBtn");
+
+
+/* =====================================
+   GLOBAL VARIABLES
+===================================== */
 
 let students = [];
 let alphabeticalOrder = false;
 
 
-// =====================================
-// STREAM VISIBILITY
-// =====================================
+/* =====================================
+   STUDENT REGISTRATION
+===================================== */
 
-gradeSelect.addEventListener("change", function() {
+// Show stream selection only for grades 11 and 12
 
-    const needsStream =
-        gradeSelect.value === "11" ||
-        gradeSelect.value === "12";
+gradeSelect.addEventListener("change", () => {
 
-    streamContainer.classList.toggle("hidden", !needsStream);
+  const grade = Number(gradeSelect.value);
 
-    streamSelect.required = needsStream;
+  if (grade === 11 || grade === 12) {
 
-    if (!needsStream) {
-        streamSelect.value = "";
-    }
+    streamContainer.classList.remove("hidden");
+    streamSelect.required = true;
 
-});
-
-
-// =====================================
-// STUDENT REGISTRATION
-// =====================================
-
-registrationForm.addEventListener("submit", async function(event) {
-
-    event.preventDefault();
-
-    registrationMessage.textContent = "Registering...";
-
-    const fullName =
-        document.getElementById("fullName").value.trim();
-
-    const email =
-        document.getElementById("email").value.trim();
-
-    const grade = Number(gradeSelect.value);
-
-    const stream = streamSelect.value;
-
-    if (!fullName || !email || ![9, 10, 11, 12].includes(grade)) {
-        registrationMessage.textContent = "Please complete all required fields.";
-        return;
-    }
-
-    if ((grade === 11 || grade === 12) &&
-        !["Social", "Natural"].includes(stream)) {
-
-        registrationMessage.textContent = "Please select your stream.";
-        return;
-    }
-
-    const studentData = {
-        full_name: fullName,
-        email: email,
-        grade: grade,
-        stream: grade >= 11 ? stream : null
-    };
-
-    const { error } = await supabaseClient
-        .from("students")
-        .insert([studentData]);
-
-    if (error) {
-
-        console.error(error);
-
-        registrationMessage.textContent =
-            "Registration failed: " + error.message;
-
-        return;
-    }
-
-    registrationMessage.textContent =
-        "Registration successful!";
-
-    registrationMessage.style.color = "green";
-
-    registrationForm.reset();
+  } else {
 
     streamContainer.classList.add("hidden");
     streamSelect.required = false;
+    streamSelect.value = "";
+
+  }
 
 });
 
 
-// =====================================
-// ADMIN LOGIN
-// =====================================
+// Register student
 
-loginForm.addEventListener("submit", async function(event) {
+registrationForm.addEventListener("submit", async (event) => {
 
-    event.preventDefault();
+  event.preventDefault();
 
-    loginMessage.textContent = "Logging in...";
+  registrationError.textContent = "";
 
-    const email =
-        document.getElementById("adminEmail").value.trim();
+  const fullName = fullNameInput.value.trim();
+  const email = emailInput.value.trim();
+  const grade = Number(gradeSelect.value);
 
-    const password =
-        document.getElementById("adminPassword").value;
+  const stream =
+    grade >= 11 ? streamSelect.value : null;
 
-    const { error } =
-        await supabaseClient.auth.signInWithPassword({
-            email: email,
-            password: password
-        });
+  if (!fullName || !email || !grade) {
+
+    registrationError.textContent =
+      "Please complete all required fields.";
+
+    return;
+
+  }
+
+  if (![9, 10, 11, 12].includes(grade)) {
+
+    registrationError.textContent =
+      "Please select a valid grade.";
+
+    return;
+
+  }
+
+  if (grade >= 11 && !stream) {
+
+    registrationError.textContent =
+      "Please select your stream.";
+
+    return;
+
+  }
+
+  registerBtn.disabled = true;
+  registerBtn.textContent = "Registering...";
+
+  try {
+
+    const { data, error } = await supabaseClient
+      .from("students")
+      .insert([
+        {
+          full_name: fullName,
+          email: email,
+          grade: grade,
+          stream: stream
+        }
+      ])
+      .select();
 
     if (error) {
-
-        loginMessage.textContent = error.message;
-        loginMessage.style.color = "red";
-
-        return;
+      throw error;
     }
+
+    // Display successful registration information
+
+    successStudentName.textContent = fullName;
+
+    successGrade.textContent =
+      "Successfully registered for Grade " + grade;
+
+    successStream.textContent =
+      stream ? stream + " Stream" : "";
+
+    registrationForm.classList.add("hidden");
+
+    registrationMessage.classList.remove("hidden");
+
+    registrationMessage.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+  } catch (error) {
+
+    console.error("Registration error:", error);
+
+    registrationError.textContent =
+      error.message || "Registration failed. Please try again.";
+
+  } finally {
+
+    registerBtn.disabled = false;
+    registerBtn.textContent = "Register Now";
+
+  }
+
+});
+
+
+// Register another student
+
+registerAnotherBtn.addEventListener("click", () => {
+
+  registrationForm.reset();
+
+  registrationForm.classList.remove("hidden");
+
+  registrationMessage.classList.add("hidden");
+
+  streamContainer.classList.add("hidden");
+
+  streamSelect.required = false;
+
+  registrationError.textContent = "";
+
+  registrationForm.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+});
+
+
+/* =====================================
+   ADMIN LOGIN
+===================================== */
+
+loginForm.addEventListener("submit", async (event) => {
+
+  event.preventDefault();
+
+  loginMessage.textContent = "Logging in...";
+
+  const email = adminEmail.value.trim();
+  const password = adminPassword.value;
+
+  try {
+
+    const { error } = await supabaseClient.auth
+      .signInWithPassword({
+        email: email,
+        password: password
+      });
+
+    if (error) {
+      throw error;
+    }
+
+    loginMessage.textContent = "";
 
     loginForm.reset();
 
-    await checkSession();
+    await showDashboard();
+
+  } catch (error) {
+
+    loginMessage.textContent =
+      error.message || "Login failed.";
+
+  }
 
 });
 
 
-// =====================================
-// SESSION
-// =====================================
+/* =====================================
+   SHOW DASHBOARD
+===================================== */
 
-async function checkSession() {
+async function showDashboard() {
 
-    const { data, error } =
-        await supabaseClient.auth.getSession();
+  adminLoginSection.classList.add("hidden");
 
-    if (error) {
-        console.error(error);
-        return;
-    }
+  dashboardSection.classList.remove("hidden");
 
-    if (data.session) {
-
-        adminLoginSection.classList.add("hidden");
-        dashboardSection.classList.remove("hidden");
-
-        await loadStudents();
-
-    } else {
-
-        dashboardSection.classList.add("hidden");
-        adminLoginSection.classList.remove("hidden");
-
-    }
+  await loadStudents();
 
 }
 
 
-// =====================================
-// LOAD STUDENTS
-// =====================================
+/* =====================================
+   LOGOUT
+===================================== */
+
+logoutBtn.addEventListener("click", async () => {
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+
+    alert(error.message);
+    return;
+
+  }
+
+  dashboardSection.classList.add("hidden");
+
+  adminLoginSection.classList.remove("hidden");
+
+  studentList.innerHTML = "";
+
+  students = [];
+
+});
+
+
+/* =====================================
+   CHECK EXISTING SESSION
+===================================== */
+
+async function checkSession() {
+
+  const { data, error } =
+    await supabaseClient.auth.getSession();
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  if (data.session) {
+
+    await showDashboard();
+
+  }
+
+}
+
+checkSession();
+
+
+/* =====================================
+   LOAD STUDENTS FROM DATABASE
+===================================== */
 
 async function loadStudents() {
 
-    studentList.textContent = "Loading students...";
+  studentList.innerHTML =
+    '<p class="empty-message">Loading students...</p>';
+
+  try {
 
     const { data, error } = await supabaseClient
-        .from("students")
-        .select("*");
+      .from("students")
+      .select("*")
+      .order("full_name", { ascending: true });
 
     if (error) {
-
-        studentList.textContent =
-            "Loading failed: " + error.message;
-
-        console.error(error);
-
-        return;
+      throw error;
     }
 
     students = data || [];
@@ -232,176 +388,232 @@ async function loadStudents() {
 
     displayStudents();
 
+  } catch (error) {
+
+    console.error("Loading error:", error);
+
+    studentList.textContent =
+      "Could not load students: " + error.message;
+
+  }
+
 }
 
 
-// =====================================
-// STATISTICS
-// =====================================
+/* =====================================
+   UPDATE DASHBOARD STATISTICS
+===================================== */
 
 function updateStatistics() {
 
-    totalStudents.textContent = students.length;
+  document.getElementById("totalStudents").textContent =
+    students.length;
 
-    document.getElementById("grade9Count").textContent =
-        students.filter(s => Number(s.grade) === 9).length;
+  document.getElementById("grade9Count").textContent =
+    students.filter(s => Number(s.grade) === 9).length;
 
-    document.getElementById("grade10Count").textContent =
-        students.filter(s => Number(s.grade) === 10).length;
+  document.getElementById("grade10Count").textContent =
+    students.filter(s => Number(s.grade) === 10).length;
 
-    document.getElementById("grade11Count").textContent =
-        students.filter(s => Number(s.grade) === 11).length;
+  document.getElementById("grade11Count").textContent =
+    students.filter(s => Number(s.grade) === 11).length;
 
-    document.getElementById("grade12Count").textContent =
-        students.filter(s => Number(s.grade) === 12).length;
+  document.getElementById("grade12Count").textContent =
+    students.filter(s => Number(s.grade) === 12).length;
 
-    document.getElementById("socialCount").textContent =
-        students.filter(s => s.stream === "Social").length;
+  document.getElementById("socialCount").textContent =
+    students.filter(s => s.stream === "Social").length;
 
-    document.getElementById("naturalCount").textContent =
-        students.filter(s => s.stream === "Natural").length;
+  document.getElementById("naturalCount").textContent =
+    students.filter(s => s.stream === "Natural").length;
 
 }
 
 
-// =====================================
-// DISPLAY STUDENTS
-// =====================================
+/* =====================================
+   DISPLAY STUDENTS
+===================================== */
 
 function displayStudents() {
 
-    const search = searchInput.value.toLowerCase().trim();
+  studentList.innerHTML = "";
 
-    const selectedGrade = gradeFilter.value;
+  let filteredStudents = [...students];
 
-    const selectedStream = streamFilter.value;
+  // Search by name or email
 
-    let filtered = students.filter(student => {
+  const search = searchInput.value
+    .trim()
+    .toLowerCase();
 
-        const matchesSearch =
-            (student.full_name || "").toLowerCase().includes(search) ||
-            (student.email || "").toLowerCase().includes(search) ||
-            String(student.id).includes(search);
+  if (search) {
 
-        const matchesGrade =
-            !selectedGrade ||
-            String(student.grade) === selectedGrade;
+    filteredStudents = filteredStudents.filter(student =>
 
-        const matchesStream =
-            !selectedStream ||
-            student.stream === selectedStream;
+      (student.full_name || "").toLowerCase().includes(search) ||
 
-        return matchesSearch && matchesGrade && matchesStream;
+      (student.email || "").toLowerCase().includes(search)
+
+    );
+
+  }
+
+
+  // Filter by grade
+
+  if (gradeFilter.value) {
+
+    filteredStudents = filteredStudents.filter(student =>
+
+      String(student.grade) === gradeFilter.value
+
+    );
+
+  }
+
+
+  // Filter by stream
+
+  if (streamFilter.value) {
+
+    filteredStudents = filteredStudents.filter(student =>
+
+      student.stream === streamFilter.value
+
+    );
+
+  }
+
+
+  // Alphabetical order
+
+  filteredStudents.sort((a, b) => {
+
+    return (a.full_name || "").localeCompare(
+      b.full_name || ""
+    );
+
+  });
+
+
+  if (filteredStudents.length === 0) {
+
+    studentList.innerHTML =
+      '<p class="empty-message">No students found.</p>';
+
+    return;
+
+  }
+
+
+  filteredStudents.forEach((student, index) => {
+
+    const item = document.createElement("div");
+
+    item.className = "student-item";
+
+    const name = document.createElement("h3");
+
+    name.textContent =
+      (index + 1) + ". " + student.full_name;
+
+    const email = document.createElement("p");
+
+    email.textContent =
+      "Email: " + student.email;
+
+    const grade = document.createElement("p");
+
+    grade.textContent =
+      "Grade: " + student.grade;
+
+    const stream = document.createElement("p");
+
+    stream.textContent =
+      "Stream: " + (student.stream || "Not applicable");
+
+    const actions = document.createElement("div");
+
+    actions.className = "student-actions";
+
+
+    const editButton = document.createElement("button");
+
+    editButton.textContent = "Edit";
+
+    editButton.className = "edit-btn";
+
+    editButton.addEventListener("click", () => {
+
+      editStudent(student);
 
     });
 
-    if (alphabeticalOrder) {
 
-        filtered.sort((a, b) =>
-            (a.full_name || "").localeCompare(
-                b.full_name || "",
-                undefined,
-                { sensitivity: "base" }
-            )
-        );
+    const deleteButton = document.createElement("button");
 
-    }
+    deleteButton.textContent = "Delete";
 
-    listHeading.textContent = alphabeticalOrder
-        ? "All Students - Alphabetical Order A-Z"
-        : "Registered Students";
+    deleteButton.className = "delete-btn";
 
-    studentList.replaceChildren();
+    deleteButton.addEventListener("click", () => {
 
-    if (filtered.length === 0) {
-
-        const message = document.createElement("p");
-
-        message.className = "empty-message";
-        message.textContent = "No students found.";
-
-        studentList.appendChild(message);
-
-        return;
-    }
-
-    filtered.forEach(student => {
-
-        const card = document.createElement("div");
-        card.className = "student-card";
-
-        const title = document.createElement("h3");
-        title.textContent = student.full_name;
-
-        const details = [
-            "Student ID: " + student.id,
-            "Email: " + (student.email || "Not available"),
-            "Grade: " + (student.grade ? "Grade " + student.grade : "Not assigned"),
-            "Stream: " + (student.stream || "Not applicable"),
-            "Registered: " + new Date(student.created_at).toLocaleDateString()
-        ];
-
-        card.appendChild(title);
-
-        details.forEach(detail => {
-
-            const p = document.createElement("p");
-            p.textContent = detail;
-            card.appendChild(p);
-
-        });
-
-        const actions = document.createElement("div");
-        actions.className = "student-actions";
-
-        const edit = document.createElement("button");
-        edit.className = "edit-btn";
-        edit.textContent = "Edit";
-        edit.addEventListener("click", () => editStudent(student.id));
-
-        const remove = document.createElement("button");
-        remove.className = "delete-btn";
-        remove.textContent = "Delete";
-        remove.addEventListener("click", () => deleteStudent(student.id));
-
-        actions.append(edit, remove);
-
-        card.appendChild(actions);
-
-        studentList.appendChild(card);
+      deleteStudent(student);
 
     });
+
+
+    actions.appendChild(editButton);
+
+    actions.appendChild(deleteButton);
+
+
+    item.appendChild(name);
+
+    item.appendChild(email);
+
+    item.appendChild(grade);
+
+    item.appendChild(stream);
+
+    item.appendChild(actions);
+
+    studentList.appendChild(item);
+
+  });
 
 }
 
 
-// =====================================
-// TOTAL STUDENTS A-Z
-// =====================================
+/* =====================================
+   TOTAL CARD: SHOW ALL A-Z
+===================================== */
 
-function showAllStudents() {
+totalStudentsCard.addEventListener("click", () => {
 
-    alphabeticalOrder = true;
+  alphabeticalOrder = true;
 
-    searchInput.value = "";
-    gradeFilter.value = "";
-    streamFilter.value = "";
+  searchInput.value = "";
+  gradeFilter.value = "";
+  streamFilter.value = "";
 
-    displayStudents();
+  document.getElementById("listHeading").textContent =
+    "All Students (A–Z)";
 
-    studentList.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
+  displayStudents();
+
+  document.querySelector(".student-management")
+    .scrollIntoView({
+      behavior: "smooth",
+      block: "start"
     });
 
-}
-
-totalStudentsCard.addEventListener("click", showAllStudents);
+});
 
 
-// =====================================
-// SEARCH AND FILTER
-// =====================================
+/* =====================================
+   SEARCH AND FILTER EVENTS
+===================================== */
 
 searchInput.addEventListener("input", displayStudents);
 
@@ -410,151 +622,149 @@ gradeFilter.addEventListener("change", displayStudents);
 streamFilter.addEventListener("change", displayStudents);
 
 
-// =====================================
-// EDIT STUDENT
-// =====================================
+/* =====================================
+   REFRESH STUDENTS
+===================================== */
 
-async function editStudent(id) {
+refreshBtn.addEventListener("click", async () => {
 
-    const student = students.find(s => String(s.id) === String(id));
-
-    if (!student) return;
-
-    const name = prompt("Student full name:", student.full_name);
-
-    if (name === null) return;
-
-    const email = prompt("Student email:", student.email);
-
-    if (email === null) return;
-
-    const grade = prompt(
-        "Enter grade (9, 10, 11, or 12):",
-        student.grade
-    );
-
-    if (grade === null) return;
-
-    const gradeNumber = Number(grade);
-
-    if (![9, 10, 11, 12].includes(gradeNumber)) {
-        alert("Invalid grade.");
-        return;
-    }
-
-    let stream = null;
-
-    if (gradeNumber === 11 || gradeNumber === 12) {
-
-        stream = prompt(
-            "Enter stream: Social or Natural",
-            student.stream || ""
-        );
-
-        if (stream === null) return;
-
-        stream = stream.trim();
-
-        if (!["Social", "Natural"].includes(stream)) {
-            alert("Invalid stream.");
-            return;
-        }
-
-    }
-
-    if (!name.trim() || !email.trim()) {
-        alert("Name and email are required.");
-        return;
-    }
-
-    const { error } = await supabaseClient
-        .from("students")
-        .update({
-            full_name: name.trim(),
-            email: email.trim(),
-            grade: gradeNumber,
-            stream: stream
-        })
-        .eq("id", id);
-
-    if (error) {
-
-        alert("Update failed: " + error.message);
-        return;
-
-    }
-
-    alert("Student updated successfully!");
-
-    await loadStudents();
-
-}
-
-
-// =====================================
-// DELETE STUDENT
-// =====================================
-
-async function deleteStudent(id) {
-
-    if (!confirm("Are you sure you want to delete this student?")) {
-        return;
-    }
-
-    const { error } = await supabaseClient
-        .from("students")
-        .delete()
-        .eq("id", id);
-
-    if (error) {
-
-        alert("Delete failed: " + error.message);
-        return;
-
-    }
-
-    alert("Student deleted successfully!");
-
-    await loadStudents();
-
-}
-
-
-// =====================================
-// REFRESH
-// =====================================
-
-refreshBtn.addEventListener("click", loadStudents);
-
-
-// =====================================
-// LOGOUT
-// =====================================
-
-logoutBtn.addEventListener("click", async function() {
-
-    const { error } = await supabaseClient.auth.signOut();
-
-    if (error) {
-        alert(error.message);
-        return;
-    }
-
-    students = [];
-
-    alphabeticalOrder = false;
-
-    totalStudents.textContent = "0";
-
-    studentList.replaceChildren();
-
-    await checkSession();
+  await loadStudents();
 
 });
 
 
-// =====================================
-// START APPLICATION
-// =====================================
+/* =====================================
+   EDIT STUDENT
+===================================== */
 
-checkSession();
+async function editStudent(student) {
+
+  const newName = prompt(
+    "Enter new student name:",
+    student.full_name
+  );
+
+  if (newName === null) return;
+
+  const newEmail = prompt(
+    "Enter new email:",
+    student.email
+  );
+
+  if (newEmail === null) return;
+
+  const newGradeInput = prompt(
+    "Enter grade (9, 10, 11 or 12):",
+    String(student.grade)
+  );
+
+  if (newGradeInput === null) return;
+
+  const newGrade = Number(newGradeInput);
+
+  if (
+    !newName.trim() ||
+    !newEmail.trim() ||
+    ![9, 10, 11, 12].includes(newGrade)
+  ) {
+
+    alert("Please enter valid student information.");
+
+    return;
+
+  }
+
+  let newStream = null;
+
+  if (newGrade === 11 || newGrade === 12) {
+
+    const streamInput = prompt(
+      "Enter stream: Social or Natural",
+      student.stream || "Social"
+    );
+
+    if (streamInput === null) return;
+
+    const normalizedStream = streamInput.trim().toLowerCase();
+
+    if (
+      normalizedStream !== "social" &&
+      normalizedStream !== "natural"
+    ) {
+
+      alert("Stream must be Social or Natural.");
+
+      return;
+
+    }
+
+    newStream =
+      normalizedStream === "social" ? "Social" : "Natural";
+
+  }
+
+
+  const { error } = await supabaseClient
+    .from("students")
+    .update({
+
+      full_name: newName.trim(),
+
+      email: newEmail.trim(),
+
+      grade: newGrade,
+
+      stream: newStream
+
+    })
+    .eq("id", student.id);
+
+
+  if (error) {
+
+    alert("Update failed: " + error.message);
+
+    return;
+
+  }
+
+  alert("Student updated successfully!");
+
+  await loadStudents();
+
+}
+
+
+/* =====================================
+   DELETE STUDENT
+===================================== */
+
+async function deleteStudent(student) {
+
+  const confirmed = confirm(
+    "Are you sure you want to delete " +
+    student.full_name + "?"
+  );
+
+  if (!confirmed) return;
+
+
+  const { error } = await supabaseClient
+    .from("students")
+    .delete()
+    .eq("id", student.id);
+
+
+  if (error) {
+
+    alert("Delete failed: " + error.message);
+
+    return;
+
+  }
+
+  alert("Student deleted successfully!");
+
+  await loadStudents();
+
+}
