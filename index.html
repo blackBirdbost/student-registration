@@ -4,15 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Dedu Secondary School - Student Registration</title>
-
     <link rel="stylesheet" href="style.css">
-
-    <!-- Supabase JavaScript library -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -21,162 +14,134 @@
             <div class="school-logo">D</div>
             <div>
                 <h1>Dedu Secondary School</h1>
-                <p>Student Registration and Management System</p>
+                <p>Student Registration System</p>
             </div>
         </div>
     </header>
 
     <main class="container">
 
-        <!-- Student Registration -->
-        <section class="panel" id="registrationSection">
-            <div class="section-heading">
-                <h2>Student Registration</h2>
-                <p>Register your student information below.</p>
-            </div>
+        <!-- STUDENT REGISTRATION -->
+        <section class="panel">
+            <h2>Student Registration</h2>
+            <p class="description">Complete the form to register.</p>
 
             <form id="registrationForm">
 
-                <div class="form-group">
-                    <label for="fullName">Full Name</label>
-                    <input
-                        type="text"
-                        id="fullName"
-                        placeholder="Enter your full name"
-                        required
-                    >
-                </div>
+                <label for="fullName">Full Name</label>
+                <input
+                    type="text"
+                    id="fullName"
+                    placeholder="Enter your full name"
+                    required
+                >
 
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <input
-                        type="email"
-                        id="email"
-                        placeholder="Enter your email"
-                        required
-                    >
-                </div>
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
 
-                <div class="form-group">
-                    <label for="department">Department</label>
-                    <select id="department" required>
-                        <option value="">Select your department</option>
-                        <option value="Software Engineering">Software Engineering</option>
-                        <option value="Computer Science">Computer Science</option>
-                        <option value="Information Technology">Information Technology</option>
-                        <option value="Electrical Engineering">Electrical Engineering</option>
-                    </select>
-                </div>
+                <label for="department">Department</label>
+                <select id="department" required>
+                    <option value="">Select Department</option>
+                    <option value="Software Engineering">Software Engineering</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Electrical Engineering">Electrical Engineering</option>
+                </select>
 
-                <button type="submit" id="registerButton" class="primary-button">
+                <button type="submit" class="primary-btn">
                     Register Student
                 </button>
 
-                <p id="registrationMessage" class="message" aria-live="polite"></p>
+                <p id="registrationMessage" class="message"></p>
             </form>
         </section>
 
-        <!-- Admin Login -->
-        <section class="panel admin-panel" id="loginSection">
-            <div class="section-heading">
-                <h2>Administrator Login</h2>
-                <p>Authorized administrators only.</p>
-            </div>
+
+        <!-- ADMIN LOGIN -->
+        <section class="panel" id="adminLoginSection">
+            <h2>Admin Login</h2>
 
             <form id="loginForm">
 
-                <div class="form-group">
-                    <label for="adminEmail">Admin Email</label>
-                    <input
-                        type="email"
-                        id="adminEmail"
-                        placeholder="Enter admin email"
-                        required
-                    >
-                </div>
+                <label for="adminEmail">Admin Email</label>
+                <input
+                    type="email"
+                    id="adminEmail"
+                    placeholder="Enter admin email"
+                    required
+                >
 
-                <div class="form-group">
-                    <label for="adminPassword">Password</label>
-                    <input
-                        type="password"
-                        id="adminPassword"
-                        placeholder="Enter password"
-                        required
-                    >
-                </div>
+                <label for="adminPassword">Password</label>
+                <input
+                    type="password"
+                    id="adminPassword"
+                    placeholder="Enter password"
+                    required
+                >
 
-                <button type="submit" id="loginButton" class="primary-button">
+                <button type="submit" class="primary-btn">
                     Login
                 </button>
 
-                <p id="loginMessage" class="message" aria-live="polite"></p>
+                <p id="loginMessage" class="message"></p>
             </form>
         </section>
 
-        <!-- Admin Dashboard -->
-        <section id="dashboard" hidden>
+
+        <!-- ADMIN DASHBOARD -->
+        <section id="dashboardSection" class="dashboard hidden">
 
             <div class="dashboard-heading">
                 <div>
                     <h2>Admin Dashboard</h2>
-                    <p>Manage Dedu Secondary School student records.</p>
+                    <p>Manage registered students</p>
                 </div>
 
-                <button id="logoutButton" class="danger-button">
+                <button id="logoutBtn" class="logout-btn">
                     Logout
                 </button>
             </div>
 
-            <!-- Statistics -->
-            <div class="stats-grid">
 
-                <div class="stat-card">
+            <!-- STATISTICS -->
+            <div class="stats-container">
+
+                <div
+                    class="stat-card total-card"
+                    id="totalStudentsCard"
+                    role="button"
+                    tabindex="0"
+                    aria-label="View all students alphabetically"
+                >
                     <h3>Total Students</h3>
                     <p id="totalStudents">0</p>
+                    <small>Touch to view students A–Z →</small>
                 </div>
 
                 <div class="stat-card">
-                    <h3>Software Engineering</h3>
-                    <p id="softwareCount">0</p>
-                </div>
-
-                <div class="stat-card">
-                    <h3>Computer Science</h3>
-                    <p id="computerCount">0</p>
-                </div>
-
-                <div class="stat-card">
-                    <h3>Information Technology</h3>
-                    <p id="itCount">0</p>
-                </div>
-
-                <div class="stat-card">
-                    <h3>Electrical Engineering</h3>
-                    <p id="electricalCount">0</p>
+                    <h3>Departments</h3>
+                    <p id="totalDepartments">4</p>
                 </div>
 
             </div>
 
-            <!-- Student Management -->
-            <div class="panel student-management">
 
-                <div class="management-heading">
-                    <div>
-                        <h2>Registered Students</h2>
-                        <p>View and manage student information.</p>
-                    </div>
+            <!-- STUDENT MANAGEMENT -->
+            <div class="student-management">
 
-                    <button id="refreshButton" class="secondary-button">
-                        Refresh
-                    </button>
-                </div>
+                <h2>Registered Students</h2>
 
                 <div class="filters">
 
                     <input
                         type="search"
                         id="searchInput"
-                        placeholder="Search by name or email..."
+                        placeholder="Search student..."
                     >
 
                     <select id="departmentFilter">
@@ -189,23 +154,33 @@
 
                 </div>
 
-                <p id="resultCount" class="result-count">0 students found</p>
+                <p id="listHeading" class="list-heading">
+                    Student List
+                </p>
 
-                <div id="studentList" class="student-list">
-                    <p class="empty-message">Loading student records...</p>
-                </div>
+                <div id="studentList" class="student-list"></div>
 
-                <p id="dashboardMessage" class="message" aria-live="polite"></p>
+                <button id="refreshBtn" class="secondary-btn">
+                    Refresh Students
+                </button>
 
             </div>
+
         </section>
 
     </main>
 
+
     <footer>
-        <p>Dedu Secondary School © 2026</p>
-        <p>Student Registration and Management System</p>
+        <p>© 2026 Dedu Secondary School. All Rights Reserved.</p>
     </footer>
+
+
+    <!-- Supabase JavaScript Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Your JavaScript -->
+    <script src="script.js"></script>
 
 </body>
 </html>
