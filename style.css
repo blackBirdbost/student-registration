@@ -15,37 +15,12 @@ body {
 .main-header {
     background: #123c2b;
     color: white;
-    padding: 20px;
+    text-align: center;
+    padding: 25px;
 }
 
-.brand {
-    max-width: 1100px;
-    margin: auto;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.school-logo {
-    width: 50px;
-    height: 50px;
-    background: white;
-    color: #123c2b;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 27px;
-    font-weight: bold;
-}
-
-.brand h1 {
-    font-size: 23px;
-}
-
-.brand p {
-    font-size: 13px;
-    opacity: 0.85;
+.main-header h1 {
+    font-size: 25px;
 }
 
 .container {
@@ -54,7 +29,7 @@ body {
     padding: 0 15px;
 }
 
-.panel {
+.panel, .dashboard {
     background: white;
     padding: 25px;
     margin-bottom: 25px;
@@ -62,14 +37,9 @@ body {
     box-shadow: 0 3px 15px rgba(0,0,0,0.06);
 }
 
-.panel h2 {
+h2 {
     color: #123c2b;
-    margin-bottom: 8px;
-}
-
-.description {
-    color: #777;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 label {
@@ -79,8 +49,7 @@ label {
     font-weight: bold;
 }
 
-input,
-select {
+input, select {
     width: 100%;
     padding: 13px;
     border: 1px solid #ccc;
@@ -89,42 +58,20 @@ select {
     background: white;
 }
 
-input:focus,
-select:focus {
-    outline: 2px solid #238052;
-    border-color: #238052;
-}
-
 button {
     border: none;
     cursor: pointer;
     border-radius: 7px;
+    padding: 13px 18px;
     font-size: 15px;
-    padding: 12px 18px;
 }
 
-.primary-btn {
+form button {
     width: 100%;
     margin-top: 20px;
     background: #176b43;
     color: white;
     font-weight: bold;
-}
-
-.primary-btn:hover {
-    background: #105332;
-}
-
-.message {
-    margin-top: 12px;
-    font-size: 14px;
-}
-
-.dashboard {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
 }
 
 .hidden {
@@ -135,39 +82,30 @@ button {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 15px;
     margin-bottom: 25px;
 }
 
-.dashboard-heading h2 {
-    color: #123c2b;
-}
-
-.dashboard-heading p {
-    color: #777;
-}
-
-.logout-btn {
+.logout-btn, .delete-btn {
     background: #b83232;
     color: white;
 }
 
 .stats-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
     margin-bottom: 30px;
 }
 
 .stat-card {
-    padding: 22px;
     background: #f0f7f3;
     border-left: 5px solid #176b43;
+    padding: 20px;
     border-radius: 9px;
 }
 
 .stat-card h3 {
-    font-size: 15px;
+    font-size: 14px;
     color: #555;
 }
 
@@ -179,48 +117,27 @@ button {
 
 .total-card {
     cursor: pointer;
-    transition: 0.25s ease;
 }
 
 .total-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 7px 20px rgba(0,0,0,0.12);
-    border-left-color: #16834a;
-}
-
-.total-card:focus-visible {
-    outline: 3px solid #2563a6;
-    outline-offset: 3px;
+    transform: translateY(-3px);
 }
 
 .total-card small {
-    display: block;
     color: #15549a;
-    font-size: 12px;
-    margin-top: 8px;
-}
-
-.student-management h2 {
-    color: #123c2b;
-    margin-bottom: 18px;
 }
 
 .filters {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: 2fr 1fr 1fr;
     gap: 12px;
-    margin-bottom: 15px;
-}
-
-.list-heading {
-    color: #176b43;
-    font-weight: bold;
-    margin: 15px 0;
+    margin: 20px 0;
 }
 
 .student-list {
     display: grid;
     gap: 15px;
+    margin-top: 15px;
 }
 
 .student-card {
@@ -237,7 +154,6 @@ button {
 
 .student-card p {
     margin: 5px 0;
-    font-size: 14px;
     overflow-wrap: anywhere;
 }
 
@@ -263,46 +179,29 @@ button {
     margin-top: 20px;
 }
 
-.secondary-btn:hover {
-    background: #d6e5db;
-}
-
 .empty-message {
-    padding: 20px;
     text-align: center;
+    padding: 20px;
     color: #777;
-    background: #f8faf9;
-    border-radius: 8px;
 }
 
 footer {
-    text-align: center;
-    padding: 20px;
     background: #123c2b;
     color: white;
-    font-size: 13px;
-    margin-top: 35px;
+    text-align: center;
+    padding: 20px;
 }
 
-@media (max-width: 600px) {
-    .brand h1 {
-        font-size: 18px;
-    }
-
-    .dashboard-heading {
-        align-items: flex-start;
-    }
-
+@media(max-width: 600px) {
     .filters {
         grid-template-columns: 1fr;
     }
 
-    .student-actions button {
-        flex: 1;
+    .container {
+        margin: 15px auto;
     }
 
-    .panel,
-    .dashboard {
+    .panel, .dashboard {
         padding: 18px;
     }
 }
