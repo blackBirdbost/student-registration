@@ -4,183 +4,169 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dedu Secondary School - Student Registration</title>
+    <title>Dedu Secondary School</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header class="main-header">
-        <div class="brand">
-            <div class="school-logo">D</div>
-            <div>
-                <h1>Dedu Secondary School</h1>
-                <p>Student Registration System</p>
+<header class="main-header">
+    <h1>Dedu Secondary School</h1>
+    <p>Student Registration System</p>
+</header>
+
+<main class="container">
+
+    <section class="panel">
+        <h2>Student Registration</h2>
+
+        <form id="registrationForm">
+
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required>
+
+            <label for="grade">Select Grade</label>
+            <select id="grade" required>
+                <option value="">Choose Grade</option>
+                <option value="9">Grade 9</option>
+                <option value="10">Grade 10</option>
+                <option value="11">Grade 11</option>
+                <option value="12">Grade 12</option>
+            </select>
+
+            <div id="streamContainer" class="hidden">
+                <label for="stream">Select Stream</label>
+                <select id="stream">
+                    <option value="">Choose Stream</option>
+                    <option value="Social">Social Stream</option>
+                    <option value="Natural">Natural Stream</option>
+                </select>
             </div>
+
+            <button type="submit">Register Student</button>
+
+            <p id="registrationMessage"></p>
+
+        </form>
+    </section>
+
+
+    <section class="panel" id="adminLoginSection">
+        <h2>Admin Login</h2>
+
+        <form id="loginForm">
+
+            <label for="adminEmail">Admin Email</label>
+            <input type="email" id="adminEmail" required>
+
+            <label for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" required>
+
+            <button type="submit">Login</button>
+
+            <p id="loginMessage"></p>
+
+        </form>
+    </section>
+
+
+    <section id="dashboardSection" class="dashboard hidden">
+
+        <div class="dashboard-heading">
+            <h2>Admin Dashboard</h2>
+            <button id="logoutBtn" class="logout-btn">Logout</button>
         </div>
-    </header>
 
-    <main class="container">
+        <div class="stats-container">
 
-        <!-- STUDENT REGISTRATION -->
-        <section class="panel">
-            <h2>Student Registration</h2>
-            <p class="description">Complete the form to register.</p>
+            <div class="stat-card total-card" id="totalStudentsCard">
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+                <small>Touch to view all students A–Z</small>
+            </div>
 
-            <form id="registrationForm">
+            <div class="stat-card">
+                <h3>Grade 9</h3>
+                <p id="grade9Count">0</p>
+            </div>
 
-                <label for="fullName">Full Name</label>
+            <div class="stat-card">
+                <h3>Grade 10</h3>
+                <p id="grade10Count">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Grade 11</h3>
+                <p id="grade11Count">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Grade 12</h3>
+                <p id="grade12Count">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Social Stream</h3>
+                <p id="socialCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Natural Stream</h3>
+                <p id="naturalCount">0</p>
+            </div>
+
+        </div>
+
+
+        <div class="student-management">
+
+            <h2>Registered Students</h2>
+
+            <div class="filters">
+
                 <input
-                    type="text"
-                    id="fullName"
-                    placeholder="Enter your full name"
-                    required
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search students..."
                 >
 
-                <label for="email">Email Address</label>
-                <input
-                    type="email"
-                    id="email"
-                    placeholder="Enter your email"
-                    required
-                >
-
-                <label for="department">Department</label>
-                <select id="department" required>
-                    <option value="">Select Department</option>
-                    <option value="Software Engineering">Software Engineering</option>
-                    <option value="Computer Science">Computer Science</option>
-                    <option value="Information Technology">Information Technology</option>
-                    <option value="Electrical Engineering">Electrical Engineering</option>
+                <select id="gradeFilter">
+                    <option value="">All Grades</option>
+                    <option value="9">Grade 9</option>
+                    <option value="10">Grade 10</option>
+                    <option value="11">Grade 11</option>
+                    <option value="12">Grade 12</option>
                 </select>
 
-                <button type="submit" class="primary-btn">
-                    Register Student
-                </button>
-
-                <p id="registrationMessage" class="message"></p>
-            </form>
-        </section>
-
-
-        <!-- ADMIN LOGIN -->
-        <section class="panel" id="adminLoginSection">
-            <h2>Admin Login</h2>
-
-            <form id="loginForm">
-
-                <label for="adminEmail">Admin Email</label>
-                <input
-                    type="email"
-                    id="adminEmail"
-                    placeholder="Enter admin email"
-                    required
-                >
-
-                <label for="adminPassword">Password</label>
-                <input
-                    type="password"
-                    id="adminPassword"
-                    placeholder="Enter password"
-                    required
-                >
-
-                <button type="submit" class="primary-btn">
-                    Login
-                </button>
-
-                <p id="loginMessage" class="message"></p>
-            </form>
-        </section>
-
-
-        <!-- ADMIN DASHBOARD -->
-        <section id="dashboardSection" class="dashboard hidden">
-
-            <div class="dashboard-heading">
-                <div>
-                    <h2>Admin Dashboard</h2>
-                    <p>Manage registered students</p>
-                </div>
-
-                <button id="logoutBtn" class="logout-btn">
-                    Logout
-                </button>
-            </div>
-
-
-            <!-- STATISTICS -->
-            <div class="stats-container">
-
-                <div
-                    class="stat-card total-card"
-                    id="totalStudentsCard"
-                    role="button"
-                    tabindex="0"
-                    aria-label="View all students alphabetically"
-                >
-                    <h3>Total Students</h3>
-                    <p id="totalStudents">0</p>
-                    <small>Touch to view students A–Z →</small>
-                </div>
-
-                <div class="stat-card">
-                    <h3>Departments</h3>
-                    <p id="totalDepartments">4</p>
-                </div>
+                <select id="streamFilter">
+                    <option value="">All Streams</option>
+                    <option value="Social">Social</option>
+                    <option value="Natural">Natural</option>
+                </select>
 
             </div>
 
+            <p id="listHeading">Student List</p>
+            <div id="studentList" class="student-list"></div>
 
-            <!-- STUDENT MANAGEMENT -->
-            <div class="student-management">
+            <button id="refreshBtn" class="secondary-btn">
+                Refresh Students
+            </button>
 
-                <h2>Registered Students</h2>
+        </div>
 
-                <div class="filters">
+    </section>
 
-                    <input
-                        type="search"
-                        id="searchInput"
-                        placeholder="Search student..."
-                    >
+</main>
 
-                    <select id="departmentFilter">
-                        <option value="">All Departments</option>
-                        <option value="Software Engineering">Software Engineering</option>
-                        <option value="Computer Science">Computer Science</option>
-                        <option value="Information Technology">Information Technology</option>
-                        <option value="Electrical Engineering">Electrical Engineering</option>
-                    </select>
+<footer>
+    © 2026 Dedu Secondary School. All Rights Reserved.
+</footer>
 
-                </div>
-
-                <p id="listHeading" class="list-heading">
-                    Student List
-                </p>
-
-                <div id="studentList" class="student-list"></div>
-
-                <button id="refreshBtn" class="secondary-btn">
-                    Refresh Students
-                </button>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <footer>
-        <p>© 2026 Dedu Secondary School. All Rights Reserved.</p>
-    </footer>
-
-
-    <!-- Supabase JavaScript Library -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <!-- Your JavaScript -->
-    <script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
 
 </body>
 </html>
