@@ -1,7 +1,7 @@
 
-// =====================================
-// 1. SUPABASE CONFIGURATION
-// =====================================
+// ============================================
+// 1. SUPABASE CONNECTION
+// ============================================
 
 const SUPABASE_URL =
     "https://jlmrsnbpavxgugjzjrde.supabase.co";
@@ -14,9 +14,9 @@ const db = window.supabase.createClient(
     SUPABASE_KEY
 );
 
-// =====================================
+// ============================================
 // 2. HTML ELEMENTS
-// =====================================
+// ============================================
 
 const registrationForm =
     document.getElementById("registrationForm");
@@ -24,11 +24,20 @@ const registrationForm =
 const loginForm =
     document.getElementById("loginForm");
 
-const message =
-    document.getElementById("message");
+const registrationSection =
+    document.getElementById("registrationSection");
+
+const loginSection =
+    document.getElementById("loginSection");
 
 const dashboard =
     document.getElementById("dashboard");
+
+const message =
+    document.getElementById("message");
+
+const loginMessage =
+    document.getElementById("loginMessage");
 
 const studentList =
     document.getElementById("studentList");
@@ -36,14 +45,63 @@ const studentList =
 const searchInput =
     document.getElementById("searchInput");
 
+const departmentFilter =
+    document.getElementById("departmentFilter");
+
 const logoutButton =
     document.getElementById("logoutButton");
 
+const refreshButton =
+    document.getElementById("refreshButton");
+
+const registerButton =
+    document.getElementById("registerButton");
+
+const loginButton =
+    document.getElementById("loginButton");
+
+const totalStudents =
+    document.getElementById("totalStudents");
+
+const softwareCount =
+    document.getElementById("softwareCount");
+
+const computerCount =
+    document.getElementById("computerCount");
+
+const itCount =
+    document.getElementById("itCount");
+
+const electricalCount =
+    document.getElementById("electricalCount");
+
+const resultCount =
+    document.getElementById("resultCount");
+
 let students = [];
 
-// =====================================
-// 3. STUDENT REGISTRATION
-// =====================================
+const departments = [
+    "Software Engineering",
+    "Computer Science",
+    "Information Technology",
+    "Electrical Engineering"
+];
+
+// ============================================
+// 3. MESSAGE FUNCTION
+// ============================================
+
+function showMessage(element, text, type) {
+
+    element.textContent = text;
+
+    element.className = "message " + type;
+
+}
+
+// ============================================
+// 4. STUDENT REGISTRATION
+// ============================================
 
 registrationForm.addEventListener("submit", async function(event) {
 
@@ -58,35 +116,87 @@ registrationForm.addEventListener("submit", async function(event) {
     const department =
         document.getElementById("department").value;
 
-    if (full_name.length < 2 || !department) {
-        message.textContent = "Please enter valid information.";
+    if (
+        full_name.length < 2 ||
+        full_name.length > 100 ||
+        !email ||
+        !departments.includes(department)
+    ) {
+
+        showMessage(
+            message,
+            "Please enter valid student information.",
+            "error"
+        );
+
         return;
     }
 
-    message.textContent = "Registering student...";
+    registerButton.disabled = true;
+    registerButton.textContent = "Registering...";
 
-    const { error } = await db
-        .from("students")
-        .insert({
-            full_name,
-            email,
-            department
-        });
+    showMessage(
+        message,
+        "Submitting your registration...",
+        ""
+    );
 
-    if (error) {
-        message.textContent = "Registration failed: " + error.message;
-        return;
+    try {
+
+        const { error } = await db
+            .from("students")
+            .insert({
+                full_name,
+                email,
+                department
+            });
+
+        if (error) {
+
+            showMessage(
+                message,
+                "Registration failed: " + error.message,
+                "error"
+            );
+
+            return;
+        }
+
+        showMessage(
+            message,
+            "Registration successful! Your information has been saved.",
+            "success"
+        );
+
+        registrationForm.reset();
+
+        // Refresh dashboard if an admin is logged in.
+        const { data } = await db.auth.getSession();
+
+        if (data.session) {
+            await loadStudents();
+        }
+
+    } catch (error) {
+
+        showMessage(
+            message,
+            "Unexpected error: " + error.message,
+            "error"
+        );
+
+    } finally {
+
+        registerButton.disabled = false;
+        registerButton.textContent = "Register Student";
+
     }
-
-    message.textContent = "Registration successful!";
-
-    registrationForm.reset();
 
 });
 
-// =====================================
-// 4. ADMIN LOGIN
-// =====================================
+// ============================================
+// 5. ADMIN LOGIN
+// ============================================
 
 loginForm.addEventListener("submit", async function(event) {
 
@@ -98,196 +208,445 @@ loginForm.addEventListener("submit", async function(event) {
     const password =
         document.getElementById("adminPassword").value;
 
-    if (!email || !password) {
-        alert("Enter your email and password.");
-        return;
-    }
-
-    const loginButton = loginForm.querySelector("button");
-
     loginButton.disabled = true;
     loginButton.textContent = "Logging in...";
+
+    showMessage(
+        loginMessage,
+        "Checking your account...",
+        ""
+    );
 
     try {
 
         const { data, error } = await db.auth.signInWithPassword({
-            email: email,
-            password: password
+            email,
+            password
         });
 
         if (error) {
-            alert("Login failed: " + error.message);
+
+            showMessage(
+                loginMessage,
+                "Login failed: " + error.message,
+                "error"
+            );
+
             return;
         }
 
         if (!data.session) {
-            alert("Login failed: No active session.");
+
+            showMessage(
+                loginMessage,
+                "No active login session was created.",
+                "error"
+            );
+
             return;
         }
 
         loginForm.reset();
 
+        showMessage(
+            loginMessage,
+            "",
+            ""
+        );
+
         await loadStudents();
 
     } catch (error) {
 
-        alert("Unexpected error: " + error.message);
+        showMessage(
+            loginMessage,
+            "Login error: " + error.message,
+            "error"
+        );
 
     } finally {
 
         loginButton.disabled = false;
-        loginButton.textContent = "Login";
+        loginButton.textContent = "Login to Dashboard";
 
     }
 
 });
 
-// =====================================
-// 5. LOAD STUDENTS
-// =====================================
+// ============================================
+// 6. LOAD STUDENT RECORDS
+// ============================================
 
 async function loadStudents() {
 
-    const { data, error } = await db
-        .from("students")
-        .select("*")
-        .order("id", { ascending: false });
+    studentList.replaceChildren();
 
-    if (error) {
+    studentList.textContent = "Loading students...";
 
-        alert("Dashboard error: " + error.message);
+    try {
 
-        return;
+        const { data, error } = await db
+            .from("students")
+            .select("id, full_name, email, department, created_at")
+            .order("id", { ascending: false });
+
+        if (error) {
+
+            studentList.textContent = "";
+
+            alert(
+                "Dashboard loading failed: " + error.message
+            );
+
+            return;
+        }
+
+        students = data || [];
+
+        dashboard.hidden = false;
+        loginSection.hidden = true;
+        registrationSection.hidden = true;
+
+        updateStatistics();
+
+        displayStudents();
+
+    } catch (error) {
+
+        studentList.textContent = "";
+
+        alert(
+            "Unexpected dashboard error: " + error.message
+        );
 
     }
 
-    students = data || [];
+}
 
-    dashboard.hidden = false;
+// ============================================
+// 7. UPDATE STATISTICS
+// ============================================
 
-    displayStudents(students);
+function updateStatistics() {
+
+    totalStudents.textContent = students.length;
+
+    softwareCount.textContent =
+        students.filter(s =>
+            s.department === "Software Engineering"
+        ).length;
+
+    computerCount.textContent =
+        students.filter(s =>
+            s.department === "Computer Science"
+        ).length;
+
+    itCount.textContent =
+        students.filter(s =>
+            s.department === "Information Technology"
+        ).length;
+
+    electricalCount.textContent =
+        students.filter(s =>
+            s.department === "Electrical Engineering"
+        ).length;
 
 }
 
-// =====================================
-// 6. DISPLAY STUDENTS
-// =====================================
+// ============================================
+// 8. DISPLAY STUDENTS BY DEPARTMENT
+// ============================================
 
-function displayStudents(data) {
+function displayStudents() {
 
     studentList.replaceChildren();
 
-    if (data.length === 0) {
+    const keyword =
+        searchInput.value.trim().toLowerCase();
 
-        studentList.textContent = "No students found.";
+    const selectedDepartment =
+        departmentFilter.value;
+
+    const filteredStudents = students.filter(function(student) {
+
+        const matchesSearch =
+            student.full_name.toLowerCase().includes(keyword) ||
+            student.email.toLowerCase().includes(keyword) ||
+            String(student.id).includes(keyword);
+
+        const matchesDepartment =
+            selectedDepartment === "all" ||
+            student.department === selectedDepartment;
+
+        return matchesSearch && matchesDepartment;
+
+    });
+
+    resultCount.textContent =
+        "Showing " + filteredStudents.length +
+        " of " + students.length + " students";
+
+    if (filteredStudents.length === 0) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "empty-state";
+
+        empty.textContent =
+            "No students found. Try another search or department.";
+
+        studentList.appendChild(empty);
 
         return;
-
     }
 
-    data.forEach(function(student) {
+    const departmentsToShow =
+        selectedDepartment === "all"
+            ? departments
+            : [selectedDepartment];
 
-        const row = document.createElement("div");
+    departmentsToShow.forEach(function(department) {
 
-        row.className = "student-row";
+        const departmentStudents = filteredStudents.filter(
+            student => student.department === department
+        );
 
-        const details = document.createElement("p");
+        if (departmentStudents.length === 0) return;
 
-        details.textContent =
-            "ID: " + student.id +
-            " | Name: " + student.full_name +
-            " | Email: " + student.email +
-            " | Department: " + student.department;
+        // Department container
+        const group = document.createElement("section");
 
-        const editButton = document.createElement("button");
+        group.className = "department-group";
 
-        editButton.textContent = "Edit";
+        // Department heading
+        const heading = document.createElement("div");
 
-        editButton.addEventListener("click", function() {
+        heading.className = "department-heading";
 
-            editStudent(student);
+        const title = document.createElement("h3");
+
+        title.textContent = department;
+
+        const badge = document.createElement("span");
+
+        badge.className = "department-badge";
+
+        badge.textContent =
+            departmentStudents.length + " Students";
+
+        heading.appendChild(title);
+        heading.appendChild(badge);
+
+        // Student cards container
+        const grid = document.createElement("div");
+
+        grid.className = "student-grid";
+
+        departmentStudents.forEach(function(student) {
+
+            grid.appendChild(createStudentCard(student));
 
         });
 
-        const deleteButton = document.createElement("button");
+        group.appendChild(heading);
+        group.appendChild(grid);
 
-        deleteButton.textContent = "Delete";
-
-        deleteButton.addEventListener("click", function() {
-
-            deleteStudent(student.id);
-
-        });
-
-        row.appendChild(details);
-        row.appendChild(editButton);
-        row.appendChild(deleteButton);
-
-        studentList.appendChild(row);
+        studentList.appendChild(group);
 
     });
 
 }
 
-// =====================================
-// 7. SEARCH STUDENTS
-// =====================================
+// ============================================
+// 9. CREATE STUDENT CARD
+// ============================================
 
-searchInput.addEventListener("input", function() {
+function createStudentCard(student) {
 
-    const keyword = searchInput.value.toLowerCase();
+    const card = document.createElement("article");
 
-    const filtered = students.filter(function(student) {
+    card.className = "student-card";
 
-        return (
-            student.full_name.toLowerCase().includes(keyword) ||
-            student.email.toLowerCase().includes(keyword) ||
-            student.department.toLowerCase().includes(keyword)
-        );
+    // Student top section
+    const top = document.createElement("div");
+
+    top.className = "student-top";
+
+    const avatar = document.createElement("div");
+
+    avatar.className = "student-avatar";
+
+    avatar.textContent =
+        student.full_name.trim().charAt(0).toUpperCase();
+
+    const nameArea = document.createElement("div");
+
+    const name = document.createElement("h4");
+
+    name.className = "student-name";
+
+    name.textContent = student.full_name;
+
+    const id = document.createElement("p");
+
+    id.className = "student-id";
+
+    id.textContent = "Student ID: " + student.id;
+
+    nameArea.appendChild(name);
+    nameArea.appendChild(id);
+
+    top.appendChild(avatar);
+    top.appendChild(nameArea);
+
+    // Student details
+    const details = document.createElement("div");
+
+    details.className = "student-details";
+
+    const email = document.createElement("p");
+
+    email.textContent = "Email: " + student.email;
+
+    const department = document.createElement("p");
+
+    department.textContent =
+        "Department: " + student.department;
+
+    const registered = document.createElement("p");
+
+    registered.textContent =
+        "Registered: " + formatDate(student.created_at);
+
+    details.appendChild(email);
+    details.appendChild(department);
+    details.appendChild(registered);
+
+    // Action buttons
+    const actions = document.createElement("div");
+
+    actions.className = "student-actions";
+
+    const editButton = document.createElement("button");
+
+    editButton.className = "edit-button";
+
+    editButton.textContent = "Edit";
+
+    editButton.addEventListener("click", function() {
+
+        editStudent(student);
 
     });
 
-    displayStudents(filtered);
+    const deleteButton = document.createElement("button");
+
+    deleteButton.className = "delete-button";
+
+    deleteButton.textContent = "Delete";
+
+    deleteButton.addEventListener("click", function() {
+
+        deleteStudent(student.id);
+
+    });
+
+    actions.appendChild(editButton);
+    actions.appendChild(deleteButton);
+
+    card.appendChild(top);
+    card.appendChild(details);
+    card.appendChild(actions);
+
+    return card;
+
+}
+
+// ============================================
+// 10. FORMAT REGISTRATION DATE
+// ============================================
+
+function formatDate(dateValue) {
+
+    if (!dateValue) return "Not available";
+
+    const date = new Date(dateValue);
+
+    if (Number.isNaN(date.getTime())) {
+        return "Not available";
+    }
+
+    return date.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+    });
+
+}
+
+// ============================================
+// 11. SEARCH STUDENTS
+// ============================================
+
+searchInput.addEventListener("input", function() {
+
+    displayStudents();
 
 });
 
-// =====================================
-// 8. EDIT STUDENT
-// =====================================
+// ============================================
+// 12. FILTER BY DEPARTMENT
+// ============================================
+
+departmentFilter.addEventListener("change", function() {
+
+    displayStudents();
+
+});
+
+// ============================================
+// 13. EDIT STUDENT
+// ============================================
 
 async function editStudent(student) {
 
     const newName = prompt(
-        "Enter new name:",
+        "Enter student full name:",
         student.full_name
     );
 
     if (newName === null) return;
 
     const newEmail = prompt(
-        "Enter new email:",
+        "Enter student email:",
         student.email
     );
 
     if (newEmail === null) return;
 
     const newDepartment = prompt(
-        "Enter new department:",
+        "Enter department exactly as shown:\n" +
+        departments.join("\n"),
         student.department
     );
 
     if (newDepartment === null) return;
 
+    const validEmail =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail.trim());
+
     if (
         newName.trim().length < 2 ||
-        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail.trim()) ||
-        newDepartment.trim().length < 2
+        newName.trim().length > 100 ||
+        !validEmail ||
+        !departments.includes(newDepartment.trim())
     ) {
 
-        alert("Please enter valid information.");
+        alert(
+            "Invalid information. Please check the name, email and department."
+        );
 
         return;
-
     }
 
     const { error } = await db
@@ -306,23 +665,22 @@ async function editStudent(student) {
         alert("Update failed: " + error.message);
 
         return;
-
     }
 
-    alert("Student updated successfully!");
+    alert("Student information updated successfully!");
 
     await loadStudents();
 
 }
 
-// =====================================
-// 9. DELETE STUDENT
-// =====================================
+// ============================================
+// 14. DELETE STUDENT
+// ============================================
 
 async function deleteStudent(id) {
 
     const confirmed = confirm(
-        "Are you sure you want to delete this student?"
+        "Are you sure you want to delete this student record?"
     );
 
     if (!confirmed) return;
@@ -337,7 +695,6 @@ async function deleteStudent(id) {
         alert("Delete failed: " + error.message);
 
         return;
-
     }
 
     alert("Student deleted successfully!");
@@ -346,11 +703,33 @@ async function deleteStudent(id) {
 
 }
 
-// =====================================
-// 10. ADMIN LOGOUT
-// =====================================
+// ============================================
+// 15. REFRESH DASHBOARD
+// ============================================
+
+refreshButton.addEventListener("click", async function() {
+
+    refreshButton.disabled = true;
+    refreshButton.textContent = "Loading...";
+
+    await loadStudents();
+
+    refreshButton.disabled = false;
+    refreshButton.textContent = "↻ Refresh";
+
+});
+
+// ============================================
+// 16. ADMIN LOGOUT
+// ============================================
 
 logoutButton.addEventListener("click", async function() {
+
+    const confirmed = confirm(
+        "Are you sure you want to log out?"
+    );
+
+    if (!confirmed) return;
 
     const { error } = await db.auth.signOut();
 
@@ -359,22 +738,30 @@ logoutButton.addEventListener("click", async function() {
         alert("Logout failed: " + error.message);
 
         return;
-
     }
-
-    dashboard.hidden = true;
-
-    studentList.replaceChildren();
 
     students = [];
 
-    alert("Logged out successfully!");
+    dashboard.hidden = true;
+    registrationSection.hidden = false;
+    loginSection.hidden = false;
+
+    studentList.replaceChildren();
+
+    searchInput.value = "";
+    departmentFilter.value = "all";
+
+    showMessage(
+        message,
+        "You have successfully logged out.",
+        "success"
+    );
 
 });
 
-// =====================================
-// 11. CHECK EXISTING SESSION
-// =====================================
+// ============================================
+// 17. CHECK EXISTING LOGIN SESSION
+// ============================================
 
 async function checkSession() {
 
@@ -385,7 +772,6 @@ async function checkSession() {
         console.error("Session error:", error.message);
 
         return;
-
     }
 
     if (data.session) {
@@ -395,5 +781,7 @@ async function checkSession() {
     }
 
 }
+
+// START APPLICATION
 
 checkSession();
