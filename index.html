@@ -2,171 +2,249 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dedu Secondary School</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dedu Secondary School</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<header class="main-header">
+  <header class="header">
     <h1>Dedu Secondary School</h1>
-    <p>Student Registration System</p>
-</header>
+    <p>Student Registration Portal</p>
+  </header>
 
-<main class="container">
+  <main class="container">
 
-    <section class="panel">
-        <h2>Student Registration</h2>
+    <!-- STUDENT REGISTRATION -->
+    <section class="card" id="registrationSection">
+      <h2>Student Registration</h2>
+      <p class="subtitle">Please enter your information correctly.</p>
 
-        <form id="registrationForm">
+      <form id="registrationForm">
 
-            <label for="fullName">Full Name</label>
-            <input type="text" id="fullName" required>
+        <label for="fullName">Full Name</label>
+        <input
+          type="text"
+          id="fullName"
+          placeholder="Enter your full name"
+          required
+        >
 
-            <label for="email">Email Address</label>
-            <input type="email" id="email" required>
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Enter your email"
+          required
+        >
 
-            <label for="grade">Select Grade</label>
-            <select id="grade" required>
-                <option value="">Choose Grade</option>
-                <option value="9">Grade 9</option>
-                <option value="10">Grade 10</option>
-                <option value="11">Grade 11</option>
-                <option value="12">Grade 12</option>
-            </select>
+        <label for="grade">Select Grade</label>
+        <select id="grade" required>
+          <option value="">Choose your grade</option>
+          <option value="9">Grade 9</option>
+          <option value="10">Grade 10</option>
+          <option value="11">Grade 11</option>
+          <option value="12">Grade 12</option>
+        </select>
 
-            <div id="streamContainer" class="hidden">
-                <label for="stream">Select Stream</label>
-                <select id="stream">
-                    <option value="">Choose Stream</option>
-                    <option value="Social">Social Stream</option>
-                    <option value="Natural">Natural Stream</option>
-                </select>
-            </div>
+        <div id="streamContainer" class="hidden">
+          <label for="stream">Select Stream</label>
+          <select id="stream">
+            <option value="">Choose your stream</option>
+            <option value="Social">Social Stream</option>
+            <option value="Natural">Natural Stream</option>
+          </select>
+        </div>
 
-            <button type="submit">Register Student</button>
+        <button type="submit" id="registerBtn">
+          Register Now
+        </button>
 
-            <p id="registrationMessage"></p>
+        <p id="registrationError" class="error-message"></p>
 
-        </form>
+      </form>
+
+      <!-- SUCCESS CARD -->
+      <div id="registrationMessage" class="success-card hidden">
+
+        <div class="success-circle">
+          ✓
+        </div>
+
+        <h2>Registration Successful!</h2>
+
+        <p class="success-intro">
+          Congratulations!
+        </p>
+
+        <h3 id="successStudentName"></h3>
+
+        <p id="successGrade"></p>
+
+        <p id="successStream"></p>
+
+        <p class="success-footer">
+          You have successfully registered at
+          <strong>Dedu Secondary School</strong>.
+        </p>
+
+        <button type="button" id="registerAnotherBtn">
+          Register Another Student
+        </button>
+
+      </div>
+
     </section>
 
 
-    <section class="panel" id="adminLoginSection">
-        <h2>Admin Login</h2>
+    <!-- ADMIN LOGIN -->
+    <section class="card admin-card" id="adminLoginSection">
 
-        <form id="loginForm">
+      <h2>Admin Login</h2>
 
-            <label for="adminEmail">Admin Email</label>
-            <input type="email" id="adminEmail" required>
+      <form id="loginForm">
 
-            <label for="adminPassword">Password</label>
-            <input type="password" id="adminPassword" required>
+        <label for="adminEmail">Admin Email</label>
+        <input
+          type="email"
+          id="adminEmail"
+          placeholder="Admin email"
+          required
+        >
 
-            <button type="submit">Login</button>
+        <label for="adminPassword">Password</label>
+        <input
+          type="password"
+          id="adminPassword"
+          placeholder="Password"
+          required
+        >
 
-            <p id="loginMessage"></p>
+        <button type="submit">Login</button>
 
-        </form>
-    </section>
+        <p id="loginMessage" class="error-message"></p>
 
-
-    <section id="dashboardSection" class="dashboard hidden">
-
-        <div class="dashboard-heading">
-            <h2>Admin Dashboard</h2>
-            <button id="logoutBtn" class="logout-btn">Logout</button>
-        </div>
-
-        <div class="stats-container">
-
-            <div class="stat-card total-card" id="totalStudentsCard">
-                <h3>Total Students</h3>
-                <p id="totalStudents">0</p>
-                <small>Touch to view all students A–Z</small>
-            </div>
-
-            <div class="stat-card">
-                <h3>Grade 9</h3>
-                <p id="grade9Count">0</p>
-            </div>
-
-            <div class="stat-card">
-                <h3>Grade 10</h3>
-                <p id="grade10Count">0</p>
-            </div>
-
-            <div class="stat-card">
-                <h3>Grade 11</h3>
-                <p id="grade11Count">0</p>
-            </div>
-
-            <div class="stat-card">
-                <h3>Grade 12</h3>
-                <p id="grade12Count">0</p>
-            </div>
-
-            <div class="stat-card">
-                <h3>Social Stream</h3>
-                <p id="socialCount">0</p>
-            </div>
-
-            <div class="stat-card">
-                <h3>Natural Stream</h3>
-                <p id="naturalCount">0</p>
-            </div>
-
-        </div>
-
-
-        <div class="student-management">
-
-            <h2>Registered Students</h2>
-
-            <div class="filters">
-
-                <input
-                    type="search"
-                    id="searchInput"
-                    placeholder="Search students..."
-                >
-
-                <select id="gradeFilter">
-                    <option value="">All Grades</option>
-                    <option value="9">Grade 9</option>
-                    <option value="10">Grade 10</option>
-                    <option value="11">Grade 11</option>
-                    <option value="12">Grade 12</option>
-                </select>
-
-                <select id="streamFilter">
-                    <option value="">All Streams</option>
-                    <option value="Social">Social</option>
-                    <option value="Natural">Natural</option>
-                </select>
-
-            </div>
-
-            <p id="listHeading">Student List</p>
-            <div id="studentList" class="student-list"></div>
-
-            <button id="refreshBtn" class="secondary-btn">
-                Refresh Students
-            </button>
-
-        </div>
+      </form>
 
     </section>
 
-</main>
 
-<footer>
-    © 2026 Dedu Secondary School. All Rights Reserved.
-</footer>
+    <!-- ADMIN DASHBOARD -->
+    <section id="dashboardSection" class="hidden">
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="script.js"></script>
+      <div class="dashboard-header">
+        <div>
+          <h2>Admin Dashboard</h2>
+          <p>Student registration management</p>
+        </div>
+
+        <button id="logoutBtn" class="logout-btn">
+          Logout
+        </button>
+      </div>
+
+
+      <!-- STATISTICS -->
+      <div class="stats-grid">
+
+        <div class="stat-card total-card" id="totalStudentsCard">
+          <h3>Total Students</h3>
+          <p id="totalStudents">0</p>
+          <small>Tap to view all students A–Z</small>
+        </div>
+
+        <div class="stat-card">
+          <h3>Grade 9</h3>
+          <p id="grade9Count">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Grade 10</h3>
+          <p id="grade10Count">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Grade 11</h3>
+          <p id="grade11Count">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Grade 12</h3>
+          <p id="grade12Count">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Social Stream</h3>
+          <p id="socialCount">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Natural Stream</h3>
+          <p id="naturalCount">0</p>
+        </div>
+
+      </div>
+
+
+      <!-- STUDENT MANAGEMENT -->
+      <div class="card student-management">
+
+        <div class="list-header">
+          <h2 id="listHeading">Registered Students</h2>
+
+          <button id="refreshBtn" class="refresh-btn">
+            Refresh
+          </button>
+        </div>
+
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search by student name or email..."
+        >
+
+        <div class="filters">
+
+          <select id="gradeFilter">
+            <option value="">All Grades</option>
+            <option value="9">Grade 9</option>
+            <option value="10">Grade 10</option>
+            <option value="11">Grade 11</option>
+            <option value="12">Grade 12</option>
+          </select>
+
+          <select id="streamFilter">
+            <option value="">All Streams</option>
+            <option value="Social">Social</option>
+            <option value="Natural">Natural</option>
+          </select>
+
+        </div>
+
+        <div id="studentList" class="student-list">
+          <p class="empty-message">No students to display.</p>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <footer class="footer">
+    <p>© 2026 Dedu Secondary School</p>
+    <p>Student Registration Portal</p>
+  </footer>
+
+
+  <!-- SUPABASE LIBRARY -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- WEBSITE JAVASCRIPT -->
+  <script src="script.js"></script>
 
 </body>
 </html>
