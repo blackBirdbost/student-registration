@@ -4,43 +4,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Management System</title>
+
+    <title>Dedu Secondary School - Student Registration</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <!-- Supabase JavaScript library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="script.js" defer></script>
 </head>
 <body>
 
     <header class="main-header">
         <div class="brand">
-            <div class="brand-icon">🎓</div>
+            <div class="school-logo">D</div>
             <div>
-                <h1>Student Management System</h1>
-                <p>University Student Registration Portal</p>
+                <h1>Dedu Secondary School</h1>
+                <p>Student Registration and Management System</p>
             </div>
         </div>
     </header>
 
     <main class="container">
 
-        <!-- STUDENT REGISTRATION -->
+        <!-- Student Registration -->
         <section class="panel" id="registrationSection">
             <div class="section-heading">
-                <span class="heading-icon">📝</span>
-                <div>
-                    <h2>Student Registration</h2>
-                    <p>Enter your information to register.</p>
-                </div>
+                <h2>Student Registration</h2>
+                <p>Register your student information below.</p>
             </div>
 
             <form id="registrationForm">
 
                 <div class="form-group">
-                    <label for="full_name">Full Name</label>
+                    <label for="fullName">Full Name</label>
                     <input
                         type="text"
-                        id="full_name"
+                        id="fullName"
                         placeholder="Enter your full name"
-                        minlength="2"
-                        maxlength="100"
                         required
                     >
                 </div>
@@ -50,7 +52,7 @@
                     <input
                         type="email"
                         id="email"
-                        placeholder="example@email.com"
+                        placeholder="Enter your email"
                         required
                     >
                 </div>
@@ -66,22 +68,19 @@
                     </select>
                 </div>
 
-                <button type="submit" class="primary-button" id="registerButton">
+                <button type="submit" id="registerButton" class="primary-button">
                     Register Student
                 </button>
 
-                <p id="message" class="message" role="status" aria-live="polite"></p>
+                <p id="registrationMessage" class="message" aria-live="polite"></p>
             </form>
         </section>
 
-        <!-- ADMIN LOGIN -->
-        <section class="panel" id="loginSection">
+        <!-- Admin Login -->
+        <section class="panel admin-panel" id="loginSection">
             <div class="section-heading">
-                <span class="heading-icon">🔐</span>
-                <div>
-                    <h2>Admin Login</h2>
-                    <p>Authorized administrators only.</p>
-                </div>
+                <h2>Administrator Login</h2>
+                <p>Authorized administrators only.</p>
             </div>
 
             <form id="loginForm">
@@ -106,89 +105,73 @@
                     >
                 </div>
 
-                <button type="submit" class="primary-button" id="loginButton">
-                    Login to Dashboard
+                <button type="submit" id="loginButton" class="primary-button">
+                    Login
                 </button>
 
-                <p id="loginMessage" class="message" role="status" aria-live="polite"></p>
+                <p id="loginMessage" class="message" aria-live="polite"></p>
             </form>
         </section>
 
-        <!-- ADMIN DASHBOARD -->
+        <!-- Admin Dashboard -->
         <section id="dashboard" hidden>
 
-            <div class="dashboard-top">
+            <div class="dashboard-heading">
                 <div>
-                    <span class="eyebrow">ADMINISTRATION</span>
                     <h2>Admin Dashboard</h2>
-                    <p>Manage and organize registered students.</p>
+                    <p>Manage Dedu Secondary School student records.</p>
                 </div>
 
-                <button id="logoutButton" class="logout-button">
+                <button id="logoutButton" class="danger-button">
                     Logout
                 </button>
             </div>
 
-            <!-- STATISTICS -->
-            <div class="statistics-grid">
+            <!-- Statistics -->
+            <div class="stats-grid">
 
-                <div class="stat-card total-card">
-                    <div class="stat-icon">👥</div>
-                    <div>
-                        <p>Total Students</p>
-                        <h3 id="totalStudents">0</h3>
-                    </div>
+                <div class="stat-card">
+                    <h3>Total Students</h3>
+                    <p id="totalStudents">0</p>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon">💻</div>
-                    <div>
-                        <p>Software Engineering</p>
-                        <h3 id="softwareCount">0</h3>
-                    </div>
+                    <h3>Software Engineering</h3>
+                    <p id="softwareCount">0</p>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon">🖥️</div>
-                    <div>
-                        <p>Computer Science</p>
-                        <h3 id="computerCount">0</h3>
-                    </div>
+                    <h3>Computer Science</h3>
+                    <p id="computerCount">0</p>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon">🌐</div>
-                    <div>
-                        <p>Information Technology</p>
-                        <h3 id="itCount">0</h3>
-                    </div>
+                    <h3>Information Technology</h3>
+                    <p id="itCount">0</p>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon">⚡</div>
-                    <div>
-                        <p>Electrical Engineering</p>
-                        <h3 id="electricalCount">0</h3>
-                    </div>
+                    <h3>Electrical Engineering</h3>
+                    <p id="electricalCount">0</p>
                 </div>
 
             </div>
 
-            <!-- SEARCH AND FILTER -->
-            <div class="panel management-panel">
+            <!-- Student Management -->
+            <div class="panel student-management">
 
                 <div class="management-heading">
                     <div>
-                        <h2>Student Directory</h2>
-                        <p>Find and manage student information.</p>
+                        <h2>Registered Students</h2>
+                        <p>View and manage student information.</p>
                     </div>
 
-                    <button id="refreshButton" class="refresh-button">
-                        ↻ Refresh
+                    <button id="refreshButton" class="secondary-button">
+                        Refresh
                     </button>
                 </div>
 
-                <div class="filter-section">
+                <div class="filters">
 
                     <input
                         type="search"
@@ -197,7 +180,7 @@
                     >
 
                     <select id="departmentFilter">
-                        <option value="all">All Departments</option>
+                        <option value="">All Departments</option>
                         <option value="Software Engineering">Software Engineering</option>
                         <option value="Computer Science">Computer Science</option>
                         <option value="Information Technology">Information Technology</option>
@@ -206,24 +189,23 @@
 
                 </div>
 
-                <p id="resultCount" class="result-count"></p>
+                <p id="resultCount" class="result-count">0 students found</p>
 
-                <!-- DEPARTMENT GROUPS -->
-                <div id="studentList"></div>
+                <div id="studentList" class="student-list">
+                    <p class="empty-message">Loading student records...</p>
+                </div>
+
+                <p id="dashboardMessage" class="message" aria-live="polite"></p>
 
             </div>
-
         </section>
 
     </main>
 
     <footer>
-        <p>Student Management System © 2026</p>
-        <p>Powered by Supabase</p>
+        <p>Dedu Secondary School © 2026</p>
+        <p>Student Registration and Management System</p>
     </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="script.js"></script>
 
 </body>
 </html>
