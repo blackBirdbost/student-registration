@@ -1,291 +1,279 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123b65">
-
-  <title>Dedu Secondary School | Student Registration</title>
-
-  <link rel="stylesheet" href="style.css?v=3">
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="script.js?v=3" defer></script>
-</head>
-
-<body>
-
-  <header class="main-header">
+  <meta name="theme-color" content="#123b65">  <title>Dedu Secondary School | Student Registration</title>  <link rel="stylesheet" href="style.css?v=4">  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>  <script src="script.js?v=4" defer></script></head><body>  <header class="main-header">
     <div class="school-logo">DS</div>
     <div>
       <h1>Dedu Secondary School</h1>
       <p>Student Registration Portal</p>
     </div>
-  </header>
+  </header>  <main class="container"><section class="registration-section">
 
-  <main class="container">
+  <div class="section-heading">
+    <h2>Student Registration</h2>
+    <p>Complete the form below to register.</p>
+  </div>
 
-    <section class="registration-section">
+  <form id="registrationForm">
 
-      <div class="section-heading">
-        <h2>Student Registration</h2>
-        <p>Complete the form below to register.</p>
-      </div>
+    <div class="form-group">
+      <label for="fullName">Full Name</label>
+      <input type="text" id="fullName"
+        placeholder="Enter your full name"
+        minlength="3" required>
+    </div>
 
-      <form id="registrationForm">
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input type="email" id="email"
+        placeholder="Enter your email" required>
+    </div>
 
-        <div class="form-group">
-          <label for="fullName">Full Name</label>
-          <input type="text" id="fullName"
-            placeholder="Enter your full name"
-            minlength="3" required>
-        </div>
+    <div class="form-group">
+      <label for="phoneNumber">Phone Number</label>
+      <input type="tel" id="phoneNumber"
+        placeholder="Enter your phone number"
+        minlength="7" maxlength="20"
+        autocomplete="tel"
+        required>
+    </div>
 
-        <div class="form-group">
-          <label for="email">Email Address</label>
-          <input type="email" id="email"
-            placeholder="Enter your email" required>
-        </div>
+    <div class="form-group">
+      <label for="grade">Select Grade</label>
+      <select id="grade" required>
+        <option value="">Choose Grade</option>
+        <option value="9">Grade 9</option>
+        <option value="10">Grade 10</option>
+        <option value="11">Grade 11</option>
+        <option value="12">Grade 12</option>
+      </select>
+    </div>
 
-        <div class="form-group">
-          <label for="grade">Select Grade</label>
-          <select id="grade" required>
-            <option value="">Choose Grade</option>
-            <option value="9">Grade 9</option>
-            <option value="10">Grade 10</option>
-            <option value="11">Grade 11</option>
-            <option value="12">Grade 12</option>
-          </select>
-        </div>
+    <div class="form-group" id="streamContainer"
+      style="display:none;">
+      <label for="stream">Select Stream</label>
+      <select id="stream">
+        <option value="">Choose Stream</option>
+        <option value="Social">Social</option>
+        <option value="Natural">Natural</option>
+      </select>
+    </div>
 
-        <div class="form-group" id="streamContainer"
-          style="display:none;">
-          <label for="stream">Select Stream</label>
-          <select id="stream">
-            <option value="">Choose Stream</option>
-            <option value="Social">Social</option>
-            <option value="Natural">Natural</option>
-          </select>
-        </div>
+    <div class="form-group">
+      <label for="section">Select Section</label>
+      <select id="section" required>
+        <option value="">Choose Section</option>
+      </select>
+    </div>
 
-        <div class="form-group">
-          <label for="section">Select Section</label>
-          <select id="section" required>
-            <option value="">Choose Section</option>
-          </select>
-        </div>
+    <p id="registrationError" class="error-message"></p>
 
-        <p id="registrationError" class="error-message"></p>
+    <button type="submit" id="registerBtn" class="primary-btn">
+      Register Student
+    </button>
 
-        <button type="submit" id="registerBtn" class="primary-btn">
-          Register Student
-        </button>
+  </form>
 
-      </form>
+  <div id="registrationMessage" class="success-card hidden">
 
-      <div id="registrationMessage" class="success-card hidden">
+    <div class="success-circle">✓</div>
 
-        <div class="success-circle">✓</div>
+    <h2>Registration Successful!</h2>
+    <p class="success-intro">Congratulations!</p>
 
-        <h2>Registration Successful!</h2>
-        <p class="success-intro">Congratulations!</p>
+    <h3 id="successStudentName"></h3>
+    <p id="successGrade"></p>
+    <p id="successStream"></p>
+    <p id="successSection"></p>
 
-        <h3 id="successStudentName"></h3>
-        <p id="successGrade"></p>
-        <p id="successStream"></p>
-        <p id="successSection"></p>
+    <div class="registration-id-box">
+      <p>Your Registration ID</p>
+      <h3 id="successRegistrationId"></h3>
+      <p class="id-information">
+        Please keep this ID for future reference.
+      </p>
+    </div>
 
-        <div class="registration-id-box">
-          <p>Your Registration ID</p>
-          <h3 id="successRegistrationId"></h3>
-          <p class="id-information">
-            Please keep this ID for future reference.
-          </p>
-        </div>
+    <p class="success-footer">
+      You have successfully registered at
+      <strong>Dedu Secondary School</strong>.
+    </p>
 
-        <p class="success-footer">
-          You have successfully registered at
-          <strong>Dedu Secondary School</strong>.
-        </p>
+    <button type="button" id="registerAnotherBtn" class="primary-btn">
+      Register Another Student
+    </button>
 
-        <button type="button" id="registerAnotherBtn" class="primary-btn">
-          Register Another Student
-        </button>
+  </div>
 
-      </div>
+</section>
 
-    </section>
+<section id="adminLoginSection" class="admin-section">
 
-    <section id="adminLoginSection" class="admin-section">
+  <div class="section-heading">
+    <h2>Administrator Login</h2>
+    <p>Authorized school administrators only.</p>
+  </div>
 
-      <div class="section-heading">
-        <h2>Administrator Login</h2>
-        <p>Authorized school administrators only.</p>
-      </div>
+  <form id="loginForm">
 
-      <form id="loginForm">
+    <div class="form-group">
+      <label for="adminEmail">Admin Email</label>
+      <input type="email" id="adminEmail"
+        placeholder="Administrator email" required>
+    </div>
 
-        <div class="form-group">
-          <label for="adminEmail">Admin Email</label>
-          <input type="email" id="adminEmail"
-            placeholder="Administrator email" required>
-        </div>
+    <div class="form-group">
+      <label for="adminPassword">Password</label>
+      <input type="password" id="adminPassword"
+        placeholder="Enter password" required>
+    </div>
 
-        <div class="form-group">
-          <label for="adminPassword">Password</label>
-          <input type="password" id="adminPassword"
-            placeholder="Enter password" required>
-        </div>
+    <p id="loginMessage" class="error-message"></p>
 
-        <p id="loginMessage" class="error-message"></p>
+    <button type="submit" class="primary-btn">
+      Login
+    </button>
 
-        <button type="submit" class="primary-btn">
-          Login
-        </button>
+  </form>
 
-      </form>
+</section>
 
-    </section>
+<section id="dashboardSection" class="dashboard-section hidden">
 
-    <section id="dashboardSection" class="dashboard-section hidden">
+  <div class="dashboard-header">
+    <div>
+      <h2>Admin Dashboard</h2>
+      <p>Student management system</p>
+    </div>
 
-      <div class="dashboard-header">
-        <div>
-          <h2>Admin Dashboard</h2>
-          <p>Student management system</p>
-        </div>
+    <button id="logoutBtn" class="logout-btn">
+      Logout
+    </button>
+  </div>
 
-        <button id="logoutBtn" class="logout-btn">
-          Logout
-        </button>
-      </div>
+  <div class="statistics-grid">
 
-      <div class="statistics-grid">
+    <div class="stat-card" id="totalStudentsCard">
+      <h3>Total Students</h3>
+      <p id="totalStudents">0</p>
+    </div>
 
-        <div class="stat-card" id="totalStudentsCard">
-          <h3>Total Students</h3>
-          <p id="totalStudents">0</p>
-        </div>
+    <div class="stat-card">
+      <h3>Grade 9</h3>
+      <p id="grade9Count">0</p>
+    </div>
 
-        <div class="stat-card">
-          <h3>Grade 9</h3>
-          <p id="grade9Count">0</p>
-        </div>
+    <div class="stat-card">
+      <h3>Grade 10</h3>
+      <p id="grade10Count">0</p>
+    </div>
 
-        <div class="stat-card">
-          <h3>Grade 10</h3>
-          <p id="grade10Count">0</p>
-        </div>
+    <div class="stat-card">
+      <h3>Grade 11</h3>
+      <p id="grade11Count">0</p>
+    </div>
 
-        <div class="stat-card">
-          <h3>Grade 11</h3>
-          <p id="grade11Count">0</p>
-        </div>
+    <div class="stat-card">
+      <h3>Grade 12</h3>
+      <p id="grade12Count">0</p>
+    </div>
 
-        <div class="stat-card">
-          <h3>Grade 12</h3>
-          <p id="grade12Count">0</p>
-        </div>
+    <div class="stat-card">
+      <h3>Social Stream</h3>
+      <p id="socialCount">0</p>
+    </div>
 
-        <div class="stat-card">
-          <h3>Social Stream</h3>
-          <p id="socialCount">0</p>
-        </div>
+    <div class="stat-card">
+      <h3>Natural Stream</h3>
+      <p id="naturalCount">0</p>
+    </div>
 
-        <div class="stat-card">
-          <h3>Natural Stream</h3>
-          <p id="naturalCount">0</p>
-        </div>
+  </div>
 
-      </div>
+  <div class="student-management">
 
-      <div class="student-management">
+    <div class="management-heading">
+      <h2 id="listHeading">
+        All Students - Alphabetical Order
+      </h2>
+    </div>
 
-        <div class="management-heading">
-          <h2 id="listHeading">
-            All Students - Alphabetical Order
-          </h2>
-        </div>
+    <div class="filter-grid">
 
-        <div class="filter-grid">
+      <input type="search" id="searchInput"
+        placeholder="Search name, email, phone or registration ID">
 
-          <input type="search" id="searchInput"
-            placeholder="Search name, email or registration ID">
+      <select id="gradeFilter">
+        <option value="">All Grades</option>
+        <option value="9">Grade 9</option>
+        <option value="10">Grade 10</option>
+        <option value="11">Grade 11</option>
+        <option value="12">Grade 12</option>
+      </select>
 
-          <select id="gradeFilter">
-            <option value="">All Grades</option>
-            <option value="9">Grade 9</option>
-            <option value="10">Grade 10</option>
-            <option value="11">Grade 11</option>
-            <option value="12">Grade 12</option>
-          </select>
+      <select id="streamFilter">
+        <option value="">All Streams</option>
+        <option value="Social">Social</option>
+        <option value="Natural">Natural</option>
+      </select>
 
-          <select id="streamFilter">
-            <option value="">All Streams</option>
-            <option value="Social">Social</option>
-            <option value="Natural">Natural</option>
-          </select>
+      <select id="sectionFilter">
+        <option value="">All Sections</option>
+        <option value="A">Section A</option>
+        <option value="B">Section B</option>
+        <option value="C">Section C</option>
+        <option value="D">Section D</option>
+        <option value="E">Section E</option>
+        <option value="F">Section F</option>
+        <option value="G">Section G</option>
+        <option value="H">Section H</option>
+        <option value="I">Section I</option>
+        <option value="J">Section J</option>
+        <option value="K">Section K</option>
+        <option value="L">Section L</option>
+        <option value="M">Section M</option>
+        <option value="N">Section N</option>
+        <option value="O">Section O</option>
+        <option value="P">Section P</option>
+        <option value="Q">Section Q</option>
+        <option value="R">Section R</option>
+        <option value="S">Section S</option>
+        <option value="T">Section T</option>
+        <option value="U">Section U</option>
+        <option value="V">Section V</option>
+        <option value="W">Section W</option>
+        <option value="X">Section X</option>
+        <option value="Y">Section Y</option>
+        <option value="Z">Section Z</option>
+      </select>
 
-          <select id="sectionFilter">
-            <option value="">All Sections</option>
-            <option value="A">Section A</option>
-            <option value="B">Section B</option>
-            <option value="C">Section C</option>
-            <option value="D">Section D</option>
-            <option value="E">Section E</option>
-            <option value="F">Section F</option>
-            <option value="G">Section G</option>
-            <option value="H">Section H</option>
-            <option value="I">Section I</option>
-            <option value="J">Section J</option>
-            <option value="K">Section K</option>
-            <option value="L">Section L</option>
-            <option value="M">Section M</option>
-            <option value="N">Section N</option>
-            <option value="O">Section O</option>
-            <option value="P">Section P</option>
-            <option value="Q">Section Q</option>
-            <option value="R">Section R</option>
-            <option value="S">Section S</option>
-            <option value="T">Section T</option>
-            <option value="U">Section U</option>
-            <option value="V">Section V</option>
-            <option value="W">Section W</option>
-            <option value="X">Section X</option>
-            <option value="Y">Section Y</option>
-            <option value="Z">Section Z</option>
-          </select>
+    </div>
 
-        </div>
+    <div class="management-actions">
 
-        <div class="management-actions">
+      <button type="button" id="refreshBtn" class="primary-btn">
+        🔄 Refresh Students
+      </button>
 
-          <button type="button" id="refreshBtn" class="primary-btn">
-            🔄 Refresh Students
-          </button>
+      <button type="button" id="exportCsvBtn" class="primary-btn">
+        📥 Export CSV
+      </button>
 
-          <button type="button" id="exportCsvBtn" class="primary-btn">
-            📥 Export CSV
-          </button>
+    </div>
 
-        </div>
+    <div id="studentList" class="student-list">
+      <p>Login to view registered students.</p>
+    </div>
 
-        <div id="studentList" class="student-list">
-          <p>Login to view registered students.</p>
-        </div>
+  </div>
 
-      </div>
+</section>
 
-    </section>
-
-  </main>
-
-  <footer class="main-footer">
+  </main>  <footer class="main-footer">
     <p>
       © 2026 Dedu Secondary School.
       Student Registration Portal.
     </p>
-  </footer>
-
-</body>
-                                         </html>
+  </footer></body>
+      </html>
