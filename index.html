@@ -13,63 +13,40 @@
 
   <title>Dedu Secondary School | Student Registration</title>
 
-  <!-- WEBSITE DESIGN -->
   <link rel="stylesheet" href="style.css?v=7">
 
-  <!-- SUPABASE -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <!-- REGISTRATION JAVASCRIPT -->
-  <script src="script.js?v=7" defer></script>
+  <script src="script.js?v=8" defer></script>
 </head>
 
 <body>
 
-  <!-- =========================================
-       SCHOOL HEADER
-  ========================================== -->
-
   <header class="main-header">
-
     <div class="school-logo">DS</div>
 
     <div>
       <h1>Dedu Secondary School</h1>
       <p>Student Registration Portal</p>
     </div>
-
   </header>
 
-
   <main class="container">
-
-    <!-- =========================================
-         STUDENT REGISTRATION
-    ========================================== -->
 
     <section class="registration-section">
 
       <div class="section-heading">
-
         <h2>Student Registration</h2>
-
         <p>
           Complete the form below to register at
           Dedu Secondary School.
         </p>
-
       </div>
-
 
       <form id="registrationForm">
 
-        <!-- FULL NAME -->
-
         <div class="form-group">
-
-          <label for="fullName">
-            Full Name
-          </label>
+          <label for="fullName">Full Name</label>
 
           <input
             type="text"
@@ -79,24 +56,14 @@
             minlength="3"
             maxlength="50"
             autocomplete="name"
-            title="Enter 3 to 50 characters using English letters, spaces, hyphens or apostrophes."
             required
           >
 
-          <small>
-            Enter your full name (3–50 characters).
-          </small>
-
+          <small>Enter your full name (3–50 characters).</small>
         </div>
 
-
-        <!-- EMAIL -->
-
         <div class="form-group">
-
-          <label for="email">
-            Email Address
-          </label>
+          <label for="email">Email Address</label>
 
           <input
             type="email"
@@ -107,20 +74,11 @@
             required
           >
 
-          <small>
-            Enter a valid email address.
-          </small>
-
+          <small>Enter a valid email address.</small>
         </div>
 
-
-        <!-- PHONE NUMBER -->
-
         <div class="form-group">
-
-          <label for="phoneNumber">
-            Phone Number
-          </label>
+          <label for="phoneNumber">Phone Number</label>
 
           <input
             type="tel"
@@ -131,113 +89,55 @@
             maxlength="13"
             inputmode="tel"
             autocomplete="tel"
-            title="Use 09XXXXXXXX, 07XXXXXXXX, +2519XXXXXXXX or +2517XXXXXXXX."
             required
           >
 
           <small>
-            Accepted formats:
-            09XXXXXXXX, 07XXXXXXXX,
+            Accepted formats: 09XXXXXXXX, 07XXXXXXXX,
             +2519XXXXXXXX or +2517XXXXXXXX.
           </small>
-
         </div>
-
-
-        <!-- GRADE -->
 
         <div class="form-group">
+          <label for="grade">Select Grade</label>
 
-          <label for="grade">
-            Select Grade
-          </label>
-
-          <select
-            id="grade"
-            name="grade"
-            required
-          >
-
+          <select id="grade" name="grade" required>
             <option value="">Choose Grade</option>
-
             <option value="9">Grade 9</option>
-
             <option value="10">Grade 10</option>
-
             <option value="11">Grade 11</option>
-
             <option value="12">Grade 12</option>
-
           </select>
-
         </div>
-
-
-        <!-- STREAM -->
 
         <div
           class="form-group"
           id="streamContainer"
           style="display:none;"
         >
+          <label for="stream">Select Stream</label>
 
-          <label for="stream">
-            Select Stream
-          </label>
-
-          <select
-            id="stream"
-            name="stream"
-          >
-
+          <select id="stream" name="stream">
             <option value="">Choose Stream</option>
-
-            <option value="Social">
-              Social
-            </option>
-
-            <option value="Natural">
-              Natural
-            </option>
-
+            <option value="Social">Social</option>
+            <option value="Natural">Natural</option>
           </select>
-
         </div>
-
-
-        <!-- SECTION -->
 
         <div class="form-group">
+          <label for="section">Select Section</label>
 
-          <label for="section">
-            Select Section
-          </label>
-
-          <select
-            id="section"
-            name="section"
-            required
-          >
-
-            <option value="">
-              Choose Section
-            </option>
-
+          <select id="section" name="section" required>
+            <option value="">Choose Section</option>
           </select>
-
         </div>
-
-
-        <!-- ERROR MESSAGE -->
 
         <p
           id="registrationError"
           class="error-message"
           role="alert"
+          style="display:none;"
         ></p>
-
-
-        <!-- REGISTER BUTTON -->
 
         <button
           type="submit"
@@ -249,26 +149,20 @@
 
       </form>
 
-
-      <!-- =====================================
-           REGISTRATION SUCCESS
-      ====================================== -->
+      <!-- SUCCESS MESSAGE -->
 
       <div
         id="registrationMessage"
-        class="success-card hidden"
+        class="success-card"
         aria-live="polite"
+        style="display:none;"
       >
 
-        <div class="success-circle">
-          ✓
-        </div>
+        <div class="success-circle">✓</div>
 
         <h2>Registration Successful!</h2>
 
-        <p class="success-intro">
-          Congratulations!
-        </p>
+        <p class="success-intro">Congratulations!</p>
 
         <h3 id="successStudentName"></h3>
 
@@ -278,11 +172,7 @@
 
         <p id="successSection"></p>
 
-
-        <!-- REGISTRATION ID -->
-
         <div class="registration-id-box">
-
           <p>Your Registration ID</p>
 
           <h3 id="successRegistrationId"></h3>
@@ -290,9 +180,7 @@
           <p class="id-information">
             Please keep this ID for future reference.
           </p>
-
         </div>
-
 
         <p class="success-footer">
           Your registration application has been
@@ -300,9 +188,6 @@
           <strong>Dedu Secondary School</strong>.
           Please wait for administrator approval.
         </p>
-
-
-        <!-- REGISTER ANOTHER -->
 
         <button
           type="button"
@@ -318,18 +203,11 @@
 
   </main>
 
-
-  <!-- =========================================
-       FOOTER
-  ========================================== -->
-
   <footer class="main-footer">
-
     <p>
       © 2026 Dedu Secondary School.
       Student Registration Portal.
     </p>
-
   </footer>
 
 </body>
