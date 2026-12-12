@@ -568,16 +568,22 @@ function displayStudents() {
 
       const actionCell = document.createElement("td");
 
+      // EDIT BUTTON
       const editButton = document.createElement("button");
+
       editButton.type = "button";
+      editButton.className = "edit-btn";
       editButton.textContent = "Edit";
 
       editButton.addEventListener("click", () => {
         editStudent(student);
       });
 
+      // DELETE BUTTON
       const deleteButton = document.createElement("button");
+
       deleteButton.type = "button";
+      deleteButton.className = "delete-btn";
       deleteButton.textContent = "Delete";
 
       deleteButton.addEventListener("click", () => {
@@ -640,7 +646,6 @@ function exportStudentsCSV() {
     "Registration Date"
   ];
 
-  // Protect CSV cells against spreadsheet formulas
   function escapeCSV(value) {
 
     let text = String(value ?? "");
@@ -763,15 +768,22 @@ async function editStudent(student) {
 
   try {
 
-    const { error } = await supabaseClient
+    const { data, error } = await supabaseClient
       .from("students")
       .update({
         full_name: cleanName,
         email: cleanEmail
       })
-      .eq("id", student.id);
+      .eq("id", student.id)
+      .select("id");
 
     if (error) throw error;
+
+    if (!data || data.length === 0) {
+      throw new Error(
+        "No student was updated. Check administrator permissions."
+      );
+    }
 
     alert("Student updated successfully!");
 
@@ -806,12 +818,19 @@ async function deleteStudent(student) {
 
   try {
 
-    const { error } = await supabaseClient
+    const { data, error } = await supabaseClient
       .from("students")
       .delete()
-      .eq("id", student.id);
+      .eq("id", student.id)
+      .select("id");
 
     if (error) throw error;
+
+    if (!data || data.length === 0) {
+      throw new Error(
+        "No student was deleted. Check administrator permissions."
+      );
+    }
 
     alert("Student deleted successfully!");
 
