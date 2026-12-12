@@ -2,7 +2,7 @@
 /* =====================================================
    DEDU SECONDARY SCHOOL
    STUDENT REGISTRATION + STATUS CHECKER
-   VERSION 9
+   VERSION 10
 ===================================================== */
 
 
@@ -15,6 +15,12 @@ const SUPABASE_URL =
 
 const SUPABASE_KEY =
   "sb_publishable_M1wE0gEnYzCTE-SnFlbU1A_O03aaGxr";
+
+if (!window.supabase) {
+  throw new Error(
+    "Supabase library not loaded. Check index.html."
+  );
+}
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
@@ -320,6 +326,12 @@ registrationForm.addEventListener(
 
     clearRegistrationError();
 
+    // PREVENT DUPLICATE SUBMISSION
+
+    if (registerBtn.disabled) {
+      return;
+    }
+
     const fullName =
       fullNameInput.value.trim();
 
@@ -447,9 +459,7 @@ registrationForm.addEventListener(
 
 
       if (error) {
-
         throw error;
-
       }
 
 
@@ -468,7 +478,10 @@ registrationForm.addEventListener(
           data[0]?.register_student ??
           data[0]?.id;
 
-      } else if (data && typeof data === "object") {
+      } else if (
+        data &&
+        typeof data === "object"
+      ) {
 
         registrationId =
           data.registration_id ??
@@ -478,10 +491,13 @@ registrationForm.addEventListener(
       }
 
 
-      if (!registrationId) {
+      if (
+        !registrationId ||
+        typeof registrationId !== "string"
+      ) {
 
         throw new Error(
-          "Registration ID was not returned by the database."
+          "Registration ID was not returned correctly. Please contact the school administration."
         );
 
       }
@@ -585,6 +601,8 @@ statusCheckForm.addEventListener(
 
     studentIdResult.style.display = "none";
 
+    resultStudentId.textContent = "";
+
     const registrationId =
       checkRegistrationId.value.trim();
 
@@ -602,6 +620,13 @@ statusCheckForm.addEventListener(
 
       return;
 
+    }
+
+
+    // PREVENT DUPLICATE CHECKING
+
+    if (checkStatusBtn.disabled) {
+      return;
     }
 
 
@@ -628,15 +653,13 @@ statusCheckForm.addEventListener(
 
 
       if (error) {
-
         throw error;
-
       }
 
 
       // CHECK RESPONSE
 
-      if (!data || data.length === 0) {
+      if (!Array.isArray(data) || data.length === 0) {
 
         showStatusError(
           "No matching application found. Check your Registration ID and email address."
@@ -648,6 +671,14 @@ statusCheckForm.addEventListener(
 
 
       const student = data[0];
+
+      if (!student || !student.application_status) {
+
+        throw new Error(
+          "Invalid status response from database."
+        );
+
+      }
 
       const status =
         String(
@@ -670,6 +701,8 @@ statusCheckForm.addEventListener(
       // RESET STUDENT ID
 
       resultStudentId.textContent = "";
+
+      studentIdResult.style.display = "none";
 
 
       // PENDING APPLICATION
@@ -767,7 +800,9 @@ statusResult.style.display = "none";
 
 statusCheckError.style.display = "none";
 
+studentIdResult.style.display = "none";
+
 
 console.log(
-  "Dedu Secondary School Portal Ready."
+  "Dedu Secondary School Portal Version 10 Ready."
 );
