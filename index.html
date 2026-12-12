@@ -19,8 +19,9 @@
 
     <!-- STUDENT REGISTRATION -->
     <section class="card" id="registrationSection">
+
       <h2>Student Registration</h2>
-      <p class="subtitle">Please enter your information correctly.</p>
+      <p class="subtitle">Enter your information correctly.</p>
 
       <form id="registrationForm">
 
@@ -50,13 +51,22 @@
         </select>
 
         <div id="streamContainer" class="hidden">
+
           <label for="stream">Select Stream</label>
+
           <select id="stream">
             <option value="">Choose your stream</option>
             <option value="Social">Social Stream</option>
             <option value="Natural">Natural Stream</option>
           </select>
+
         </div>
+
+        <label for="section">Select Section</label>
+
+        <select id="section" required>
+          <option value="">Choose your section</option>
+        </select>
 
         <button type="submit" id="registerBtn">
           Register Now
@@ -66,24 +76,23 @@
 
       </form>
 
+
       <!-- SUCCESS CARD -->
       <div id="registrationMessage" class="success-card hidden">
 
-        <div class="success-circle">
-          ✓
-        </div>
+        <div class="success-circle">✓</div>
 
         <h2>Registration Successful!</h2>
 
-        <p class="success-intro">
-          Congratulations!
-        </p>
+        <p class="success-intro">Congratulations!</p>
 
         <h3 id="successStudentName"></h3>
 
         <p id="successGrade"></p>
 
         <p id="successStream"></p>
+
+        <p id="successSection"></p>
 
         <p class="success-footer">
           You have successfully registered at
@@ -107,6 +116,7 @@
       <form id="loginForm">
 
         <label for="adminEmail">Admin Email</label>
+
         <input
           type="email"
           id="adminEmail"
@@ -115,6 +125,7 @@
         >
 
         <label for="adminPassword">Password</label>
+
         <input
           type="password"
           id="adminPassword"
@@ -135,6 +146,7 @@
     <section id="dashboardSection" class="hidden">
 
       <div class="dashboard-header">
+
         <div>
           <h2>Admin Dashboard</h2>
           <p>Student registration management</p>
@@ -143,6 +155,7 @@
         <button id="logoutBtn" class="logout-btn">
           Logout
         </button>
+
       </div>
 
 
@@ -192,17 +205,19 @@
       <div class="card student-management">
 
         <div class="list-header">
-          <h2 id="listHeading">Registered Students</h2>
+
+          <h2 id="listHeading">Students by Class</h2>
 
           <button id="refreshBtn" class="refresh-btn">
             Refresh
           </button>
+
         </div>
 
         <input
           type="search"
           id="searchInput"
-          placeholder="Search by student name or email..."
+          placeholder="Search student name or email..."
         >
 
         <div class="filters">
@@ -219,6 +234,10 @@
             <option value="">All Streams</option>
             <option value="Social">Social</option>
             <option value="Natural">Natural</option>
+          </select>
+
+          <select id="sectionFilter">
+            <option value="">All Sections</option>
           </select>
 
         </div>
@@ -240,10 +259,7 @@
   </footer>
 
 
-  <!-- SUPABASE LIBRARY -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <!-- WEBSITE JAVASCRIPT -->
   <script src="script.js"></script>
 
 </body>
