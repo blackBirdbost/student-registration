@@ -18,8 +18,8 @@
 
     <!-- Tabs -->
     <div class="tabs">
-      <button class="tab active" data-tab="login" onclick="switchTab('login')">Login</button>
-      <button class="tab" data-tab="register" onclick="switchTab('register')">Register</button>
+      <button class="tab active" type="button" data-tab="login" onclick="switchTab('login')">Login</button>
+      <button class="tab" type="button" data-tab="register" onclick="switchTab('register')">Register</button>
     </div>
 
     <!-- Login Form -->
@@ -55,7 +55,7 @@
         </select>
       </div>
       
-      <button type="submit">Create Account</button>
+      <button type="submit" id="regBtn">Create Account</button>
       <p style="font-size:12px;text-align:center;margin-top:12px;color:var(--text-dim)">
         ⏳ Awaiting admin approval after registration
       </p>
@@ -99,16 +99,25 @@ document.getElementById('gradeSel').onchange = e => {
 
 // Register Logic
 document.getElementById('regForm').onsubmit = async e => {
-  e.preventDefault();
+  e.preventDefault(); // This stops the page from reloading!
+  
   const f = new FormData(e.target);
-  const btn = e.target.querySelector('button');
-  btn.disabled = true; btn.textContent = 'Creating...';
+  const btn = document.getElementById('regBtn');
+  
+  btn.disabled = true; 
+  btn.textContent = 'Creating...';
 
   const { data, error } = await supabase.auth.signUp({
-    email: f.get('email'), password: f.get('password')
+    email: f.get('email'), 
+    password: f.get('password')
   });
   
-  if (error){ showMsg(error.message); btn.disabled=false; btn.textContent='Create Account'; return; }
+  if (error){ 
+    showMsg(error.message); 
+    btn.disabled = false; 
+    btn.textContent = 'Create Account'; 
+    return; 
+  }
 
   // Save extra details to profile table
   const { error: pErr } = await supabase.from('profiles').insert({
@@ -122,21 +131,38 @@ document.getElementById('regForm').onsubmit = async e => {
     status: 'pending'
   });
   
-  if (pErr){ showMsg(pErr.message); btn.disabled=false; btn.textContent='Create Account'; return; }
+  if (pErr){ 
+    showMsg(pErr.message); 
+    btn.disabled = false; 
+    btn.textContent = 'Create Account'; 
+    return; 
+  }
 
   showMsg('🎉 Registered! Wait for admin approval.', true);
   e.target.reset();
-  btn.disabled=false; btn.textContent='Create Account';
+  btn.disabled = false; 
+  btn.textContent = 'Create Account';
 };
 
 // Login Logic
 document.getElementById('loginForm').onsubmit = async e => {
   e.preventDefault();
+  
   const f = new FormData(e.target);
+  const btn = e.target.querySelector('button');
+  btn.textContent = 'Signing In...';
+
   const { error } = await supabase.auth.signInWithPassword({
-    email: f.get('email'), password: f.get('password')
+    email: f.get('email'), 
+    password: f.get('password')
   });
-  if (error) return showMsg(error.message);
+  
+  if (error) {
+    showMsg(error.message);
+    btn.textContent = 'Sign In →';
+    return;
+  }
+  
   location.href = 'dashboard.html';
 };
 </script>
