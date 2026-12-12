@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b65">
+
+  <title>Dedu Secondary School | Admin Dashboard</title>
+
+  <link rel="stylesheet" href="style.css?v=6">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js?v=1" defer></script>
+</head>
+
+<body>
+
+<header class="main-header">
+  <div class="school-logo">DS</div>
+
+  <div>
+    <h1>Dedu Secondary School</h1>
+    <p>School Administration Portal</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ADMIN LOGIN -->
+
+  <section id="adminLoginSection" class="registration-section">
+
+    <h2>Administrator Login</h2>
+
+    <p>Authorized school administrators only.</p>
+
+    <form id="loginForm">
+
+      <label for="adminEmail">Admin Email</label>
+
+      <input
+        type="email"
+        id="adminEmail"
+        placeholder="Enter administrator email"
+        required
+      >
+
+      <label for="adminPassword">Password</label>
+
+      <input
+        type="password"
+        id="adminPassword"
+        placeholder="Enter password"
+        required
+      >
+
+      <p id="loginMessage" class="error-message"></p>
+
+      <button type="submit">Login</button>
+
+    </form>
+
+  </section>
+
+
+  <!-- ADMIN DASHBOARD -->
+
+  <section id="dashboardSection" class="dashboard-section hidden">
+
+    <div class="dashboard-header">
+      <div>
+        <h2>Admin Dashboard</h2>
+        <p>Manage Dedu Secondary School students.</p>
+      </div>
+
+      <button id="logoutBtn" class="logout-btn" type="button">
+        Logout
+      </button>
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats-grid">
+
+      <div class="stat-card" id="totalStudentsCard">
+        <h3>Total Students</h3>
+        <p id="totalStudents">0</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Grade 9</h3>
+        <p id="grade9Count">0</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Grade 10</h3>
+        <p id="grade10Count">0</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Grade 11</h3>
+        <p id="grade11Count">0</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Grade 12</h3>
+        <p id="grade12Count">0</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Social Stream</h3>
+        <p id="socialCount">0</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Natural Stream</h3>
+        <p id="naturalCount">0</p>
+      </div>
+
+    </div>
+
+
+    <!-- PENDING APPLICATIONS -->
+
+    <section class="registration-section">
+
+      <h2>Pending Applications</h2>
+
+      <p>Review applications and verify students through school records.</p>
+
+      <button id="refreshPendingBtn" type="button">
+        Refresh Applications
+      </button>
+
+      <div id="pendingStudents">
+        Loading applications...
+      </div>
+
+    </section>
+
+
+    <!-- APPROVED STUDENTS -->
+
+    <section class="registration-section">
+
+      <h2 id="listHeading">Approved Students</h2>
+
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Search name, email, phone or Student ID"
+      >
+
+      <select id="gradeFilter">
+        <option value="">All Grades</option>
+        <option value="9">Grade 9</option>
+        <option value="10">Grade 10</option>
+        <option value="11">Grade 11</option>
+        <option value="12">Grade 12</option>
+      </select>
+
+      <select id="streamFilter">
+        <option value="">All Streams</option>
+        <option value="Social">Social</option>
+        <option value="Natural">Natural</option>
+      </select>
+
+      <select id="sectionFilter">
+        <option value="">All Sections</option>
+      </select>
+
+      <button id="refreshBtn" type="button">
+        Refresh Students
+      </button>
+
+      <button id="exportCsvBtn" type="button">
+        Export CSV
+      </button>
+
+      <div id="studentList">
+        Loading students...
+      </div>
+
+    </section>
+
+  </section>
+
+</main>
+
+<footer class="main-footer">
+  <p>© 2026 Dedu Secondary School. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
