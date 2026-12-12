@@ -1,9 +1,11 @@
-// ============================================
-// DEDU SECONDARY SCHOOL
-// STUDENT REGISTRATION SYSTEM
-// ============================================
 
-// 1. SUPABASE CONNECTION
+/* =====================================================
+   DEDU SECONDARY SCHOOL
+   PUBLIC STUDENT REGISTRATION SYSTEM
+   SUPABASE CONNECTION
+===================================================== */
+
+// 1. SUPABASE CONFIGURATION
 
 const SUPABASE_URL =
   "https://jlmrsnbpavxgugjzjrde.supabase.co";
@@ -16,773 +18,451 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-// ============================================
-// 2. HTML ELEMENTS
-// ============================================
 
-const getElement = id => document.getElementById(id);
+// 2. GET HTML ELEMENTS
 
-const registrationForm = getElement("registrationForm");
-const fullNameInput = getElement("fullName");
-const emailInput = getElement("email");
-const phoneNumberInput = getElement("phoneNumber");
-const gradeInput = getElement("grade");
-const streamInput = getElement("stream");
-const sectionInput = getElement("section");
+const registrationForm =
+  document.getElementById("registrationForm");
 
-const streamContainer = getElement("streamContainer");
-const registrationMessage = getElement("registrationMessage");
-const registrationError = getElement("registrationError");
-const registerBtn = getElement("registerBtn");
+const fullNameInput =
+  document.getElementById("fullName");
 
-const successStudentName = getElement("successStudentName");
-const successGrade = getElement("successGrade");
-const successStream = getElement("successStream");
-const successSection = getElement("successSection");
-const successRegistrationId = getElement("successRegistrationId");
+const emailInput =
+  document.getElementById("email");
 
-const registerAnotherBtn = getElement("registerAnotherBtn");
+const phoneInput =
+  document.getElementById("phoneNumber");
 
-const loginForm = getElement("loginForm");
-const adminEmail = getElement("adminEmail");
-const adminPassword = getElement("adminPassword");
-const loginMessage = getElement("loginMessage");
+const gradeInput =
+  document.getElementById("grade");
 
-const adminLoginSection = getElement("adminLoginSection");
-const dashboardSection = getElement("dashboardSection");
-const logoutBtn = getElement("logoutBtn");
+const streamInput =
+  document.getElementById("stream");
 
-const studentList = getElement("studentList");
-const searchInput = getElement("searchInput");
+const streamContainer =
+  document.getElementById("streamContainer");
 
-const gradeFilter = getElement("gradeFilter");
-const streamFilter = getElement("streamFilter");
-const sectionFilter = getElement("sectionFilter");
+const sectionInput =
+  document.getElementById("section");
 
-const refreshBtn = getElement("refreshBtn");
-const exportCsvBtn = getElement("exportCsvBtn");
-const listHeading = getElement("listHeading");
+const registerBtn =
+  document.getElementById("registerBtn");
 
-const totalStudentsCard = getElement("totalStudentsCard");
+const registrationError =
+  document.getElementById("registrationError");
 
-const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const registrationMessage =
+  document.getElementById("registrationMessage");
 
-let allStudents = [];
+const successStudentName =
+  document.getElementById("successStudentName");
 
-// ============================================
-// 3. POPULATE SECTIONS
-// ============================================
+const successGrade =
+  document.getElementById("successGrade");
 
-alphabet.forEach(letter => {
-  const option = document.createElement("option");
-  option.value = letter;
-  option.textContent = "Section " + letter;
-  sectionInput.appendChild(option);
-});
+const successStream =
+  document.getElementById("successStream");
 
-// ============================================
-// 4. GRADE AND STREAM SELECTION
-// ============================================
+const successSection =
+  document.getElementById("successSection");
 
-gradeInput.addEventListener("change", () => {
+const successRegistrationId =
+  document.getElementById("successRegistrationId");
+
+const registerAnotherBtn =
+  document.getElementById("registerAnotherBtn");
+
+
+// 3. POPULATE SECTION OPTIONS
+
+function populateSections() {
+
+  sectionInput.innerHTML =
+    '<option value="">Choose Section</option>';
+
+  for (let i = 65; i <= 90; i++) {
+
+    const letter = String.fromCharCode(i);
+
+    const option = document.createElement("option");
+
+    option.value = letter;
+    option.textContent = "Section " + letter;
+
+    sectionInput.appendChild(option);
+
+  }
+
+}
+
+populateSections();
+
+
+// 4. HANDLE GRADE AND STREAM
+
+function updateStreamVisibility() {
+
   const grade = Number(gradeInput.value);
-  const needsStream = grade === 11 || grade === 12;
-
-  streamContainer.style.display =
-    needsStream ? "block" : "none";
-
-  streamInput.required = needsStream;
-
-  if (!needsStream) {
-    streamInput.value = "";
-  }
-});
-
-// ============================================
-// 5. STUDENT REGISTRATION
-// ============================================
-
-registrationForm.addEventListener("submit", async event => {
-  event.preventDefault();
-
-  registrationError.textContent = "";
-
-  const fullName = fullNameInput.value.trim();
-  const email = emailInput.value.trim().toLowerCase();
-  const phoneNumber = phoneNumberInput.value.trim();
-  const grade = Number(gradeInput.value);
-  const section = sectionInput.value;
-
-  let stream = streamInput.value || null;
-
-  if (fullName.length < 3) {
-    registrationError.textContent =
-      "Please enter a valid full name.";
-    return;
-  }
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    registrationError.textContent =
-      "Please enter a valid email address.";
-    return;
-  }
-
-  if (!/^[0-9+\-\s()]{7,20}$/.test(phoneNumber)) {
-    registrationError.textContent =
-      "Please enter a valid phone number.";
-    return;
-  }
-
-  if (![9, 10, 11, 12].includes(grade)) {
-    registrationError.textContent =
-      "Please select a valid grade.";
-    return;
-  }
-
-  if (!alphabet.includes(section)) {
-    registrationError.textContent =
-      "Please select a valid section.";
-    return;
-  }
 
   if (grade === 11 || grade === 12) {
-    if (!["Social", "Natural"].includes(stream)) {
-      registrationError.textContent =
-        "Please select Social or Natural stream.";
-      return;
-    }
+
+    streamContainer.style.display = "block";
+    streamInput.required = true;
+
   } else {
-    stream = null;
+
+    streamContainer.style.display = "none";
+    streamInput.required = false;
+    streamInput.value = "";
+
   }
 
-  registerBtn.disabled = true;
-  registerBtn.textContent = "Registering...";
+}
 
-  try {
-    const { data, error } = await supabaseClient.rpc(
-      "register_student",
-      {
-        p_full_name: fullName,
-        p_email: email,
-        p_grade: grade,
-        p_stream: stream,
-        p_section: section,
-        p_phone_number: phoneNumber
-      }
-    );
+gradeInput.addEventListener(
+  "change",
+  updateStreamVisibility
+);
 
-    if (error) throw error;
+updateStreamVisibility();
 
-    if (!data || !data[0] || !data[0].registration_id) {
-      throw new Error(
-        "Registration ID was not returned by the database."
-      );
-    }
 
-    const registrationId = data[0].registration_id;
+// 5. VALIDATION FUNCTIONS
 
-    successStudentName.textContent = fullName;
-    successGrade.textContent = "Grade " + grade;
+function validateFullName(name) {
 
-    successStream.textContent =
-      stream ? "Stream: " + stream : "Stream: Not applicable";
+  const pattern =
+    /^[A-Za-z][A-Za-z\s'-]{1,48}[A-Za-z]$/;
 
-    successSection.textContent = "Section: " + section;
-    successRegistrationId.textContent = registrationId;
+  return pattern.test(name);
 
-    registrationForm.classList.add("hidden");
-    registrationMessage.classList.remove("hidden");
+}
 
-    registrationMessage.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
 
-  } catch (error) {
-    console.error("Registration error:", error);
+function validateEmail(email) {
 
-    if (
-      error.code === "23505" ||
-      error.message?.includes("students_email_key") ||
-      error.message?.includes("duplicate key")
-    ) {
-      registrationError.textContent =
-        "This email is already registered! Please use another email.";
-    } else {
-      registrationError.textContent =
-        error.message || "Registration failed. Please try again.";
-    }
+  const pattern =
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  } finally {
-    registerBtn.disabled = false;
-    registerBtn.textContent = "Register Student";
-  }
-});
+  return pattern.test(email);
 
-// ============================================
-// 6. REGISTER ANOTHER STUDENT
-// ============================================
+}
 
-registerAnotherBtn.addEventListener("click", () => {
-  registrationForm.reset();
 
-  registrationForm.classList.remove("hidden");
-  registrationMessage.classList.add("hidden");
+function validatePhone(phone) {
+
+  const pattern =
+    /^(09|07)\d{8}$|^\+251[97]\d{8}$/;
+
+  return pattern.test(phone);
+
+}
+
+
+// 6. DISPLAY ERROR
+
+function showError(message) {
+
+  registrationError.textContent = message;
+
+  registrationError.style.display = "block";
+
+  registrationError.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+}
+
+
+// 7. CLEAR ERROR
+
+function clearError() {
 
   registrationError.textContent = "";
 
-  streamContainer.style.display = "none";
-  streamInput.required = false;
+  registrationError.style.display = "none";
 
-  registrationForm.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-});
-
-// ============================================
-// 7. ADMIN LOGIN
-// ============================================
-
-loginForm.addEventListener("submit", async event => {
-  event.preventDefault();
-
-  loginMessage.textContent = "Logging in...";
-
-  try {
-    const { error } =
-      await supabaseClient.auth.signInWithPassword({
-        email: adminEmail.value.trim(),
-        password: adminPassword.value
-      });
-
-    if (error) throw error;
-
-    loginMessage.textContent = "";
-
-    await showDashboard();
-
-  } catch (error) {
-    console.error("Login error:", error);
-
-    loginMessage.textContent =
-      "Login failed. Check your email and password.";
-  }
-});
-
-// ============================================
-// 8. SHOW DASHBOARD
-// ============================================
-
-async function showDashboard() {
-  adminLoginSection.classList.add("hidden");
-  dashboardSection.classList.remove("hidden");
-
-  await loadStudents();
 }
 
-// ============================================
-// 9. LOGOUT
-// ============================================
 
-logoutBtn.addEventListener("click", async () => {
-  const { error } = await supabaseClient.auth.signOut();
+// 8. SUBMIT REGISTRATION
 
-  if (error) {
-    alert("Logout failed: " + error.message);
-    return;
-  }
+registrationForm.addEventListener(
+  "submit",
+  async function (event) {
 
-  dashboardSection.classList.add("hidden");
-  adminLoginSection.classList.remove("hidden");
+    event.preventDefault();
 
-  loginForm.reset();
-});
+    clearError();
 
-// ============================================
-// 10. CHECK ADMIN SESSION
-// ============================================
+    // Get form values
 
-async function checkAdminSession() {
-  const { data, error } =
-    await supabaseClient.auth.getSession();
+    const fullName =
+      fullNameInput.value.trim();
 
-  if (error) {
-    console.error(error);
-    return;
-  }
+    const email =
+      emailInput.value.trim().toLowerCase();
 
-  if (data.session) {
-    await showDashboard();
-  }
-}
+    const phoneNumber =
+      phoneInput.value.trim();
 
-checkAdminSession();
+    const grade =
+      Number(gradeInput.value);
 
-// ============================================
-// 11. LOAD STUDENTS
-// ============================================
+    const stream =
+      grade >= 11 ? streamInput.value : null;
 
-async function loadStudents() {
-  studentList.textContent = "Loading students...";
+    const section =
+      sectionInput.value;
 
-  refreshBtn.disabled = true;
-  refreshBtn.textContent = "Refreshing...";
 
-  try {
-    const { data, error } = await supabaseClient
-      .from("students")
-      .select("*")
-      .order("full_name", { ascending: true });
+    // Validate full name
 
-    if (error) throw error;
+    if (!validateFullName(fullName)) {
 
-    allStudents = data || [];
+      showError(
+        "Enter a valid full name using 3–50 English letters."
+      );
 
-    updateStatistics();
-    displayStudents();
+      return;
 
-  } catch (error) {
-    console.error("Load students error:", error);
-
-    studentList.textContent =
-      "Unable to load students. Please refresh.";
-
-  } finally {
-    refreshBtn.disabled = false;
-    refreshBtn.textContent = "🔄 Refresh Students";
-  }
-}
-
-// ============================================
-// 12. DASHBOARD STATISTICS
-// ============================================
-
-function updateStatistics() {
-  getElement("totalStudents").textContent =
-    allStudents.length;
-
-  for (let grade = 9; grade <= 12; grade++) {
-    const count = allStudents.filter(
-      student => Number(student.grade) === grade
-    ).length;
-
-    getElement("grade" + grade + "Count").textContent =
-      count;
-  }
-
-  getElement("socialCount").textContent =
-    allStudents.filter(
-      student => student.stream === "Social"
-    ).length;
-
-  getElement("naturalCount").textContent =
-    allStudents.filter(
-      student => student.stream === "Natural"
-    ).length;
-}
-
-// ============================================
-// 13. CLASS GROUP NAME
-// ============================================
-
-function getClassName(student) {
-  let name = "Grade " + student.grade;
-
-  if (student.stream) {
-    name += " - " + student.stream;
-  }
-
-  name += " - Section " + student.section;
-
-  return name;
-}
-
-// ============================================
-// 14. GET FILTERED STUDENTS
-// ============================================
-
-function getFilteredStudents() {
-  const search = searchInput.value.trim().toLowerCase();
-
-  const selectedGrade = gradeFilter.value;
-  const selectedStream = streamFilter.value;
-  const selectedSection = sectionFilter.value;
-
-  return allStudents.filter(student => {
-    const matchesSearch =
-      (student.full_name || "").toLowerCase().includes(search) ||
-      (student.email || "").toLowerCase().includes(search) ||
-      (student.phone_number || "").toLowerCase().includes(search) ||
-      (student.registration_id || "").toLowerCase().includes(search);
-
-    const matchesGrade =
-      !selectedGrade ||
-      String(student.grade) === selectedGrade;
-
-    const matchesStream =
-      !selectedStream ||
-      student.stream === selectedStream;
-
-    const matchesSection =
-      !selectedSection ||
-      student.section === selectedSection;
-
-    return (
-      matchesSearch &&
-      matchesGrade &&
-      matchesStream &&
-      matchesSection
-    );
-  });
-}
-
-// ============================================
-// 15. DISPLAY STUDENTS
-// ============================================
-
-function displayStudents() {
-  studentList.replaceChildren();
-
-  const filteredStudents = getFilteredStudents();
-
-  if (filteredStudents.length === 0) {
-    studentList.textContent = "No students found.";
-    return;
-  }
-
-  const groups = {};
-
-  filteredStudents.forEach(student => {
-    const groupName = getClassName(student);
-
-    if (!groups[groupName]) {
-      groups[groupName] = [];
     }
 
-    groups[groupName].push(student);
-  });
 
-  Object.keys(groups).sort().forEach(groupName => {
-    const students = groups[groupName];
+    // Validate email
 
-    students.sort((a, b) =>
-      (a.full_name || "").localeCompare(
-        b.full_name || "",
-        undefined,
-        { sensitivity: "base" }
-      )
-    );
+    if (!validateEmail(email)) {
 
-    const groupContainer = document.createElement("div");
-    groupContainer.className = "class-group";
+      showError(
+        "Please enter a valid email address."
+      );
 
-    const heading = document.createElement("h3");
+      return;
 
-    heading.textContent =
-      groupName + " (" + students.length +
-      (students.length === 1 ? " student)" : " students)");
-
-    groupContainer.appendChild(heading);
-
-    const table = document.createElement("table");
-    const thead = document.createElement("thead");
-    const headerRow = document.createElement("tr");
-
-    [
-      "No.",
-      "Registration ID",
-      "Full Name",
-      "Email",
-      "Phone Number",
-      "Actions"
-    ].forEach(title => {
-      const th = document.createElement("th");
-      th.textContent = title;
-      headerRow.appendChild(th);
-    });
-
-    thead.appendChild(headerRow);
-
-    const tbody = document.createElement("tbody");
-
-    students.forEach((student, index) => {
-      const row = document.createElement("tr");
-
-      const values = [
-        index + 1,
-        student.registration_id || "Not assigned",
-        student.full_name || "",
-        student.email || "",
-        student.phone_number || "Not provided"
-      ];
-
-      values.forEach(value => {
-        const td = document.createElement("td");
-        td.textContent = value;
-        row.appendChild(td);
-      });
-
-      const actionCell = document.createElement("td");
-
-      // EDIT BUTTON
-      const editButton = document.createElement("button");
-
-      editButton.type = "button";
-      editButton.className = "edit-btn";
-      editButton.textContent = "Edit";
-
-      editButton.addEventListener("click", () => {
-        editStudent(student);
-      });
-
-      // DELETE BUTTON
-      const deleteButton = document.createElement("button");
-
-      deleteButton.type = "button";
-      deleteButton.className = "delete-btn";
-      deleteButton.textContent = "Delete";
-
-      deleteButton.addEventListener("click", () => {
-        deleteStudent(student);
-      });
-
-      actionCell.appendChild(editButton);
-      actionCell.appendChild(deleteButton);
-
-      row.appendChild(actionCell);
-      tbody.appendChild(row);
-    });
-
-    table.appendChild(thead);
-    table.appendChild(tbody);
-
-    groupContainer.appendChild(table);
-    studentList.appendChild(groupContainer);
-  });
-}
-
-// ============================================
-// 16. SEARCH AND FILTER
-// ============================================
-
-searchInput.addEventListener("input", displayStudents);
-gradeFilter.addEventListener("change", displayStudents);
-streamFilter.addEventListener("change", displayStudents);
-sectionFilter.addEventListener("change", displayStudents);
-
-// ============================================
-// 17. REFRESH STUDENTS
-// ============================================
-
-refreshBtn.addEventListener("click", loadStudents);
-
-// ============================================
-// 18. EXPORT STUDENTS TO CSV
-// ============================================
-
-function exportStudentsCSV() {
-  const students = getFilteredStudents();
-
-  if (students.length === 0) {
-    alert("There are no students to export.");
-    return;
-  }
-
-  const headers = [
-    "Registration ID",
-    "Full Name",
-    "Email",
-    "Phone Number",
-    "Grade",
-    "Stream",
-    "Section",
-    "Registration Date"
-  ];
-
-  function escapeCSV(value) {
-    let text = String(value ?? "");
-
-    if (/^[\s]*[=+\-@]/.test(text)) {
-      text = "'" + text;
     }
 
-    return '"' + text.replace(/"/g, '""') + '"';
+
+    // Validate phone
+
+    if (!validatePhone(phoneNumber)) {
+
+      showError(
+        "Enter a valid Ethiopian phone number: 09XXXXXXXX, 07XXXXXXXX, +2519XXXXXXXX or +2517XXXXXXXX."
+      );
+
+      return;
+
+    }
+
+
+    // Validate grade
+
+    if (![9, 10, 11, 12].includes(grade)) {
+
+      showError(
+        "Please select a valid grade."
+      );
+
+      return;
+
+    }
+
+
+    // Validate stream
+
+    if (
+      (grade === 11 || grade === 12) &&
+      !["Social", "Natural"].includes(stream)
+    ) {
+
+      showError(
+        "Please select Social or Natural stream."
+      );
+
+      return;
+
+    }
+
+
+    // Validate section
+
+    if (!/^[A-Z]$/.test(section)) {
+
+      showError(
+        "Please select a valid section."
+      );
+
+      return;
+
+    }
+
+
+    // Disable button
+
+    registerBtn.disabled = true;
+
+    registerBtn.textContent = "Submitting...";
+
+
+    try {
+
+      // 9. SEND DATA TO SUPABASE
+
+      const { data, error } =
+        await supabaseClient.rpc(
+          "register_student",
+          {
+            p_full_name: fullName,
+            p_email: email,
+            p_grade: grade,
+            p_stream: stream,
+            p_section: section,
+            p_phone_number: phoneNumber
+          }
+        );
+
+
+      if (error) {
+
+        throw error;
+
+      }
+
+
+      // 10. GET REGISTRATION ID
+
+      let registrationId = null;
+
+      if (typeof data === "string") {
+
+        registrationId = data;
+
+      } else if (Array.isArray(data)) {
+
+        registrationId =
+          data[0]?.registration_id ??
+          data[0]?.register_student ??
+          data[0]?.id;
+
+      } else if (data && typeof data === "object") {
+
+        registrationId =
+          data.registration_id ??
+          data.register_student ??
+          data.id;
+
+      }
+
+
+      if (!registrationId) {
+
+        throw new Error(
+          "Registration was submitted, but the registration ID was not returned. Please contact the school administrator before submitting again."
+        );
+
+      }
+
+
+      // 11. DISPLAY SUCCESS INFORMATION
+
+      successStudentName.textContent = fullName;
+
+      successGrade.textContent = grade;
+
+      successStream.textContent =
+        stream || "Not applicable";
+
+      successSection.textContent = section;
+
+      successRegistrationId.textContent =
+        registrationId;
+
+
+      // 12. SHOW SUCCESS MESSAGE
+
+      registrationForm.style.display = "none";
+
+      registrationMessage.style.display = "block";
+
+      registrationMessage.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+    } catch (error) {
+
+      console.error(
+        "Registration error:",
+        error
+      );
+
+      const message =
+        error.message || "Unknown error";
+
+      if (
+        message.toLowerCase().includes("duplicate") ||
+        message.toLowerCase().includes("already exists")
+      ) {
+
+        showError(
+          "This email or registration information may already exist. Please check your details."
+        );
+
+      } else {
+
+        showError(
+          "Registration failed: " + message
+        );
+
+      }
+
+    } finally {
+
+      // 13. RESTORE BUTTON
+
+      registerBtn.disabled = false;
+
+      registerBtn.textContent =
+        "Submit Registration";
+
+    }
+
   }
-
-  const rows = students.map(student => [
-    student.registration_id,
-    student.full_name,
-    student.email,
-    student.phone_number || "",
-    student.grade,
-    student.stream || "Not applicable",
-    student.section,
-    student.created_at
-      ? new Date(student.created_at).toLocaleDateString()
-      : ""
-  ]);
-
-  const csv = [
-    headers.map(escapeCSV).join(","),
-    ...rows.map(row =>
-      row.map(escapeCSV).join(",")
-    )
-  ].join("\r\n");
-
-  const blob = new Blob(
-    ["\uFEFF" + csv],
-    { type: "text/csv;charset=utf-8;" }
-  );
-
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-
-  const today = new Date().toISOString().slice(0, 10);
-
-  link.href = url;
-  link.download = "Dedu_Students_" + today + ".csv";
-
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-  alert(
-    students.length +
-    " student record(s) exported successfully!"
-  );
-}
-
-exportCsvBtn.addEventListener(
-  "click",
-  exportStudentsCSV
 );
 
-// ============================================
-// 19. SHOW ALL STUDENTS
-// ============================================
 
-totalStudentsCard.addEventListener("click", () => {
-  searchInput.value = "";
-  gradeFilter.value = "";
-  streamFilter.value = "";
-  sectionFilter.value = "";
+// 14. REGISTER ANOTHER STUDENT
 
-  listHeading.textContent =
-    "All Students - Alphabetical Order";
+registerAnotherBtn.addEventListener(
+  "click",
+  function () {
 
-  displayStudents();
-});
+    registrationForm.reset();
 
-// ============================================
-// 20. EDIT STUDENT
-// ============================================
+    clearError();
 
-async function editStudent(student) {
-  const newName = prompt(
-    "Enter student's full name:",
-    student.full_name
-  );
+    registrationMessage.style.display = "none";
 
-  if (newName === null) return;
+    registrationForm.style.display = "block";
 
-  const newEmail = prompt(
-    "Enter student's email:",
-    student.email
-  );
+    updateStreamVisibility();
 
-  if (newEmail === null) return;
+    registrationForm.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
 
-  const newPhone = prompt(
-    "Enter student's phone number:",
-    student.phone_number || ""
-  );
-
-  if (newPhone === null) return;
-
-  const cleanName = newName.trim();
-  const cleanEmail = newEmail.trim().toLowerCase();
-  const cleanPhone = newPhone.trim();
-
-  if (
-    cleanName.length < 3 ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail) ||
-    !/^[0-9+\-\s()]{7,20}$/.test(cleanPhone)
-  ) {
-    alert("Please enter valid student information.");
-    return;
   }
+);
 
-  try {
-    const { data, error } = await supabaseClient
-      .from("students")
-      .update({
-        full_name: cleanName,
-        email: cleanEmail,
-        phone_number: cleanPhone
-      })
-      .eq("id", student.id)
-      .select("id");
 
-    if (error) throw error;
+// 15. INITIAL PAGE STATE
 
-    if (!data || data.length === 0) {
-      throw new Error(
-        "No student was updated. Check administrator permissions."
-      );
-    }
+registrationMessage.style.display = "none";
 
-    alert("Student updated successfully!");
+registrationError.style.display = "none";
 
-    await loadStudents();
-
-  } catch (error) {
-    console.error("Update error:", error);
-
-    if (error.code === "23505") {
-      alert("This email is already registered.");
-    } else {
-      alert("Update failed: " + error.message);
-    }
-  }
-}
-
-// ============================================
-// 21. DELETE STUDENT
-// ============================================
-
-async function deleteStudent(student) {
-  const confirmation = confirm(
-    "Are you sure you want to delete " +
-    student.full_name + "?"
-  );
-
-  if (!confirmation) return;
-
-  try {
-    const { data, error } = await supabaseClient
-      .from("students")
-      .delete()
-      .eq("id", student.id)
-      .select("id");
-
-    if (error) throw error;
-
-    if (!data || data.length === 0) {
-      throw new Error(
-        "No student was deleted. Check administrator permissions."
-      );
-    }
-
-    alert("Student deleted successfully!");
-
-    await loadStudents();
-
-  } catch (error) {
-    console.error("Delete error:", error);
-
-    alert("Unable to delete student: " + error.message);
-  }
-                       }
+console.log(
+  "Dedu Secondary School Registration System Ready."
+);
