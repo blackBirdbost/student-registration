@@ -1,12 +1,15 @@
 
-/* =====================================================
+/* =========================================================
    DEDU SECONDARY SCHOOL
-   COMPLETE RESPONSIVE SCHOOL MANAGEMENT DESIGN
-   VERSION 13
-===================================================== */
+   COMPLETE SCHOOL MANAGEMENT SYSTEM
+   PUBLIC REGISTRATION + ADMIN DASHBOARD
+   VERSION 14
+========================================================= */
 
 
-/* 1. GLOBAL SETTINGS */
+/* =========================================================
+   1. GLOBAL SETTINGS
+========================================================= */
 
 * {
   margin: 0;
@@ -19,17 +22,25 @@
   --primary-light: #1d5fa0;
   --blue: #2563eb;
   --blue-light: #eff6ff;
+
   --success: #16a34a;
   --success-light: #dcfce7;
+
   --danger: #dc2626;
   --danger-light: #fee2e2;
+
   --warning: #d97706;
+  --warning-light: #fef3c7;
+
   --background: #f3f6fb;
   --white: #ffffff;
+
   --text: #1e293b;
   --muted: #64748b;
-  --border: #e2e8f0;
-  --shadow: 0 5px 20px rgba(15, 23, 42, 0.07);
+  --border: #dbe3ee;
+
+  --shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+  --radius: 14px;
 }
 
 html {
@@ -54,23 +65,437 @@ button {
   cursor: pointer;
 }
 
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+[hidden] {
+  display: none !important;
 }
 
-a {
-  text-decoration: none;
-  color: var(--blue);
+
+/* =========================================================
+   2. PUBLIC WEBSITE HEADER
+========================================================= */
+
+.main-header {
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--primary-light)
+  );
+
+  color: var(--white);
+
+  padding: 28px 7%;
+
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  box-shadow: var(--shadow);
 }
+
+.school-logo {
+  width: 65px;
+  height: 65px;
+
+  background: var(--white);
+  color: var(--primary);
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 32px;
+  font-weight: bold;
+
+  border: 3px solid rgba(255, 255, 255, 0.5);
+  flex-shrink: 0;
+}
+
+.main-header h1 {
+  font-size: 27px;
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+
+.main-header p {
+  color: #dbeafe;
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   3. MAIN CONTAINER
+========================================================= */
 
 .container {
-  width: min(1200px, 92%);
-  margin: auto;
+  width: min(100% - 32px, 850px);
+  margin: 35px auto;
 }
 
 
-/* 2. HEADER */
+/* =========================================================
+   4. REGISTRATION SECTIONS
+========================================================= */
+
+.registration-section {
+  background: var(--white);
+
+  padding: 30px;
+
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+
+  margin-bottom: 30px;
+
+  border: 1px solid #e8edf5;
+}
+
+.section-heading {
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.section-heading h2 {
+  color: var(--primary);
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.registration-section > p {
+  color: var(--muted);
+  margin-bottom: 22px;
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   5. FORM GROUPS
+========================================================= */
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+
+  color: var(--text);
+
+  font-weight: 700;
+  font-size: 14px;
+
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+
+  min-height: 48px;
+
+  padding: 12px 14px;
+
+  border: 1px solid var(--border);
+  border-radius: 9px;
+
+  background: #ffffff;
+  color: var(--text);
+
+  outline: none;
+
+  transition: 0.2s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #94a3b8;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--blue);
+
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-group small {
+  display: block;
+
+  margin-top: 6px;
+
+  color: var(--muted);
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   6. PUBLIC BUTTONS
+========================================================= */
+
+.primary-btn {
+  width: 100%;
+
+  min-height: 49px;
+
+  padding: 13px 18px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--primary-light)
+  );
+
+  color: var(--white);
+
+  font-size: 15px;
+  font-weight: 700;
+
+  transition: 0.25s ease;
+}
+
+.primary-btn:hover {
+  background: var(--primary-light);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 6px 15px rgba(18, 59, 101, 0.2);
+}
+
+.primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+/* =========================================================
+   7. ERROR MESSAGES
+========================================================= */
+
+.error-message {
+  color: var(--danger);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  margin: 10px 0;
+
+  min-height: 5px;
+}
+
+
+/* =========================================================
+   8. SUCCESS CARD
+========================================================= */
+
+.success-card {
+  background: var(--white);
+
+  padding: 30px;
+
+  border-radius: var(--radius);
+
+  box-shadow: var(--shadow);
+
+  margin-bottom: 30px;
+
+  border: 1px solid #e8edf5;
+  text-align: center;
+}
+
+.success-circle {
+  width: 65px;
+  height: 65px;
+
+  margin: 0 auto 18px;
+
+  border-radius: 50%;
+
+  background: var(--success-light);
+  color: var(--success);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 35px;
+  font-weight: bold;
+}
+
+.success-card h2 {
+  color: var(--success);
+  margin-bottom: 12px;
+}
+
+.success-card h3 {
+  color: var(--primary);
+  margin: 12px 0;
+}
+
+.success-card p {
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.success-intro {
+  margin-bottom: 15px;
+}
+
+.registration-id-box {
+  background: var(--blue-light);
+
+  border: 1px dashed var(--blue);
+
+  border-radius: 12px;
+
+  padding: 22px;
+
+  margin: 24px 0;
+}
+
+.registration-id-box p:first-child {
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.registration-id-box h3 {
+  color: var(--blue);
+
+  font-size: 25px;
+  letter-spacing: 1px;
+
+  overflow-wrap: anywhere;
+}
+
+.registration-id-box .id-information {
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.success-footer {
+  margin: 15px 0;
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   9. APPLICATION STATUS RESULT
+========================================================= */
+
+#statusResult {
+  margin-top: 25px;
+  text-align: left;
+}
+
+#statusResult h2 {
+  color: var(--primary);
+  text-align: center;
+}
+
+#statusResult p {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+#resultStatus {
+  display: inline-block;
+
+  padding: 4px 12px;
+
+  border-radius: 20px;
+
+  background: var(--warning-light);
+  color: var(--warning);
+
+  font-size: 13px;
+}
+
+#studentIdResult strong {
+  color: var(--success);
+}
+
+
+/* =========================================================
+   10. PUBLIC WEBSITE FOOTER
+========================================================= */
+
+.main-footer {
+  background: var(--primary);
+
+  color: var(--white);
+
+  padding: 22px 15px;
+
+  text-align: center;
+
+  margin-top: 45px;
+}
+
+.main-footer p {
+  font-size: 13px;
+  color: #dbeafe;
+}
+
+
+/* =========================================================
+   11. ADMIN LOGIN LINK
+========================================================= */
+
+.admin-login-link {
+  position: fixed;
+
+  right: 20px;
+  bottom: 20px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 12px 17px;
+
+  background: var(--primary);
+  color: var(--white);
+
+  text-decoration: none;
+
+  border-radius: 30px;
+
+  font-size: 12px;
+  font-weight: bold;
+
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+
+  transition: 0.25s ease;
+
+  z-index: 100;
+}
+
+.admin-login-link:hover {
+  background: var(--primary-light);
+  transform: translateY(-3px);
+}
+
+.admin-login-icon {
+  font-size: 16px;
+}
+
+
+/* =========================================================
+   12. ADMIN PAGE GENERAL SETTINGS
+========================================================= */
 
 .site-header {
   background: linear-gradient(
@@ -78,181 +503,102 @@ a {
     var(--primary),
     var(--primary-light)
   );
-  color: white;
-  padding: 18px 0;
+
+  color: var(--white);
+
+  padding: 22px 5%;
+
   box-shadow: var(--shadow);
 }
 
 .header-content {
+  max-width: 1250px;
+  margin: auto;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
+  gap: 15px;
 }
 
-.logo h2 {
-  font-size: 21px;
-  letter-spacing: 0.5px;
+.logo {
+  font-size: 23px;
+  font-weight: 800;
 }
 
-.logo p {
-  font-size: 13px;
-  opacity: 0.85;
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 15px;
 }
 
 .main-nav a {
-  color: white;
-  font-weight: bold;
-  padding: 10px 16px;
-  border: 1px solid rgba(255,255,255,0.4);
-  border-radius: 8px;
-  transition: 0.3s;
-}
-
-.main-nav a:hover {
-  background: white;
-  color: var(--primary);
-}
-
-
-/* 3. FORMS */
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  margin-bottom: 18px;
-}
-
-.form-group label {
-  font-weight: 600;
+  color: var(--white);
+  text-decoration: none;
   font-size: 14px;
 }
 
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: white;
-  outline: none;
-  transition: 0.2s;
+
+/* =========================================================
+   13. ADMIN CONTAINER AND HEADINGS
+========================================================= */
+
+.admin-section,
+.dashboard-section {
+  width: min(95%, 1250px);
+  margin: 35px auto;
 }
 
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
-}
-
-
-/* 4. BUTTONS */
-
-.btn {
-  display: inline-flex;
-  justify-content: center;
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  padding: 11px 18px;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
-  transition: 0.2s;
+
+  gap: 15px;
+  flex-wrap: wrap;
+
+  margin-bottom: 25px;
 }
 
-.btn-primary {
-  background: var(--primary);
-  color: white;
+.dashboard-header h1,
+.dashboard-header h2 {
+  color: var(--primary);
 }
 
-.btn-primary:hover {
-  background: var(--primary-light);
-}
-
-.btn-secondary {
-  background: #e2e8f0;
-  color: var(--text);
-}
-
-.btn-secondary:hover {
-  background: #cbd5e1;
-}
-
-.btn-success {
-  background: var(--success);
-  color: white;
-}
-
-.btn-danger {
-  background: var(--danger);
-  color: white;
-}
-
-.btn-success:hover,
-.btn-danger:hover {
-  opacity: 0.85;
-}
-
-.full-width {
-  width: 100%;
-}
-
-.approve-btn,
-.edit-btn,
-.reject-btn,
-.delete-btn {
-  border: none;
-  padding: 8px 12px;
-  margin: 4px;
-  border-radius: 6px;
-  font-weight: bold;
-  color: white;
-}
-
-.approve-btn {
-  background: var(--success);
-}
-
-.reject-btn,
-.delete-btn {
-  background: var(--danger);
-}
-
-.edit-btn {
-  background: var(--blue);
+.dashboard-header p {
+  color: var(--muted);
+  font-size: 14px;
 }
 
 
-/* 5. ADMIN LOGIN */
+/* =========================================================
+   14. ADMIN LOGIN CARD
+========================================================= */
 
 .auth-section {
-  min-height: 78vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 45px 15px;
+  width: min(95%, 460px);
+  margin: 65px auto;
 }
 
 .auth-card {
-  width: 100%;
-  max-width: 440px;
-  background: white;
-  padding: 38px;
-  border-radius: 16px;
-  box-shadow: 0 12px 40px rgba(15,23,42,0.12);
-  border-top: 5px solid var(--primary);
+  background: var(--white);
+
+  padding: 32px;
+
+  border-radius: var(--radius);
+
+  box-shadow: var(--shadow);
+
+  border: 1px solid #e8edf5;
 }
 
 .auth-header {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 25px;
 }
 
-.auth-header h1 {
+.auth-header h2 {
   color: var(--primary);
-  font-size: 28px;
   margin-bottom: 8px;
 }
 
@@ -263,190 +609,343 @@ a {
 
 .auth-footer {
   text-align: center;
-  margin-top: 24px;
-  font-size: 14px;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 13px;
 }
 
-.auth-footer a {
-  font-weight: bold;
-}
+
+/* =========================================================
+   15. ADMIN MESSAGES
+========================================================= */
 
 .message {
-  color: var(--danger);
+  padding: 12px 14px;
+
+  margin: 12px 0;
+
+  border-radius: 8px;
+
   font-size: 13px;
-  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.message:empty {
+  display: none;
+}
+
+.message.success {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.message.error {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.message.warning {
+  background: var(--warning-light);
+  color: var(--warning);
 }
 
 
-/* 6. DASHBOARD HEADER */
+/* =========================================================
+   16. ADMIN BUTTONS
+========================================================= */
 
-#dashboardSection {
-  padding-top: 35px;
-  padding-bottom: 45px;
-}
-
-.dashboard-header {
-  display: flex;
-  justify-content: space-between;
+.btn {
+  display: inline-flex;
   align-items: center;
-  gap: 20px;
-  background: white;
-  padding: 25px;
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-  margin-bottom: 30px;
+  justify-content: center;
+
+  padding: 10px 16px;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition: 0.2s ease;
 }
 
-.dashboard-header h1 {
-  color: var(--primary);
-  font-size: 27px;
+.btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
 }
 
-.dashboard-header p {
-  color: var(--muted);
+.btn-primary {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.btn-secondary {
+  background: #e2e8f0;
+  color: var(--text);
+}
+
+.btn-success {
+  background: var(--success);
+  color: var(--white);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: var(--white);
+}
+
+.full-width {
+  width: 100%;
 }
 
 
-/* 7. STATISTICS */
+/* =========================================================
+   17. ADMIN ACTION BUTTONS
+========================================================= */
+
+.approve-btn {
+  background: var(--success);
+  color: var(--white);
+}
+
+.edit-btn {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.reject-btn {
+  background: var(--warning);
+  color: var(--white);
+}
+
+.delete-btn {
+  background: var(--danger);
+  color: var(--white);
+}
+
+
+/* =========================================================
+   18. ADMIN STATISTICS
+========================================================= */
 
 .stats-section {
-  margin-bottom: 35px;
-}
-
-.stats-section > h2 {
-  margin-bottom: 18px;
-  color: var(--primary);
+  margin: 25px 0;
 }
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(180px, 1fr)
+  );
+
   gap: 18px;
 }
 
 .stat-card {
-  background: white;
+  background: var(--white);
+
   padding: 22px;
+
   border-radius: 12px;
+
   box-shadow: var(--shadow);
-  border-left: 4px solid var(--blue);
-  transition: transform 0.2s, box-shadow 0.2s;
+
+  border: 1px solid #e8edf5;
+
+  transition: 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
 }
 
 .stat-card h3 {
-  font-size: 14px;
   color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 10px;
 }
 
-.stat-card p {
-  font-size: 30px;
-  font-weight: bold;
+.stat-card p,
+.stat-card strong {
   color: var(--primary);
-  margin-top: 8px;
+  font-size: 27px;
+  font-weight: 800;
 }
 
 #totalStudentsCard {
   cursor: pointer;
 }
 
-#totalStudentsCard:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(15,23,42,0.12);
-}
 
-#totalStudentsCard small {
-  color: var(--muted);
-}
-
-
-/* 8. DASHBOARD CARDS */
+/* =========================================================
+   19. ADMIN DASHBOARD CARDS
+========================================================= */
 
 .dashboard-card {
-  background: white;
-  padding: 25px;
-  margin-bottom: 30px;
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
+  background: var(--white);
 
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
+  padding: 24px;
+
   margin-bottom: 25px;
+
+  border-radius: var(--radius);
+
+  box-shadow: var(--shadow);
+
+  border: 1px solid #e8edf5;
 }
 
-.section-heading h2 {
+.dashboard-card h2 {
   color: var(--primary);
-  font-size: 21px;
-}
-
-.section-heading p {
-  color: var(--muted);
-  font-size: 14px;
+  margin-bottom: 15px;
 }
 
 .dashboard-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  align-items: center;
+}
+
+.dashboard-actions button {
+  min-width: 110px;
 }
 
 
-/* 9. PENDING APPLICATIONS */
+/* =========================================================
+   20. ADMIN SECTION HEADINGS
+========================================================= */
+
+.dashboard-card .section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dashboard-card .section-heading h2 {
+  margin: 0;
+}
+
+
+/* =========================================================
+   21. PENDING APPLICATIONS
+========================================================= */
 
 .pending-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }
+
+.pending-list > div,
+.pending-item {
+  background: #f8fafc;
+
+  border: 1px solid var(--border);
+
+  padding: 18px;
+
+  border-radius: 10px;
+}
+
+.pending-list h3,
+.pending-item h3 {
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.pending-list p,
+.pending-item p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+.pending-list button,
+.pending-item button {
+  margin: 10px 6px 0 0;
+}
+
+
+/* =========================================================
+   22. CLASS GROUPS
+========================================================= */
 
 .class-group {
   background: #f8fafc;
+
   border: 1px solid var(--border);
+
   border-radius: 10px;
+
   padding: 18px;
+
   margin-bottom: 20px;
 }
 
 .class-group h3 {
   color: var(--primary);
-  margin-bottom: 14px;
-  overflow-wrap: anywhere;
-}
-
-.class-group p {
-  font-size: 14px;
-  margin-bottom: 7px;
-  overflow-wrap: anywhere;
-}
-
-.pending-list .class-group {
-  background: white;
-  border-left: 4px solid var(--warning);
-  box-shadow: var(--shadow);
+  margin-bottom: 12px;
 }
 
 
-/* 10. FILTERS */
+/* =========================================================
+   23. ADMIN FILTERS
+========================================================= */
 
 .filters-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(170px, 1fr)
+  );
+
   gap: 15px;
-  margin-bottom: 25px;
+
+  margin-bottom: 20px;
 }
 
-.filters-grid .form-group {
-  margin-bottom: 0;
+.filters-grid input,
+.filters-grid select {
+  width: 100%;
+
+  min-height: 44px;
+
+  padding: 10px 12px;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  background: var(--white);
+
+  outline: none;
+}
+
+.filters-grid input:focus,
+.filters-grid select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
 
-/* 11. STUDENT TABLES */
+/* =========================================================
+   24. ADMIN STUDENT TABLE
+========================================================= */
 
-.table-container,
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
 .student-list {
   width: 100%;
   overflow-x: auto;
@@ -454,69 +953,123 @@ a {
 
 .student-list table {
   width: 100%;
-  min-width: 850px;
+
   border-collapse: collapse;
-  margin-top: 12px;
-  background: white;
+
+  min-width: 750px;
+
+  background: var(--white);
 }
 
 .student-list th,
 .student-list td {
-  padding: 12px 10px;
-  border: 1px solid var(--border);
+  padding: 13px 12px;
+
+  border-bottom: 1px solid var(--border);
+
   text-align: left;
   font-size: 13px;
 }
 
 .student-list th {
   background: var(--primary);
-  color: white;
-  white-space: nowrap;
+
+  color: var(--white);
+
+  font-weight: 700;
 }
 
-.student-list tr:nth-child(even) {
+.student-list tr:hover td {
   background: #f8fafc;
 }
 
-.student-list tr:hover {
-  background: var(--blue-light);
+.student-list td button {
+  margin: 3px;
 }
 
-.student-list td {
-  overflow-wrap: anywhere;
+
+/* =========================================================
+   25. ADMIN STATUS LABELS
+========================================================= */
+
+.status-approved {
+  color: var(--success);
+  background: var(--success-light);
+
+  padding: 4px 10px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: bold;
 }
 
-.empty-message {
-  color: var(--muted);
-  padding: 20px;
+.status-pending {
+  color: var(--warning);
+  background: var(--warning-light);
+
+  padding: 4px 10px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.status-rejected {
+  color: var(--danger);
+  background: var(--danger-light);
+
+  padding: 4px 10px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: bold;
+}
+
+
+/* =========================================================
+   26. ADMIN FOOTER
+========================================================= */
+
+.dashboard-footer,
+.site-footer {
   text-align: center;
-}
 
+  padding: 22px;
 
-/* 12. FOOTER */
+  margin-top: 35px;
 
-.dashboard-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 20px 0;
-  border-top: 1px solid var(--border);
   color: var(--muted);
+
+  font-size: 13px;
 }
 
 .site-footer {
   background: var(--primary);
-  color: white;
-  text-align: center;
-  padding: 20px;
-  font-size: 13px;
+  color: #dbeafe;
 }
 
 
-/* 13. HIDDEN ELEMENTS */
+/* =========================================================
+   27. GENERAL UTILITIES
+========================================================= */
 
-[hidden] {
-  display: none !important;
+.text-center {
+  text-align: center;
+}
+
+.text-success {
+  color: var(--success);
+}
+
+.text-danger {
+  color: var(--danger);
+}
+
+.text-muted {
+  color: var(--muted);
 }
 
 .hidden {
@@ -524,31 +1077,146 @@ a {
 }
 
 
-/* 14. RESPONSIVE DESIGN */
+/* =========================================================
+   28. TABLET RESPONSIVE DESIGN
+========================================================= */
 
 @media (max-width: 768px) {
 
+  .main-header {
+    padding: 22px 5%;
+  }
+
+  .main-header h1 {
+    font-size: 22px;
+  }
+
   .container {
+    width: min(100% - 24px, 850px);
+    margin: 22px auto;
+  }
+
+  .registration-section,
+  .success-card {
+    padding: 23px;
+  }
+
+  .admin-section,
+  .dashboard-section {
     width: 94%;
+    margin: 25px auto;
   }
 
   .header-content {
     flex-direction: column;
-    text-align: center;
+    align-items: flex-start;
+  }
+
+  .main-nav {
+    flex-wrap: wrap;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-card {
+    padding: 18px;
+  }
+
+  .filters-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+/* =========================================================
+   29. MOBILE RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .main-header {
+    padding: 20px 16px;
+    gap: 12px;
+  }
+
+  .school-logo {
+    width: 52px;
+    height: 52px;
+    font-size: 26px;
+  }
+
+  .main-header h1 {
+    font-size: 19px;
+  }
+
+  .main-header p {
+    font-size: 12px;
+  }
+
+  .container {
+    width: calc(100% - 22px);
+    margin: 18px auto;
+  }
+
+  .registration-section,
+  .success-card {
+    padding: 19px;
+    border-radius: 11px;
+  }
+
+  .section-heading h2 {
+    font-size: 21px;
+  }
+
+  .form-group input,
+  .form-group select {
+    min-height: 46px;
+  }
+
+  .primary-btn {
+    min-height: 47px;
+  }
+
+  .registration-id-box {
+    padding: 17px;
+  }
+
+  .registration-id-box h3 {
+    font-size: 21px;
+  }
+
+  .admin-login-link {
+    right: 12px;
+    bottom: 12px;
+
+    padding: 10px 13px;
+    font-size: 10px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 15px;
+  }
+
+  .stat-card p,
+  .stat-card strong {
+    font-size: 22px;
+  }
+
+  .filters-grid {
+    grid-template-columns: 1fr;
   }
 
   .dashboard-header {
+    align-items: flex-start;
     flex-direction: column;
-    align-items: stretch;
-  }
-
-  .dashboard-header h1 {
-    font-size: 23px;
-  }
-
-  .section-heading {
-    flex-direction: column;
-    align-items: stretch;
   }
 
   .dashboard-actions {
@@ -560,49 +1228,50 @@ a {
   }
 
   .auth-card {
-    padding: 25px 20px;
+    padding: 23px;
   }
 
-  .dashboard-card {
-    padding: 18px;
-  }
-
-  .dashboard-footer {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .pending-list > div,
+  .pending-item {
+    padding: 14px;
   }
 
 }
 
-@media (max-width: 420px) {
 
-  .stats-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+/* =========================================================
+   30. SMALL MOBILE DEVICES
+========================================================= */
+
+@media (max-width: 380px) {
+
+  .main-header h1 {
+    font-size: 17px;
   }
 
-  .stat-card {
+  .main-header p {
+    font-size: 11px;
+  }
+
+  .section-heading h2 {
+    font-size: 19px;
+  }
+
+  .registration-section,
+  .success-card {
     padding: 15px;
   }
 
-  .stat-card p {
-    font-size: 24px;
+  .stats-grid {
+    grid-template-columns: 1fr;
   }
 
-  .auth-header h1 {
-    font-size: 24px;
+  .stat-card {
+    padding: 14px;
   }
 
-  .dashboard-actions {
-    flex-direction: column;
-  }
-
-  .dashboard-actions .btn {
-    width: 100%;
+  .admin-login-link {
+    font-size: 9px;
   }
 
 }
