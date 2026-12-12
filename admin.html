@@ -9,21 +9,29 @@
 
   <title>Dedu Secondary School | Admin Dashboard</title>
 
-  <link rel="stylesheet" href="style.css?v=12">
+  <!-- MAIN STYLESHEET -->
+  <link rel="stylesheet" href="style.css?v=13">
 
+  <!-- SUPABASE LIBRARY -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- ADMIN JAVASCRIPT -->
   <script src="admin.js?v=3" defer></script>
 </head>
 
 <body>
 
-  <!-- HEADER -->
+  <!-- =========================================
+       SCHOOL HEADER
+  ========================================== -->
+
   <header class="site-header">
+
     <div class="container header-content">
 
       <div class="logo">
         <h2>DEDU SECONDARY SCHOOL</h2>
-        <p>School Management System</p>
+        <p>Student Management System</p>
       </div>
 
       <nav class="main-nav">
@@ -31,65 +39,92 @@
       </nav>
 
     </div>
+
   </header>
 
 
   <main class="container">
 
-    <!-- =====================================
-         ADMIN LOGIN
-    ====================================== -->
+    <!-- =========================================
+         ADMIN LOGIN SECTION
+    ========================================== -->
 
     <section id="adminLoginSection" class="auth-section">
 
       <div class="auth-card">
 
         <div class="auth-header">
-          <h1>Admin Login</h1>
-          <p>Sign in to manage school applications.</p>
+
+          <h1>Administrator Login</h1>
+
+          <p>
+            Welcome to Dedu Secondary School Administration.
+            Please sign in to continue.
+          </p>
+
         </div>
+
 
         <form id="loginForm">
 
           <div class="form-group">
-            <label for="adminEmail">Admin Email</label>
+
+            <label for="adminEmail">
+              Email Address
+            </label>
 
             <input
               type="email"
               id="adminEmail"
-              placeholder="Enter admin email"
+              placeholder="Enter administrator email"
               autocomplete="username"
               required
             >
+
           </div>
 
+
           <div class="form-group">
-            <label for="adminPassword">Password</label>
+
+            <label for="adminPassword">
+              Password
+            </label>
 
             <input
               type="password"
               id="adminPassword"
-              placeholder="Enter admin password"
+              placeholder="Enter administrator password"
               autocomplete="current-password"
               required
             >
+
           </div>
 
-          <p id="loginMessage" class="message" role="alert"></p>
+
+          <p
+            id="loginMessage"
+            class="message"
+            role="alert"
+            aria-live="polite"
+          ></p>
+
 
           <button
             type="submit"
             class="btn btn-primary full-width"
           >
-            Login
+            Login to Dashboard
           </button>
 
         </form>
 
+
         <div class="auth-footer">
+
           <a href="index.html">
-            Back to Public Website
+            ← Back to School Website
           </a>
+
         </div>
 
       </div>
@@ -97,20 +132,28 @@
     </section>
 
 
-    <!-- =====================================
+
+    <!-- =========================================
          ADMIN DASHBOARD
-    ====================================== -->
+    ========================================== -->
 
     <section id="dashboardSection" hidden>
 
-      <!-- DASHBOARD HEADER -->
+
+      <!-- DASHBOARD TOP HEADER -->
 
       <div class="dashboard-header">
 
         <div>
+
           <h1>Admin Dashboard</h1>
-          <p>Manage Dedu Secondary School students.</p>
+
+          <p>
+            Manage student registration and school records.
+          </p>
+
         </div>
+
 
         <button
           type="button"
@@ -123,15 +166,20 @@
       </div>
 
 
-      <!-- =================================
-           STATISTICS
-      ================================== -->
+
+      <!-- =====================================
+           SCHOOL STATISTICS
+      ====================================== -->
 
       <section class="stats-section">
 
         <h2>School Statistics</h2>
 
+
         <div class="stats-grid">
+
+
+          <!-- TOTAL STUDENTS -->
 
           <div
             class="stat-card"
@@ -140,58 +188,109 @@
             tabindex="0"
             title="Click to show all approved students"
           >
+
             <h3>Total Students</h3>
+
             <p id="totalStudents">0</p>
-            <small>Click to view all approved students</small>
+
+            <small>
+              Click to view approved students
+            </small>
+
           </div>
 
+
+          <!-- GRADE 9 -->
+
           <div class="stat-card">
+
             <h3>Grade 9</h3>
+
             <p id="grade9Count">0</p>
+
           </div>
 
+
+          <!-- GRADE 10 -->
+
           <div class="stat-card">
+
             <h3>Grade 10</h3>
+
             <p id="grade10Count">0</p>
+
           </div>
 
+
+          <!-- GRADE 11 -->
+
           <div class="stat-card">
+
             <h3>Grade 11</h3>
+
             <p id="grade11Count">0</p>
+
           </div>
 
+
+          <!-- GRADE 12 -->
+
           <div class="stat-card">
+
             <h3>Grade 12</h3>
+
             <p id="grade12Count">0</p>
+
           </div>
 
+
+          <!-- SOCIAL STREAM -->
+
           <div class="stat-card">
+
             <h3>Social Stream</h3>
+
             <p id="socialCount">0</p>
+
           </div>
 
+
+          <!-- NATURAL STREAM -->
+
           <div class="stat-card">
+
             <h3>Natural Stream</h3>
+
             <p id="naturalCount">0</p>
+
           </div>
+
 
         </div>
 
       </section>
 
 
-      <!-- =================================
+
+      <!-- =====================================
            PENDING APPLICATIONS
-      ================================== -->
+      ====================================== -->
 
       <section class="dashboard-card">
+
 
         <div class="section-heading">
 
           <div>
+
             <h2>Pending Applications</h2>
-            <p>Review and manage new student applications.</p>
+
+            <p>
+              Review new student applications and make decisions.
+            </p>
+
           </div>
+
 
           <button
             type="button"
@@ -203,31 +302,48 @@
 
         </div>
 
+
+        <!-- PENDING STUDENT RECORDS -->
+
         <div
           id="pendingStudents"
           class="pending-list"
           aria-live="polite"
         >
-          Loading applications...
+
+          Loading pending applications...
+
         </div>
+
 
       </section>
 
 
-      <!-- =================================
+
+      <!-- =====================================
            APPROVED STUDENTS
-      ================================== -->
+      ====================================== -->
 
       <section class="dashboard-card">
+
 
         <div class="section-heading">
 
           <div>
-            <h2 id="listHeading">Approved Students</h2>
-            <p>Search, filter and manage approved students.</p>
+
+            <h2 id="listHeading">
+              Approved Students
+            </h2>
+
+            <p>
+              Search, filter, edit and manage approved student records.
+            </p>
+
           </div>
 
+
           <div class="dashboard-actions">
+
 
             <button
               type="button"
@@ -237,6 +353,7 @@
               Refresh Students
             </button>
 
+
             <button
               type="button"
               id="exportCsvBtn"
@@ -245,44 +362,98 @@
               Export CSV
             </button>
 
+
           </div>
 
         </div>
 
 
-        <!-- STUDENT FILTERS -->
+
+        <!-- =================================
+             STUDENT FILTERS
+        ================================== -->
 
         <div class="filters-grid">
 
+
+          <!-- GRADE FILTER -->
+
           <div class="form-group">
-            <label for="gradeFilter">Grade</label>
+
+            <label for="gradeFilter">
+              Filter by Grade
+            </label>
 
             <select id="gradeFilter">
-              <option value="">All Grades</option>
-              <option value="9">Grade 9</option>
-              <option value="10">Grade 10</option>
-              <option value="11">Grade 11</option>
-              <option value="12">Grade 12</option>
+
+              <option value="">
+                All Grades
+              </option>
+
+              <option value="9">
+                Grade 9
+              </option>
+
+              <option value="10">
+                Grade 10
+              </option>
+
+              <option value="11">
+                Grade 11
+              </option>
+
+              <option value="12">
+                Grade 12
+              </option>
+
             </select>
+
           </div>
 
 
+
+          <!-- STREAM FILTER -->
+
           <div class="form-group">
-            <label for="streamFilter">Stream</label>
+
+            <label for="streamFilter">
+              Filter by Stream
+            </label>
 
             <select id="streamFilter">
-              <option value="">All Streams</option>
-              <option value="Social">Social</option>
-              <option value="Natural">Natural</option>
+
+              <option value="">
+                All Streams
+              </option>
+
+              <option value="Social">
+                Social
+              </option>
+
+              <option value="Natural">
+                Natural
+              </option>
+
             </select>
+
           </div>
 
 
+
+          <!-- SECTION FILTER -->
+
           <div class="form-group">
-            <label for="sectionFilter">Section</label>
+
+            <label for="sectionFilter">
+              Filter by Section
+            </label>
 
             <select id="sectionFilter">
-              <option value="">All Sections</option>
+
+              <option value="">
+                All Sections
+              </option>
+
               <option value="A">Section A</option>
               <option value="B">Section B</option>
               <option value="C">Section C</option>
@@ -309,57 +480,89 @@
               <option value="X">Section X</option>
               <option value="Y">Section Y</option>
               <option value="Z">Section Z</option>
+
             </select>
+
           </div>
 
 
+
+          <!-- SEARCH -->
+
           <div class="form-group">
-            <label for="searchInput">Search Students</label>
+
+            <label for="searchInput">
+              Search Students
+            </label>
 
             <input
               type="search"
               id="searchInput"
-              placeholder="Search name, email, phone or ID"
+              placeholder="Name, email, phone or student ID"
             >
+
           </div>
+
 
         </div>
 
 
-        <!-- STUDENT LIST
-             JavaScript creates the student groups and tables here.
-        -->
+
+        <!-- =================================
+             STUDENT RECORDS
+        ================================== -->
 
         <div
           id="studentList"
           class="student-list"
           aria-live="polite"
         >
-          Loading students...
+
+          Loading student records...
+
         </div>
+
 
       </section>
 
 
-      <!-- DASHBOARD FOOTER -->
+
+      <!-- =====================================
+           DASHBOARD FOOTER
+      ====================================== -->
 
       <footer class="dashboard-footer">
-        <p>Dedu Secondary School Management System</p>
-        <a href="index.html">Visit Public Website</a>
+
+        <p>
+          Dedu Secondary School Management System
+        </p>
+
+        <a href="index.html">
+          Visit Public Website
+        </a>
+
       </footer>
+
 
     </section>
 
   </main>
 
 
-  <!-- FOOTER -->
+
+  <!-- =========================================
+       WEBSITE FOOTER
+  ========================================== -->
 
   <footer class="site-footer">
+
     <p>
-      © 2026 Dedu Secondary School. All Rights Reserved.
+      © 2026 Dedu Secondary School.
+      All Rights Reserved.
     </p>
+
   </footer>
+
 
 </body>
 </html>
