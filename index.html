@@ -1,15 +1,14 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#123b65">
 
-  <title>Dedu Secondary School | Student Portal</title>
+  <title>Dedu Secondary School</title>
 
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js?v=10" defer></script>
@@ -18,89 +17,61 @@
 <body>
 
   <!-- SCHOOL HEADER -->
-
   <header class="main-header">
-
     <div class="school-logo">DS</div>
 
     <div>
       <h1>Dedu Secondary School</h1>
-      <p>Student Registration Portal</p>
+      <p>Student Registration System</p>
     </div>
-
   </header>
-
 
   <main class="container">
 
-    <!-- REGISTRATION SECTION -->
-
+    <!-- REGISTRATION FORM -->
     <section class="registration-section">
 
       <div class="section-heading">
         <h2>Student Registration</h2>
-        <p>Complete the form to apply for admission.</p>
+        <p>Complete the form below to register.</p>
       </div>
-
 
       <form id="registrationForm">
 
         <div class="form-group">
           <label for="fullName">Full Name</label>
-
           <input
             type="text"
             id="fullName"
-            name="fullName"
             placeholder="Enter your full name"
-            minlength="3"
-            maxlength="50"
-            autocomplete="name"
             required
           >
-
-          <small>Use 3–50 English letters.</small>
         </div>
-
 
         <div class="form-group">
           <label for="email">Email Address</label>
-
           <input
             type="email"
             id="email"
-            name="email"
-            placeholder="example@gmail.com"
-            autocomplete="email"
+            placeholder="Enter your email"
             required
           >
         </div>
-
 
         <div class="form-group">
           <label for="phoneNumber">Phone Number</label>
-
           <input
             type="tel"
             id="phoneNumber"
-            name="phoneNumber"
-            placeholder="09XXXXXXXX or +2519XXXXXXXX"
-            autocomplete="tel"
+            placeholder="09XXXXXXXX"
             required
           >
-
-          <small>
-            Accepted formats: 09XXXXXXXX, 07XXXXXXXX,
-            +2519XXXXXXXX or +2517XXXXXXXX.
-          </small>
         </div>
-
 
         <div class="form-group">
           <label for="grade">Grade</label>
-
-          <select id="grade" name="grade" required>
-            <option value="">Choose Grade</option>
+          <select id="grade" required>
+            <option value="">Select Grade</option>
             <option value="9">Grade 9</option>
             <option value="10">Grade 10</option>
             <option value="11">Grade 11</option>
@@ -108,219 +79,147 @@
           </select>
         </div>
 
-
-        <div
-          class="form-group"
-          id="streamContainer"
-          style="display:none;"
-        >
-
+        <div class="form-group" id="streamContainer">
           <label for="stream">Stream</label>
-
-          <select id="stream" name="stream">
-            <option value="">Choose Stream</option>
-            <option value="Natural">Natural</option>
-            <option value="Social">Social</option>
+          <select id="stream">
+            <option value="">Select Stream</option>
+            <option value="Natural">Natural Science</option>
+            <option value="Social">Social Science</option>
           </select>
-
         </div>
-
 
         <div class="form-group">
           <label for="section">Section</label>
-
-          <select id="section" name="section" required>
-            <option value="">Choose Section</option>
+          <select id="section" required>
+            <option value="">Select Section</option>
           </select>
         </div>
 
+        <div id="registrationError" class="error-message hidden"></div>
 
-        <p
-          id="registrationError"
-          class="error-message"
-          style="display:none;"
-          role="alert"
-        ></p>
-
-
-        <button
-          type="submit"
-          id="registerBtn"
-          class="primary-btn"
-        >
-          Register Student
+        <button type="submit" id="registerBtn" class="primary-btn">
+          Submit Registration
         </button>
 
       </form>
+    </section>
 
+    <!-- REGISTRATION SUCCESS -->
+    <section id="successCard" class="success-card hidden">
 
-      <!-- SUCCESS CARD -->
+      <div class="success-circle">✓</div>
 
-      <div
-        id="registrationMessage"
-        class="success-card"
-        style="display:none;"
-        aria-live="polite"
-      >
+      <h2>Registration Successful!</h2>
 
-        <div class="success-circle">✓</div>
+      <p id="registrationMessage">
+        Your registration has been submitted successfully.
+      </p>
 
-        <h2>Registration Successful!</h2>
+      <div class="success-details">
 
-        <p class="success-intro">
-          Your application has been submitted successfully.
+        <p>
+          <strong>Student Name:</strong>
+          <span id="successStudentName"></span>
         </p>
 
-        <h3 id="successStudentName"></h3>
-
-        <p id="successGrade"></p>
-        <p id="successStream"></p>
-        <p id="successSection"></p>
-
-
-        <div class="registration-id-box">
-
-          <p>Your Registration ID</p>
-
-          <h3 id="successRegistrationId"></h3>
-
-          <p class="id-information">
-            Keep this ID safe. You need it to check
-            your application status.
-          </p>
-
-        </div>
-
-
-        <p class="success-footer">
-          Thank you for applying to Dedu Secondary School.
+        <p>
+          <strong>Grade:</strong>
+          <span id="successGrade"></span>
         </p>
 
+        <p>
+          <strong>Stream:</strong>
+          <span id="successStream"></span>
+        </p>
 
-        <button
-          type="button"
-          id="registerAnotherBtn"
-          class="secondary-btn"
-        >
-          Register Another Student
-        </button>
+        <p>
+          <strong>Section:</strong>
+          <span id="successSection"></span>
+        </p>
 
       </div>
 
+      <div class="registration-id-box">
+        <p>Your Registration ID</p>
+        <h3 id="successRegistrationId"></h3>
+      </div>
+
+      <p>
+        Keep your Registration ID. You will need it to check your application status.
+      </p>
+
+      <button
+        type="button"
+        id="registerAnotherBtn"
+        class="secondary-btn"
+      >
+        Register Another Student
+      </button>
+
     </section>
 
-
-    <!-- STATUS CHECKER -->
-
+    <!-- APPLICATION STATUS CHECKER -->
     <section class="registration-section">
 
       <div class="section-heading">
         <h2>Check Application Status</h2>
-
-        <p>
-          Find out whether your application is pending,
-          approved or rejected.
-        </p>
+        <p>Enter your Registration ID and email address.</p>
       </div>
-
 
       <form id="statusCheckForm">
 
         <div class="form-group">
-
-          <label for="checkRegistrationId">
-            Registration ID
-          </label>
-
+          <label for="checkRegistrationId">Registration ID</label>
           <input
             type="text"
             id="checkRegistrationId"
-            name="registrationId"
-            placeholder="Enter your Registration ID"
+            placeholder="Enter Registration ID"
             required
           >
-
         </div>
 
-
         <div class="form-group">
-
-          <label for="checkEmail">
-            Registered Email Address
-          </label>
-
+          <label for="checkEmail">Email Address</label>
           <input
             type="email"
             id="checkEmail"
-            name="email"
-            placeholder="Enter your registered email"
+            placeholder="Enter registered email"
             required
           >
-
         </div>
 
-
-        <p
-          id="statusCheckError"
-          class="error-message"
-          style="display:none;"
-          role="alert"
-        ></p>
-
+        <div id="statusCheckError" class="error-message hidden"></div>
 
         <button
           type="submit"
           id="checkStatusBtn"
           class="primary-btn"
         >
-          Check My Status
+          Check Status
         </button>
 
       </form>
 
+      <div id="statusResult" class="hidden">
 
-      <!-- STATUS RESULT CARD -->
-
-      <div
-        id="statusResult"
-        class="success-card"
-        style="display:none; margin-top:25px;"
-        aria-live="polite"
-      >
-
-        <h2>Application Information</h2>
-
-        <div class="registration-id-box">
-
-          <p>Registration ID</p>
-
-          <h3 id="resultRegistrationId"></h3>
-
-        </div>
-
+        <h3>Application Information</h3>
 
         <p>
-          <strong>Application Status:</strong>
+          <strong>Registration ID:</strong>
+          <span id="resultRegistrationId"></span>
         </p>
 
-        <h3 id="resultStatus"></h3>
+        <p>
+          <strong>Status:</strong>
+          <span id="resultStatus"></span>
+        </p>
 
-
-        <div
-          id="studentIdResult"
-          style="display:none;"
-        >
-
-          <div class="registration-id-box">
-
-            <p>Assigned Student ID</p>
-
-            <h3 id="resultStudentId"></h3>
-
-          </div>
-
+        <div id="studentIdResult" class="hidden">
+          <p>
+            <strong>Student ID:</strong>
+            <span id="resultStudentId"></span>
+          </p>
         </div>
-
 
         <p id="statusInformation"></p>
 
@@ -330,15 +229,20 @@
 
   </main>
 
-
   <!-- FOOTER -->
-
   <footer class="main-footer">
 
     <p>
-      &copy; 2026 Dedu Secondary School.
-      All Rights Reserved.
+      &copy; 2026 Dedu Secondary School. All Rights Reserved.
     </p>
+
+    <p>
+      Student Registration System
+    </p>
+
+    <a href="admin.html" class="admin-login-link">
+      Admin Login
+    </a>
 
   </footer>
 
