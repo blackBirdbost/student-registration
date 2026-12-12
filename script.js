@@ -2,7 +2,7 @@
 /* =====================================================
    DEDU SECONDARY SCHOOL
    STUDENT REGISTRATION + STATUS CHECKER
-   VERSION 11
+   VERSION 12 - GENDER SUPPORT
 ===================================================== */
 
 
@@ -49,6 +49,9 @@ const emailInput =
 
 const phoneInput =
   getElement("phoneNumber");
+
+const genderInput =
+  getElement("gender");
 
 const gradeInput =
   getElement("grade");
@@ -138,6 +141,7 @@ const requiredElements = [
   fullNameInput,
   emailInput,
   phoneInput,
+  genderInput,
   gradeInput,
   streamInput,
   streamContainer,
@@ -300,6 +304,13 @@ function validatePhone(phone) {
 }
 
 
+function validateGender(gender) {
+
+  return ["Male", "Female"].includes(gender);
+
+}
+
+
 // =====================================================
 // 8. ERROR DISPLAY FUNCTIONS
 // =====================================================
@@ -365,6 +376,9 @@ registrationForm.addEventListener(
     const phoneNumber =
       phoneInput.value.trim();
 
+    const gender =
+      genderInput.value;
+
     const grade =
       Number(gradeInput.value);
 
@@ -409,6 +423,19 @@ registrationForm.addEventListener(
 
       showRegistrationError(
         "Enter a valid Ethiopian phone number: 09XXXXXXXX, 07XXXXXXXX, +2519XXXXXXXX or +2517XXXXXXXX."
+      );
+
+      return;
+
+    }
+
+
+    // VALIDATE GENDER
+
+    if (!validateGender(gender)) {
+
+      showRegistrationError(
+        "Please select Male or Female."
       );
 
       return;
@@ -478,7 +505,8 @@ registrationForm.addEventListener(
             p_grade: grade,
             p_stream: stream,
             p_section: section,
-            p_phone_number: phoneNumber
+            p_phone_number: phoneNumber,
+            p_gender: gender
           }
         );
 
@@ -814,5 +842,5 @@ statusCheckForm.addEventListener(
 // =====================================================
 
 console.log(
-  "Dedu Secondary School Portal Version 11 Ready."
+  "Dedu Secondary School Portal Version 12 Ready."
 );
