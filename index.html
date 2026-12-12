@@ -11,41 +11,59 @@
     content="Official student registration portal of Dedu Secondary School."
   >
 
-  <title>Dedu Secondary School | Student Registration</title>
+  <title>Dedu Secondary School | Student Portal</title>
 
   <link rel="stylesheet" href="style.css?v=7">
 
+  <!-- SUPABASE -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <script src="script.js?v=8" defer></script>
+  <!-- REGISTRATION AND STATUS CHECKING -->
+  <script src="script.js?v=9" defer></script>
 </head>
 
 <body>
 
+  <!-- HEADER -->
+
   <header class="main-header">
+
     <div class="school-logo">DS</div>
 
     <div>
       <h1>Dedu Secondary School</h1>
       <p>Student Registration Portal</p>
     </div>
+
   </header>
 
+
   <main class="container">
+
+    <!-- =====================================
+         STUDENT REGISTRATION
+    ====================================== -->
 
     <section class="registration-section">
 
       <div class="section-heading">
+
         <h2>Student Registration</h2>
+
         <p>
           Complete the form below to register at
           Dedu Secondary School.
         </p>
+
       </div>
+
 
       <form id="registrationForm">
 
+        <!-- FULL NAME -->
+
         <div class="form-group">
+
           <label for="fullName">Full Name</label>
 
           <input
@@ -59,10 +77,17 @@
             required
           >
 
-          <small>Enter your full name (3–50 characters).</small>
+          <small>
+            Enter your full name (3–50 characters).
+          </small>
+
         </div>
 
+
+        <!-- EMAIL -->
+
         <div class="form-group">
+
           <label for="email">Email Address</label>
 
           <input
@@ -74,10 +99,13 @@
             required
           >
 
-          <small>Enter a valid email address.</small>
         </div>
 
+
+        <!-- PHONE -->
+
         <div class="form-group">
+
           <label for="phoneNumber">Phone Number</label>
 
           <input
@@ -93,44 +121,76 @@
           >
 
           <small>
-            Accepted formats: 09XXXXXXXX, 07XXXXXXXX,
+            Accepted formats:
+            09XXXXXXXX, 07XXXXXXXX,
             +2519XXXXXXXX or +2517XXXXXXXX.
           </small>
+
         </div>
 
+
+        <!-- GRADE -->
+
         <div class="form-group">
+
           <label for="grade">Select Grade</label>
 
           <select id="grade" name="grade" required>
+
             <option value="">Choose Grade</option>
+
             <option value="9">Grade 9</option>
+
             <option value="10">Grade 10</option>
+
             <option value="11">Grade 11</option>
+
             <option value="12">Grade 12</option>
+
           </select>
+
         </div>
+
+
+        <!-- STREAM -->
 
         <div
           class="form-group"
           id="streamContainer"
           style="display:none;"
         >
+
           <label for="stream">Select Stream</label>
 
           <select id="stream" name="stream">
+
             <option value="">Choose Stream</option>
+
             <option value="Social">Social</option>
+
             <option value="Natural">Natural</option>
+
           </select>
+
         </div>
 
+
+        <!-- SECTION -->
+
         <div class="form-group">
+
           <label for="section">Select Section</label>
 
           <select id="section" name="section" required>
+
             <option value="">Choose Section</option>
+
           </select>
+
         </div>
+
+
+        <!-- ERROR MESSAGE -->
 
         <p
           id="registrationError"
@@ -138,6 +198,9 @@
           role="alert"
           style="display:none;"
         ></p>
+
+
+        <!-- REGISTER BUTTON -->
 
         <button
           type="submit"
@@ -149,7 +212,8 @@
 
       </form>
 
-      <!-- SUCCESS MESSAGE -->
+
+      <!-- REGISTRATION SUCCESS -->
 
       <div
         id="registrationMessage"
@@ -172,7 +236,9 @@
 
         <p id="successSection"></p>
 
+
         <div class="registration-id-box">
+
           <p>Your Registration ID</p>
 
           <h3 id="successRegistrationId"></h3>
@@ -180,7 +246,9 @@
           <p class="id-information">
             Please keep this ID for future reference.
           </p>
+
         </div>
+
 
         <p class="success-footer">
           Your registration application has been
@@ -188,6 +256,7 @@
           <strong>Dedu Secondary School</strong>.
           Please wait for administrator approval.
         </p>
+
 
         <button
           type="button"
@@ -201,13 +270,135 @@
 
     </section>
 
+
+    <!-- =====================================
+         STUDENT STATUS CHECKER
+    ====================================== -->
+
+    <section class="registration-section">
+
+      <div class="section-heading">
+
+        <h2>Check Registration Status</h2>
+
+        <p>
+          Already registered?
+          Check your application status below.
+        </p>
+
+      </div>
+
+
+      <form id="statusCheckForm">
+
+        <!-- REGISTRATION ID -->
+
+        <div class="form-group">
+
+          <label for="checkRegistrationId">
+            Registration ID
+          </label>
+
+          <input
+            type="text"
+            id="checkRegistrationId"
+            name="registrationId"
+            placeholder="Enter your Registration ID"
+            required
+          >
+
+        </div>
+
+
+        <!-- REGISTERED EMAIL -->
+
+        <div class="form-group">
+
+          <label for="checkEmail">
+            Registered Email Address
+          </label>
+
+          <input
+            type="email"
+            id="checkEmail"
+            name="email"
+            placeholder="Enter your registered email"
+            required
+          >
+
+        </div>
+
+
+        <!-- ERROR MESSAGE -->
+
+        <p
+          id="statusCheckError"
+          class="error-message"
+          role="alert"
+          style="display:none;"
+        ></p>
+
+
+        <!-- CHECK BUTTON -->
+
+        <button
+          type="submit"
+          id="checkStatusBtn"
+          class="primary-btn"
+        >
+          Check My Status
+        </button>
+
+      </form>
+
+
+      <!-- STATUS RESULT -->
+
+      <div
+        id="statusResult"
+        class="success-card"
+        aria-live="polite"
+        style="display:none;"
+      >
+
+        <h2>Application Status</h2>
+
+        <p>
+          Registration ID:
+          <strong id="resultRegistrationId"></strong>
+        </p>
+
+        <p>
+          Status:
+          <strong id="resultStatus"></strong>
+        </p>
+
+        <div id="studentIdResult" style="display:none;">
+
+          <p>Your Student ID:</p>
+
+          <h3 id="resultStudentId"></h3>
+
+        </div>
+
+        <p id="statusInformation"></p>
+
+      </div>
+
+    </section>
+
   </main>
 
+
+  <!-- FOOTER -->
+
   <footer class="main-footer">
+
     <p>
       © 2026 Dedu Secondary School.
       Student Registration Portal.
     </p>
+
   </footer>
 
 </body>
