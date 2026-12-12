@@ -13,21 +13,79 @@
 
   <title>Dedu Secondary School | Admin Dashboard</title>
 
-  <!-- WEBSITE DESIGN -->
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=10">
 
-  <!-- SUPABASE LIBRARY -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <!-- ADMIN JAVASCRIPT -->
   <script src="admin.js?v=2" defer></script>
+
+  <style>
+    /* PUBLIC WEBSITE FLOATING BUTTON */
+
+    .public-site-link {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #16a085, #08745e);
+      border: 3px solid #f5b942;
+      color: white;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      text-align: center;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.25);
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .public-site-link .public-icon {
+      font-size: 27px;
+      line-height: 1;
+    }
+
+    .public-site-link:hover {
+      transform: translateY(-5px) scale(1.07);
+      box-shadow: 0 9px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .public-site-link:active {
+      transform: scale(0.95);
+    }
+
+    .public-site-link:focus-visible {
+      outline: 3px solid #f5b942;
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .public-site-link {
+        width: 75px;
+        height: 75px;
+        right: 15px;
+        bottom: 15px;
+        font-size: 9px;
+      }
+
+      .public-site-link .public-icon {
+        font-size: 23px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-  <!-- =========================================
-       SCHOOL HEADER
-  ========================================== -->
+  <!-- SCHOOL HEADER -->
 
   <header class="main-header">
 
@@ -43,9 +101,7 @@
 
   <main class="container">
 
-    <!-- =========================================
-         ADMIN LOGIN
-    ========================================== -->
+    <!-- ADMIN LOGIN -->
 
     <section
       id="adminLoginSection"
@@ -65,8 +121,6 @@
 
       <form id="loginForm">
 
-        <!-- ADMIN EMAIL -->
-
         <div class="form-group">
 
           <label for="adminEmail">
@@ -82,9 +136,6 @@
           >
 
         </div>
-
-
-        <!-- ADMIN PASSWORD -->
 
         <div class="form-group">
 
@@ -102,17 +153,11 @@
 
         </div>
 
-
-        <!-- LOGIN MESSAGE -->
-
         <p
           id="loginMessage"
           class="error-message"
           role="alert"
         ></p>
-
-
-        <!-- LOGIN BUTTON -->
 
         <button
           type="submit"
@@ -126,16 +171,12 @@
     </section>
 
 
-    <!-- =========================================
-         ADMIN DASHBOARD
-    ========================================== -->
+    <!-- ADMIN DASHBOARD -->
 
     <section
       id="dashboardSection"
       class="dashboard-section hidden"
     >
-
-      <!-- DASHBOARD HEADER -->
 
       <div class="dashboard-header">
 
@@ -160,97 +201,49 @@
       </div>
 
 
-      <!-- =====================================
-           STATISTICS
-      ====================================== -->
+      <!-- STATISTICS -->
 
       <section class="stats-grid">
 
-        <!-- TOTAL STUDENTS -->
-
-        <div
-          class="stat-card"
-          id="totalStudentsCard"
-        >
-
+        <div class="stat-card" id="totalStudentsCard">
           <h3>Total Students</h3>
-
           <p id="totalStudents">0</p>
-
         </div>
 
-
-        <!-- GRADE 9 -->
-
         <div class="stat-card">
-
           <h3>Grade 9</h3>
-
           <p id="grade9Count">0</p>
-
         </div>
 
-
-        <!-- GRADE 10 -->
-
         <div class="stat-card">
-
           <h3>Grade 10</h3>
-
           <p id="grade10Count">0</p>
-
         </div>
 
-
-        <!-- GRADE 11 -->
-
         <div class="stat-card">
-
           <h3>Grade 11</h3>
-
           <p id="grade11Count">0</p>
-
         </div>
 
-
-        <!-- GRADE 12 -->
-
         <div class="stat-card">
-
           <h3>Grade 12</h3>
-
           <p id="grade12Count">0</p>
-
         </div>
 
-
-        <!-- SOCIAL STREAM -->
-
         <div class="stat-card">
-
           <h3>Social Stream</h3>
-
           <p id="socialCount">0</p>
-
         </div>
 
-
-        <!-- NATURAL STREAM -->
-
         <div class="stat-card">
-
           <h3>Natural Stream</h3>
-
           <p id="naturalCount">0</p>
-
         </div>
 
       </section>
 
 
-      <!-- =====================================
-           PENDING APPLICATIONS
-      ====================================== -->
+      <!-- PENDING APPLICATIONS -->
 
       <section class="registration-section">
 
@@ -264,9 +257,6 @@
 
         </div>
 
-
-        <!-- REFRESH PENDING APPLICATIONS -->
-
         <div class="management-actions">
 
           <button
@@ -279,25 +269,18 @@
 
         </div>
 
-
-        <!-- PENDING STUDENTS -->
-
         <div
           id="pendingStudents"
           class="student-list"
           aria-live="polite"
         >
-
           <p>Login to view pending applications.</p>
-
         </div>
 
       </section>
 
 
-      <!-- =====================================
-           APPROVED STUDENT MANAGEMENT
-      ====================================== -->
+      <!-- APPROVED STUDENT MANAGEMENT -->
 
       <section class="registration-section">
 
@@ -318,8 +301,6 @@
 
         <div class="filter-grid">
 
-          <!-- SEARCH -->
-
           <input
             type="search"
             id="searchInput"
@@ -327,44 +308,25 @@
             aria-label="Search students"
           >
 
-
-          <!-- GRADE FILTER -->
-
           <select
             id="gradeFilter"
             aria-label="Filter by grade"
           >
-
             <option value="">All Grades</option>
-
             <option value="9">Grade 9</option>
-
             <option value="10">Grade 10</option>
-
             <option value="11">Grade 11</option>
-
             <option value="12">Grade 12</option>
-
           </select>
-
-
-          <!-- STREAM FILTER -->
 
           <select
             id="streamFilter"
             aria-label="Filter by stream"
           >
-
             <option value="">All Streams</option>
-
             <option value="Social">Social</option>
-
             <option value="Natural">Natural</option>
-
           </select>
-
-
-          <!-- SECTION FILTER -->
 
           <select
             id="sectionFilter"
@@ -372,57 +334,31 @@
           >
 
             <option value="">All Sections</option>
-
             <option value="A">Section A</option>
-
             <option value="B">Section B</option>
-
             <option value="C">Section C</option>
-
             <option value="D">Section D</option>
-
             <option value="E">Section E</option>
-
             <option value="F">Section F</option>
-
             <option value="G">Section G</option>
-
             <option value="H">Section H</option>
-
             <option value="I">Section I</option>
-
             <option value="J">Section J</option>
-
             <option value="K">Section K</option>
-
             <option value="L">Section L</option>
-
             <option value="M">Section M</option>
-
             <option value="N">Section N</option>
-
             <option value="O">Section O</option>
-
             <option value="P">Section P</option>
-
             <option value="Q">Section Q</option>
-
             <option value="R">Section R</option>
-
             <option value="S">Section S</option>
-
             <option value="T">Section T</option>
-
             <option value="U">Section U</option>
-
             <option value="V">Section V</option>
-
             <option value="W">Section W</option>
-
             <option value="X">Section X</option>
-
             <option value="Y">Section Y</option>
-
             <option value="Z">Section Z</option>
 
           </select>
@@ -430,13 +366,9 @@
         </div>
 
 
-        <!-- =================================
-             MANAGEMENT ACTIONS
-        ================================== -->
+        <!-- MANAGEMENT ACTIONS -->
 
         <div class="management-actions">
-
-          <!-- REFRESH STUDENTS -->
 
           <button
             id="refreshBtn"
@@ -445,9 +377,6 @@
           >
             Refresh Students
           </button>
-
-
-          <!-- EXPORT CSV -->
 
           <button
             id="exportCsvBtn"
@@ -460,18 +389,14 @@
         </div>
 
 
-        <!-- =================================
-             APPROVED STUDENT LIST
-        ================================== -->
+        <!-- APPROVED STUDENT LIST -->
 
         <div
           id="studentList"
           class="student-list"
           aria-live="polite"
         >
-
           <p>Login to view approved students.</p>
-
         </div>
 
       </section>
@@ -481,14 +406,12 @@
   </main>
 
 
-  <!-- =========================================
-       FOOTER
-  ========================================== -->
+  <!-- FOOTER -->
 
   <footer class="main-footer">
 
     <p>
-      © 2026 Dedu Secondary School.
+      &copy; 2026 Dedu Secondary School.
       All Rights Reserved.
     </p>
 
@@ -497,6 +420,24 @@
     </p>
 
   </footer>
+
+
+  <!-- FLOATING PUBLIC WEBSITE LINK -->
+
+  <a
+    href="index.html"
+    class="public-site-link"
+    aria-label="Return to public student registration website"
+    title="Public Website"
+  >
+
+    <span class="public-icon">🌐</span>
+
+    <span>PUBLIC</span>
+
+    <span>WEBSITE</span>
+
+  </a>
 
 </body>
 </html>
