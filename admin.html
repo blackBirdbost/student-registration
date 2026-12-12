@@ -12,16 +12,12 @@
   <link rel="stylesheet" href="style.css?v=12">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
   <script src="admin.js?v=3" defer></script>
 </head>
 
 <body>
 
-  <!-- =========================================
-       HEADER
-  ========================================== -->
-
+  <!-- HEADER -->
   <header class="site-header">
     <div class="container header-content">
 
@@ -38,11 +34,11 @@
   </header>
 
 
-  <!-- =========================================
-       ADMIN LOGIN SECTION
-  ========================================== -->
-
   <main class="container">
+
+    <!-- =====================================
+         ADMIN LOGIN
+    ====================================== -->
 
     <section id="adminLoginSection" class="auth-section">
 
@@ -50,13 +46,13 @@
 
         <div class="auth-header">
           <h1>Admin Login</h1>
-          <p>Sign in to manage student applications.</p>
+          <p>Sign in to manage school applications.</p>
         </div>
 
         <form id="loginForm">
 
           <div class="form-group">
-            <label for="adminEmail">Email Address</label>
+            <label for="adminEmail">Admin Email</label>
 
             <input
               type="email"
@@ -73,22 +69,27 @@
             <input
               type="password"
               id="adminPassword"
-              placeholder="Enter password"
+              placeholder="Enter admin password"
               autocomplete="current-password"
               required
             >
           </div>
 
-          <p id="loginMessage" class="message"></p>
+          <p id="loginMessage" class="message" role="alert"></p>
 
-          <button type="submit" class="btn btn-primary full-width">
+          <button
+            type="submit"
+            class="btn btn-primary full-width"
+          >
             Login
           </button>
 
         </form>
 
         <div class="auth-footer">
-          <a href="index.html">← Back to Registration Website</a>
+          <a href="index.html">
+            Back to Public Website
+          </a>
         </div>
 
       </div>
@@ -96,19 +97,19 @@
     </section>
 
 
-    <!-- =========================================
+    <!-- =====================================
          ADMIN DASHBOARD
-    ========================================== -->
+    ====================================== -->
 
     <section id="dashboardSection" hidden>
 
-      <!-- Dashboard Heading -->
+      <!-- DASHBOARD HEADER -->
 
       <div class="dashboard-header">
 
         <div>
           <h1>Admin Dashboard</h1>
-          <p>Manage student registrations and applications.</p>
+          <p>Manage Dedu Secondary School students.</p>
         </div>
 
         <button
@@ -122,17 +123,26 @@
       </div>
 
 
-      <!-- =====================================
+      <!-- =================================
            STATISTICS
-      ====================================== -->
+      ================================== -->
 
       <section class="stats-section">
 
+        <h2>School Statistics</h2>
+
         <div class="stats-grid">
 
-          <div class="stat-card">
+          <div
+            class="stat-card"
+            id="totalStudentsCard"
+            role="button"
+            tabindex="0"
+            title="Click to show all approved students"
+          >
             <h3>Total Students</h3>
             <p id="totalStudents">0</p>
+            <small>Click to view all approved students</small>
           </div>
 
           <div class="stat-card">
@@ -170,9 +180,9 @@
       </section>
 
 
-      <!-- =====================================
+      <!-- =================================
            PENDING APPLICATIONS
-      ====================================== -->
+      ================================== -->
 
       <section class="dashboard-card">
 
@@ -180,7 +190,7 @@
 
           <div>
             <h2>Pending Applications</h2>
-            <p>Review applications waiting for approval.</p>
+            <p>Review and manage new student applications.</p>
           </div>
 
           <button
@@ -193,20 +203,20 @@
 
         </div>
 
-        <div id="pendingStudents" class="pending-list">
-
-          <p class="empty-message">
-            Pending applications will appear here.
-          </p>
-
+        <div
+          id="pendingStudents"
+          class="pending-list"
+          aria-live="polite"
+        >
+          Loading applications...
         </div>
 
       </section>
 
 
-      <!-- =====================================
+      <!-- =================================
            APPROVED STUDENTS
-      ====================================== -->
+      ================================== -->
 
       <section class="dashboard-card">
 
@@ -214,7 +224,7 @@
 
           <div>
             <h2 id="listHeading">Approved Students</h2>
-            <p>View and manage approved student records.</p>
+            <p>Search, filter and manage approved students.</p>
           </div>
 
           <div class="dashboard-actions">
@@ -224,7 +234,7 @@
               id="refreshBtn"
               class="btn btn-secondary"
             >
-              Refresh
+              Refresh Students
             </button>
 
             <button
@@ -240,12 +250,12 @@
         </div>
 
 
-        <!-- FILTERS -->
+        <!-- STUDENT FILTERS -->
 
         <div class="filters-grid">
 
           <div class="form-group">
-            <label for="gradeFilter">Filter by Grade</label>
+            <label for="gradeFilter">Grade</label>
 
             <select id="gradeFilter">
               <option value="">All Grades</option>
@@ -258,7 +268,7 @@
 
 
           <div class="form-group">
-            <label for="streamFilter">Filter by Stream</label>
+            <label for="streamFilter">Stream</label>
 
             <select id="streamFilter">
               <option value="">All Streams</option>
@@ -269,11 +279,10 @@
 
 
           <div class="form-group">
-            <label for="sectionFilter">Filter by Section</label>
+            <label for="sectionFilter">Section</label>
 
             <select id="sectionFilter">
               <option value="">All Sections</option>
-
               <option value="A">Section A</option>
               <option value="B">Section B</option>
               <option value="C">Section C</option>
@@ -284,7 +293,22 @@
               <option value="H">Section H</option>
               <option value="I">Section I</option>
               <option value="J">Section J</option>
-
+              <option value="K">Section K</option>
+              <option value="L">Section L</option>
+              <option value="M">Section M</option>
+              <option value="N">Section N</option>
+              <option value="O">Section O</option>
+              <option value="P">Section P</option>
+              <option value="Q">Section Q</option>
+              <option value="R">Section R</option>
+              <option value="S">Section S</option>
+              <option value="T">Section T</option>
+              <option value="U">Section U</option>
+              <option value="V">Section V</option>
+              <option value="W">Section W</option>
+              <option value="X">Section X</option>
+              <option value="Y">Section Y</option>
+              <option value="Z">Section Z</option>
             </select>
           </div>
 
@@ -295,57 +319,33 @@
             <input
               type="search"
               id="searchInput"
-              placeholder="Search name, email, ID..."
+              placeholder="Search name, email, phone or ID"
             >
           </div>
 
         </div>
 
 
-        <!-- STUDENT TABLE -->
+        <!-- STUDENT LIST
+             JavaScript creates the student groups and tables here.
+        -->
 
-        <div class="table-container">
-
-          <table class="student-table">
-
-            <thead>
-              <tr>
-                <th>Student Information</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-
-            <tbody id="studentList">
-
-              <tr>
-                <td colspan="2">
-                  Loading student records...
-                </td>
-              </tr>
-
-            </tbody>
-
-          </table>
-
+        <div
+          id="studentList"
+          class="student-list"
+          aria-live="polite"
+        >
+          Loading students...
         </div>
 
       </section>
 
 
-      <!-- =====================================
-           DASHBOARD FOOTER
-      ====================================== -->
+      <!-- DASHBOARD FOOTER -->
 
       <footer class="dashboard-footer">
-
-        <p>
-          Dedu Secondary School Management System
-        </p>
-
-        <a href="index.html">
-          Visit Public Website
-        </a>
-
+        <p>Dedu Secondary School Management System</p>
+        <a href="index.html">Visit Public Website</a>
       </footer>
 
     </section>
@@ -353,17 +353,12 @@
   </main>
 
 
-  <!-- =========================================
-       GENERAL FOOTER
-  ========================================== -->
+  <!-- FOOTER -->
 
   <footer class="site-footer">
-
     <p>
-      © 2026 Dedu Secondary School.
-      All Rights Reserved.
+      © 2026 Dedu Secondary School. All Rights Reserved.
     </p>
-
   </footer>
 
 </body>
