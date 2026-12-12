@@ -2,7 +2,7 @@
 /* =====================================================
    DEDU SECONDARY SCHOOL
    STUDENT REGISTRATION + STATUS CHECKER
-   VERSION 10
+   VERSION 11
 ===================================================== */
 
 
@@ -32,7 +32,7 @@ const supabaseClient = window.supabase.createClient(
 // 2. GET HTML ELEMENTS
 // =====================================================
 
-const getElement = (id) =>
+const getElement = id =>
   document.getElementById(id);
 
 
@@ -67,6 +67,9 @@ const registerBtn =
 
 const registrationError =
   getElement("registrationError");
+
+const successCard =
+  getElement("successCard");
 
 const registrationMessage =
   getElement("registrationMessage");
@@ -141,6 +144,7 @@ const requiredElements = [
   sectionInput,
   registerBtn,
   registrationError,
+  successCard,
   registrationMessage,
   successStudentName,
   successGrade,
@@ -175,26 +179,48 @@ if (requiredElements.some(element => !element)) {
 
 
 // =====================================================
-// 4. POPULATE SECTION OPTIONS
+// 4. INITIAL PAGE STATE
+// =====================================================
+
+function initializePage() {
+
+  registrationError.style.display = "none";
+
+  statusCheckError.style.display = "none";
+
+  registrationMessage.style.display = "none";
+
+  successCard.hidden = true;
+
+  statusResult.hidden = true;
+
+  studentIdResult.hidden = true;
+
+  updateStreamVisibility();
+
+}
+
+initializePage();
+
+
+// =====================================================
+// 5. POPULATE SECTION OPTIONS
 // =====================================================
 
 function populateSections() {
 
   sectionInput.innerHTML =
-    '<option value="">Choose Section</option>';
+    '<option value="">Select Section</option>';
 
   for (let i = 65; i <= 90; i++) {
 
-    const letter =
-      String.fromCharCode(i);
+    const letter = String.fromCharCode(i);
 
-    const option =
-      document.createElement("option");
+    const option = document.createElement("option");
 
     option.value = letter;
 
-    option.textContent =
-      "Section " + letter;
+    option.textContent = "Section " + letter;
 
     sectionInput.appendChild(option);
 
@@ -206,23 +232,25 @@ populateSections();
 
 
 // =====================================================
-// 5. GRADE AND STREAM CONTROL
+// 6. GRADE AND STREAM CONTROL
 // =====================================================
 
 function updateStreamVisibility() {
 
-  const grade =
-    Number(gradeInput.value);
+  const grade = Number(gradeInput.value);
 
-  if (grade === 11 || grade === 12) {
+  const requiresStream =
+    grade === 11 || grade === 12;
 
-    streamContainer.style.display = "block";
+  if (requiresStream) {
+
+    streamContainer.hidden = false;
 
     streamInput.required = true;
 
   } else {
 
-    streamContainer.style.display = "none";
+    streamContainer.hidden = true;
 
     streamInput.required = false;
 
@@ -237,11 +265,9 @@ gradeInput.addEventListener(
   updateStreamVisibility
 );
 
-updateStreamVisibility();
-
 
 // =====================================================
-// 6. VALIDATION FUNCTIONS
+// 7. VALIDATION FUNCTIONS
 // =====================================================
 
 function validateFullName(name) {
@@ -275,7 +301,7 @@ function validatePhone(phone) {
 
 
 // =====================================================
-// 7. ERROR DISPLAY FUNCTIONS
+// 8. ERROR DISPLAY FUNCTIONS
 // =====================================================
 
 function showRegistrationError(message) {
@@ -315,18 +341,16 @@ function clearStatusError() {
 
 
 // =====================================================
-// 8. STUDENT REGISTRATION
+// 9. STUDENT REGISTRATION
 // =====================================================
 
 registrationForm.addEventListener(
   "submit",
-  async function (event) {
+  async function(event) {
 
     event.preventDefault();
 
     clearRegistrationError();
-
-    // PREVENT DUPLICATE SUBMISSION
 
     if (registerBtn.disabled) {
       return;
@@ -345,7 +369,9 @@ registrationForm.addEventListener(
       Number(gradeInput.value);
 
     const stream =
-      grade >= 11 ? streamInput.value : null;
+      grade === 11 || grade === 12
+        ? streamInput.value
+        : null;
 
     const section =
       sectionInput.value;
@@ -403,7 +429,7 @@ registrationForm.addEventListener(
     }
 
 
-    // VALIDATE STREAM
+    // VALIDATE STREAM FOR GRADES 11 AND 12
 
     if (
       (grade === 11 || grade === 12) &&
@@ -432,12 +458,11 @@ registrationForm.addEventListener(
     }
 
 
-    // DISABLE REGISTER BUTTON
+    // DISABLE BUTTON
 
     registerBtn.disabled = true;
 
-    registerBtn.textContent =
-      "Submitting...";
+    registerBtn.textContent = "Submitting...";
 
 
     try {
@@ -456,7 +481,6 @@ registrationForm.addEventListener(
             p_phone_number: phoneNumber
           }
         );
-
 
       if (error) {
         throw error;
@@ -478,10 +502,7 @@ registrationForm.addEventListener(
           data[0]?.register_student ??
           data[0]?.id;
 
-      } else if (
-        data &&
-        typeof data === "object"
-      ) {
+      } else if (data && typeof data === "object") {
 
         registrationId =
           data.registration_id ??
@@ -520,18 +541,20 @@ registrationForm.addEventListener(
       successRegistrationId.textContent =
         registrationId;
 
+      registrationMessage.textContent =
+        "Your application is now pending administrator approval.";
 
-      // SHOW SUCCESS MESSAGE
 
-      registrationForm.style.display = "none";
+      // HIDE FORM AND SHOW SUCCESS CARD
 
-      registrationMessage.style.display = "block";
+      registrationForm.hidden = true;
 
-      registrationMessage.scrollIntoView({
+      successCard.hidden = false;
+
+      successCard.scrollIntoView({
         behavior: "smooth",
-        block: "start"
+        block: "center"
       });
-
 
     } catch (error) {
 
@@ -550,7 +573,7 @@ registrationForm.addEventListener(
       registerBtn.disabled = false;
 
       registerBtn.textContent =
-        "Register Student";
+        "Submit Registration";
 
     }
 
@@ -559,20 +582,22 @@ registrationForm.addEventListener(
 
 
 // =====================================================
-// 9. REGISTER ANOTHER STUDENT
+// 10. REGISTER ANOTHER STUDENT
 // =====================================================
 
 registerAnotherBtn.addEventListener(
   "click",
-  function () {
+  function() {
 
     registrationForm.reset();
 
     clearRegistrationError();
 
-    registrationMessage.style.display = "none";
+    registrationMessage.textContent = "";
 
-    registrationForm.style.display = "block";
+    successCard.hidden = true;
+
+    registrationForm.hidden = false;
 
     updateStreamVisibility();
 
@@ -586,20 +611,20 @@ registerAnotherBtn.addEventListener(
 
 
 // =====================================================
-// 10. CHECK REGISTRATION STATUS
+// 11. CHECK REGISTRATION STATUS
 // =====================================================
 
 statusCheckForm.addEventListener(
   "submit",
-  async function (event) {
+  async function(event) {
 
     event.preventDefault();
 
     clearStatusError();
 
-    statusResult.style.display = "none";
+    statusResult.hidden = true;
 
-    studentIdResult.style.display = "none";
+    studentIdResult.hidden = true;
 
     resultStudentId.textContent = "";
 
@@ -634,8 +659,7 @@ statusCheckForm.addEventListener(
 
     checkStatusBtn.disabled = true;
 
-    checkStatusBtn.textContent =
-      "Checking...";
+    checkStatusBtn.textContent = "Checking...";
 
 
     try {
@@ -650,7 +674,6 @@ statusCheckForm.addEventListener(
             p_email: email
           }
         );
-
 
       if (error) {
         throw error;
@@ -681,15 +704,13 @@ statusCheckForm.addEventListener(
       }
 
       const status =
-        String(
-          student.application_status
-        ).toLowerCase();
+        String(student.application_status).toLowerCase();
 
 
       // DISPLAY REGISTRATION ID
 
       resultRegistrationId.textContent =
-        registrationId;
+        "Registration ID: " + registrationId;
 
 
       // DISPLAY STATUS
@@ -702,10 +723,10 @@ statusCheckForm.addEventListener(
 
       resultStudentId.textContent = "";
 
-      studentIdResult.style.display = "none";
+      studentIdResult.hidden = true;
 
 
-      // PENDING APPLICATION
+      // PENDING
 
       if (status === "pending") {
 
@@ -715,7 +736,7 @@ statusCheckForm.addEventListener(
       }
 
 
-      // APPROVED APPLICATION
+      // APPROVED
 
       else if (status === "approved") {
 
@@ -727,14 +748,14 @@ statusCheckForm.addEventListener(
           resultStudentId.textContent =
             student.assigned_student_id;
 
-          studentIdResult.style.display = "block";
+          studentIdResult.hidden = false;
 
         }
 
       }
 
 
-      // REJECTED APPLICATION
+      // REJECTED
 
       else if (status === "rejected") {
 
@@ -744,7 +765,7 @@ statusCheckForm.addEventListener(
       }
 
 
-      // UNKNOWN STATUS
+      // UNKNOWN
 
       else {
 
@@ -756,13 +777,12 @@ statusCheckForm.addEventListener(
 
       // SHOW RESULT
 
-      statusResult.style.display = "block";
+      statusResult.hidden = false;
 
       statusResult.scrollIntoView({
         behavior: "smooth",
         block: "center"
       });
-
 
     } catch (error) {
 
@@ -772,6 +792,7 @@ statusCheckForm.addEventListener(
       );
 
       showStatusError(
+        error.message ||
         "Unable to check your status. Please try again."
       );
 
@@ -780,7 +801,7 @@ statusCheckForm.addEventListener(
       checkStatusBtn.disabled = false;
 
       checkStatusBtn.textContent =
-        "Check My Status";
+        "Check Status";
 
     }
 
@@ -789,20 +810,9 @@ statusCheckForm.addEventListener(
 
 
 // =====================================================
-// 11. INITIAL PAGE STATE
+// 12. FINAL INITIALIZATION
 // =====================================================
 
-registrationMessage.style.display = "none";
-
-registrationError.style.display = "none";
-
-statusResult.style.display = "none";
-
-statusCheckError.style.display = "none";
-
-studentIdResult.style.display = "none";
-
-
 console.log(
-  "Dedu Secondary School Portal Version 10 Ready."
+  "Dedu Secondary School Portal Version 11 Ready."
 );
