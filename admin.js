@@ -1,12 +1,14 @@
 
-// =====================================================
-// DEDU SECONDARY SCHOOL
-// SECURE ADMIN DASHBOARD
-// COMPLETE UPDATED VERSION
-// =====================================================
+/* =====================================================
+   DEDU SECONDARY SCHOOL
+   SECURE ADMIN DASHBOARD
+   VERSION 3 - GENDER SUPPORT
+===================================================== */
 
 
+// =====================================================
 // 1. SUPABASE CONNECTION
+// =====================================================
 
 const SUPABASE_URL =
   "https://jlmrsnbpavxgugjzjrde.supabase.co";
@@ -84,9 +86,11 @@ const requiredElements = [
 ];
 
 if (requiredElements.some(element => !element)) {
+
   console.error(
     "Admin dashboard error: One or more HTML elements are missing."
   );
+
 } else {
 
   initializeDashboard();
@@ -126,13 +130,10 @@ function showDashboardSection() {
 
 function initializeDashboard() {
 
-  // Show login by default.
   showLoginSection();
 
-  // Connect all event listeners.
   setupEventListeners();
 
-  // Check whether an administrator is already logged in.
   checkAdminSession();
 
 }
@@ -171,10 +172,7 @@ async function verifySchoolAdmin() {
 
   } catch (error) {
 
-    console.error(
-      "Authorization error:",
-      error
-    );
+    console.error("Authorization error:", error);
 
     return false;
 
@@ -208,9 +206,7 @@ async function handleLogin(event) {
 
       });
 
-    if (error) {
-      throw error;
-    }
+    if (error) throw error;
 
     const authorized = await verifySchoolAdmin();
 
@@ -277,8 +273,6 @@ async function showDashboard() {
 
     }
 
-    // IMPORTANT:
-    // This also removes the HTML hidden attribute.
     showDashboardSection();
 
     await loadStudents();
@@ -440,20 +434,32 @@ function updateStatistics() {
       student => Number(student.grade) === grade
     ).length;
 
-    getElement("grade" + grade + "Count").textContent =
-      count;
+    const element = getElement("grade" + grade + "Count");
+
+    if (element) element.textContent = count;
 
   }
 
-  getElement("socialCount").textContent =
-    allStudents.filter(
-      student => student.stream === "Social"
-    ).length;
+  const socialCount = getElement("socialCount");
+  const naturalCount = getElement("naturalCount");
 
-  getElement("naturalCount").textContent =
-    allStudents.filter(
-      student => student.stream === "Natural"
-    ).length;
+  if (socialCount) {
+
+    socialCount.textContent =
+      allStudents.filter(
+        student => student.stream === "Social"
+      ).length;
+
+  }
+
+  if (naturalCount) {
+
+    naturalCount.textContent =
+      allStudents.filter(
+        student => student.stream === "Natural"
+      ).length;
+
+  }
 
 }
 
@@ -485,10 +491,7 @@ async function loadPendingStudents() {
 
   } catch (error) {
 
-    console.error(
-      "Pending applications error:",
-      error
-    );
+    console.error("Pending applications error:", error);
 
     pendingStudents.textContent =
       "Unable to load pending applications: " +
@@ -538,6 +541,8 @@ function displayPendingStudents() {
       "Email: " + (student.email || "Not provided"),
 
       "Phone: " + (student.phone_number || "Not provided"),
+
+      "Gender: " + (student.gender || "Not recorded"),
 
       "Grade: " + student.grade,
 
@@ -708,6 +713,8 @@ function getFilteredStudents() {
 
       (student.phone_number || "").toLowerCase().includes(search) ||
 
+      (student.gender || "").toLowerCase().includes(search) ||
+
       (student.registration_id || "").toLowerCase().includes(search) ||
 
       (student.student_id || "").toLowerCase().includes(search);
@@ -808,6 +815,7 @@ function displayStudents() {
       "Student ID",
       "Registration ID",
       "Full Name",
+      "Gender",
       "Email",
       "Phone Number",
       "Actions"
@@ -838,6 +846,8 @@ function displayStudents() {
         student.registration_id || "Not assigned",
 
         student.full_name || "",
+
+        student.gender || "Not recorded",
 
         student.email || "",
 
@@ -993,6 +1003,7 @@ function exportStudentsCSV() {
     "Student ID",
     "Registration ID",
     "Full Name",
+    "Gender",
     "Email",
     "Phone Number",
     "Grade",
@@ -1019,6 +1030,7 @@ function exportStudentsCSV() {
     student.student_id || "",
     student.registration_id || "",
     student.full_name || "",
+    student.gender || "Not recorded",
     student.email || "",
     student.phone_number || "",
     student.grade,
@@ -1098,9 +1110,17 @@ async function editStudent(student) {
 
   if (newPhone === null) return;
 
+  const newGender = prompt(
+    "Enter student's gender (Male or Female):",
+    student.gender || ""
+  );
+
+  if (newGender === null) return;
+
   const cleanName = newName.trim();
   const cleanEmail = newEmail.trim().toLowerCase();
   const cleanPhone = newPhone.trim();
+  const cleanGender = newGender.trim();
 
   const validName =
     /^[A-Za-z][A-Za-z\s'-]{1,48}[A-Za-z]$/.test(cleanName);
@@ -1111,13 +1131,22 @@ async function editStudent(student) {
   const validPhone =
     /^(09|07)\d{8}$|^\+251[97]\d{8}$/.test(cleanPhone);
 
-  if (!validName || !validEmail || !validPhone) {
+  const validGender =
+    ["Male", "Female"].includes(cleanGender);
+
+  if (
+    !validName ||
+    !validEmail ||
+    !validPhone ||
+    !validGender
+  ) {
 
     alert(
       "Invalid information.\n\n" +
       "Name: 3–50 English letters, spaces, hyphens or apostrophes.\n" +
       "Email: Enter a valid email.\n" +
-      "Phone: Use 09XXXXXXXX, 07XXXXXXXX, +2519XXXXXXXX or +2517XXXXXXXX."
+      "Phone: Use 09XXXXXXXX, 07XXXXXXXX, +2519XXXXXXXX or +2517XXXXXXXX.\n" +
+      "Gender: Enter Male or Female."
     );
 
     return;
@@ -1132,7 +1161,8 @@ async function editStudent(student) {
 
         full_name: cleanName,
         email: cleanEmail,
-        phone_number: cleanPhone
+        phone_number: cleanPhone,
+        gender: cleanGender
 
       })
       .eq("id", student.id)
@@ -1147,6 +1177,8 @@ async function editStudent(student) {
     alert("Student updated successfully!");
 
     await loadStudents();
+
+    await loadPendingStudents();
 
   } catch (error) {
 
@@ -1198,6 +1230,8 @@ async function deleteStudent(student) {
 
     await loadStudents();
 
+    await loadPendingStudents();
+
   } catch (error) {
 
     console.error("Delete error:", error);
@@ -1209,3 +1243,12 @@ async function deleteStudent(student) {
   }
 
 }
+
+
+// =====================================================
+// 23. FINAL INITIALIZATION
+// =====================================================
+
+console.log(
+  "Dedu Secondary School Admin Dashboard Version 3 Ready."
+);
