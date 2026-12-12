@@ -1383,3 +1383,243 @@ button:focus-visible {
   }
 
 }
+
+
+
+/* =====================================================
+   DEDU SECONDARY SCHOOL
+   COLORFUL ADMIN DASHBOARD STATISTICS
+===================================================== */
+
+.statistics-section {
+  margin: 30px 0;
+}
+
+.statistics-section > h2 {
+  color: #123b65;
+  margin-bottom: 20px;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 155px;
+  padding: 24px;
+  border-radius: 20px;
+  color: white;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.13);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  isolation: isolate;
+}
+
+.stat-card::before {
+  content: "";
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  right: -35px;
+  top: -45px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  z-index: -1;
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  right: 35px;
+  bottom: -55px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  z-index: -1;
+}
+
+.stat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.2);
+}
+
+.stat-icon {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.stat-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: white;
+}
+
+.stat-card p {
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1;
+  color: white;
+  margin: 0;
+}
+
+/* TOTAL STUDENTS - BLUE */
+
+.total-card {
+  background: linear-gradient(135deg, #123b65, #2563eb);
+}
+
+/* GRADE 9 - GREEN */
+
+.grade9-card {
+  background: linear-gradient(135deg, #047857, #34d399);
+}
+
+/* GRADE 10 - ORANGE */
+
+.grade10-card {
+  background: linear-gradient(135deg, #c2410c, #fb923c);
+}
+
+/* GRADE 11 - PURPLE */
+
+.grade11-card {
+  background: linear-gradient(135deg, #6d28d9, #a78bfa);
+}
+
+/* GRADE 12 - RED */
+
+.grade12-card {
+  background: linear-gradient(135deg, #be123c, #fb7185);
+}
+
+/* SOCIAL STREAM - PINK */
+
+.social-card {
+  background: linear-gradient(135deg, #be185d, #f472b6);
+}
+
+/* NATURAL STREAM - CYAN */
+
+.natural-card {
+  background: linear-gradient(135deg, #0e7490, #22d3ee);
+}
+
+/* DASHBOARD HEADING */
+
+.dashboard-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.dashboard-heading h2 {
+  color: #123b65;
+  font-size: 28px;
+  margin-bottom: 7px;
+}
+
+.dashboard-heading p {
+  color: #64748b;
+}
+
+.logout-btn {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background: #991b1b;
+}
+
+/* PUBLIC WEBSITE FLOATING LINK */
+
+.public-site-link {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #047857, #10b981);
+  border: 3px solid #ffffff;
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.25);
+  color: white;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  z-index: 1000;
+  font-size: 9px;
+  font-weight: 800;
+  text-align: center;
+  transition: transform 0.25s ease;
+}
+
+.public-site-link:hover {
+  transform: scale(1.08);
+}
+
+.public-site-icon {
+  font-size: 25px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .statistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .statistics-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .stat-card {
+    min-height: 135px;
+    padding: 20px;
+  }
+
+  .stat-card p {
+    font-size: 34px;
+  }
+
+  .dashboard-heading {
+    align-items: flex-start;
+  }
+
+  .dashboard-heading h2 {
+    font-size: 23px;
+  }
+
+  .public-site-link {
+    width: 70px;
+    height: 70px;
+    right: 12px;
+    bottom: 12px;
+    font-size: 8px;
+  }
+
+  .public-site-icon {
+    font-size: 22px;
+  }
+}
+
