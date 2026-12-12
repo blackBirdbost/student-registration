@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,360 +12,359 @@
   <link rel="stylesheet" href="style.css?v=12">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="admin.js?v=2" defer></script>
+
+  <script src="admin.js?v=3" defer></script>
 </head>
 
 <body>
 
-  <!-- SCHOOL HEADER -->
-  <header class="main-header">
+  <!-- =========================================
+       HEADER
+  ========================================== -->
 
-    <div class="school-logo">D</div>
+  <header class="site-header">
+    <div class="container header-content">
 
-    <div>
-      <h1>Dedu Secondary School</h1>
-      <p>School Administration Portal</p>
+      <div class="logo">
+        <h2>DEDU SECONDARY SCHOOL</h2>
+        <p>School Management System</p>
+      </div>
+
+      <nav class="main-nav">
+        <a href="index.html">Public Website</a>
+      </nav>
+
     </div>
-
   </header>
 
-  <main class="container admin-container">
 
-    <!-- ADMIN LOGIN -->
-    <section id="adminLoginSection" class="admin-section">
+  <!-- =========================================
+       ADMIN LOGIN SECTION
+  ========================================== -->
 
-      <div class="section-heading">
+  <main class="container">
 
-        <h2>Administrator Login</h2>
+    <section id="adminLoginSection" class="auth-section">
 
-        <p>
-          Sign in to access the school management dashboard.
-        </p>
+      <div class="auth-card">
+
+        <div class="auth-header">
+          <h1>Admin Login</h1>
+          <p>Sign in to manage student applications.</p>
+        </div>
+
+        <form id="loginForm">
+
+          <div class="form-group">
+            <label for="adminEmail">Email Address</label>
+
+            <input
+              type="email"
+              id="adminEmail"
+              placeholder="Enter admin email"
+              autocomplete="username"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="adminPassword">Password</label>
+
+            <input
+              type="password"
+              id="adminPassword"
+              placeholder="Enter password"
+              autocomplete="current-password"
+              required
+            >
+          </div>
+
+          <p id="loginMessage" class="message"></p>
+
+          <button type="submit" class="btn btn-primary full-width">
+            Login
+          </button>
+
+        </form>
+
+        <div class="auth-footer">
+          <a href="index.html">← Back to Registration Website</a>
+        </div>
 
       </div>
 
-      <form id="loginForm">
-
-        <div class="form-group">
-
-          <label for="adminEmail">
-            Email Address
-          </label>
-
-          <input
-            type="email"
-            id="adminEmail"
-            placeholder="Enter administrator email"
-            required
-          >
-
-        </div>
-
-        <div class="form-group">
-
-          <label for="adminPassword">
-            Password
-          </label>
-
-          <input
-            type="password"
-            id="adminPassword"
-            placeholder="Enter administrator password"
-            required
-          >
-
-        </div>
-
-        <p
-          id="loginMessage"
-          class="error-message"
-          role="alert"
-        ></p>
-
-        <button
-          type="submit"
-          class="primary-btn"
-        >
-          Login to Dashboard
-        </button>
-
-      </form>
-
     </section>
 
-    <!-- ADMIN DASHBOARD -->
+
+    <!-- =========================================
+         ADMIN DASHBOARD
+    ========================================== -->
+
     <section id="dashboardSection" hidden>
 
-      <!-- DASHBOARD HEADING -->
+      <!-- Dashboard Heading -->
+
       <div class="dashboard-header">
 
         <div>
-          <h2>Dashboard</h2>
-
-          <p>
-            Manage Dedu Secondary School students.
-          </p>
+          <h1>Admin Dashboard</h1>
+          <p>Manage student registrations and applications.</p>
         </div>
 
         <button
           type="button"
           id="logoutBtn"
-          class="logout-btn"
+          class="btn btn-danger"
         >
           Logout
         </button>
 
       </div>
 
-      <!-- STATISTICS -->
-      <section class="statistics-section">
 
-        <h2>School Statistics</h2>
+      <!-- =====================================
+           STATISTICS
+      ====================================== -->
 
-        <div class="statistics-grid">
+      <section class="stats-section">
 
-          <!-- TOTAL STUDENTS -->
-          <div
-            class="stat-card"
-            id="totalStudentsCard"
-          >
+        <div class="stats-grid">
 
-            <div class="stat-icon">👥</div>
-
+          <div class="stat-card">
             <h3>Total Students</h3>
-
             <p id="totalStudents">0</p>
-
           </div>
 
-          <!-- GRADE 9 -->
-          <div class="stat-card grade9-card">
-
-            <div class="stat-icon">📘</div>
-
+          <div class="stat-card">
             <h3>Grade 9</h3>
-
             <p id="grade9Count">0</p>
-
           </div>
 
-          <!-- GRADE 10 -->
-          <div class="stat-card grade10-card">
-
-            <div class="stat-icon">📙</div>
-
+          <div class="stat-card">
             <h3>Grade 10</h3>
-
             <p id="grade10Count">0</p>
-
           </div>
 
-          <!-- GRADE 11 -->
-          <div class="stat-card grade11-card">
-
-            <div class="stat-icon">📗</div>
-
+          <div class="stat-card">
             <h3>Grade 11</h3>
-
             <p id="grade11Count">0</p>
-
           </div>
 
-          <!-- GRADE 12 -->
-          <div class="stat-card grade12-card">
-
-            <div class="stat-icon">🎓</div>
-
+          <div class="stat-card">
             <h3>Grade 12</h3>
-
             <p id="grade12Count">0</p>
-
           </div>
 
-          <!-- SOCIAL STREAM -->
-          <div class="stat-card social-card">
-
-            <div class="stat-icon">🌸</div>
-
+          <div class="stat-card">
             <h3>Social Stream</h3>
-
             <p id="socialCount">0</p>
-
           </div>
 
-          <!-- NATURAL STREAM -->
-          <div class="stat-card natural-card">
-
-            <div class="stat-icon">🔬</div>
-
+          <div class="stat-card">
             <h3>Natural Stream</h3>
-
             <p id="naturalCount">0</p>
-
           </div>
 
         </div>
 
       </section>
 
-      <!-- PENDING APPLICATIONS -->
-      <section class="dashboard-section">
 
-        <div class="management-heading">
+      <!-- =====================================
+           PENDING APPLICATIONS
+      ====================================== -->
 
-          <h2>Pending Applications</h2>
+      <section class="dashboard-card">
+
+        <div class="section-heading">
+
+          <div>
+            <h2>Pending Applications</h2>
+            <p>Review applications waiting for approval.</p>
+          </div>
 
           <button
             type="button"
             id="refreshPendingBtn"
-            class="secondary-btn"
+            class="btn btn-secondary"
           >
-            Refresh Applications
+            Refresh Pending
           </button>
 
         </div>
 
-        <div id="pendingStudents">
+        <div id="pendingStudents" class="pending-list">
 
-          <p>
-            Loading pending applications...
+          <p class="empty-message">
+            Pending applications will appear here.
           </p>
 
         </div>
 
       </section>
 
-      <!-- STUDENT MANAGEMENT -->
-      <section class="dashboard-section">
 
-        <div class="management-heading">
+      <!-- =====================================
+           APPROVED STUDENTS
+      ====================================== -->
 
-          <h2 id="listHeading">
-            Student Management
-          </h2>
+      <section class="dashboard-card">
 
-        </div>
+        <div class="section-heading">
 
-        <!-- SEARCH AND FILTERS -->
-        <div class="filter-container">
+          <div>
+            <h2 id="listHeading">Approved Students</h2>
+            <p>View and manage approved student records.</p>
+          </div>
 
-          <input
-            type="search"
-            id="searchInput"
-            placeholder="Search by name, email or student ID..."
-          >
+          <div class="dashboard-actions">
 
-          <select id="gradeFilter">
+            <button
+              type="button"
+              id="refreshBtn"
+              class="btn btn-secondary"
+            >
+              Refresh
+            </button>
 
-            <option value="">All Grades</option>
-            <option value="9">Grade 9</option>
-            <option value="10">Grade 10</option>
-            <option value="11">Grade 11</option>
-            <option value="12">Grade 12</option>
+            <button
+              type="button"
+              id="exportCsvBtn"
+              class="btn btn-success"
+            >
+              Export CSV
+            </button>
 
-          </select>
-
-          <select id="streamFilter">
-
-            <option value="">All Streams</option>
-            <option value="Social">Social</option>
-            <option value="Natural">Natural</option>
-
-          </select>
-
-          <select id="sectionFilter">
-
-            <option value="">All Sections</option>
-            <option value="A">Section A</option>
-            <option value="B">Section B</option>
-            <option value="C">Section C</option>
-            <option value="D">Section D</option>
-            <option value="E">Section E</option>
-            <option value="F">Section F</option>
-            <option value="G">Section G</option>
-            <option value="H">Section H</option>
-            <option value="I">Section I</option>
-            <option value="J">Section J</option>
-            <option value="K">Section K</option>
-            <option value="L">Section L</option>
-            <option value="M">Section M</option>
-            <option value="N">Section N</option>
-            <option value="O">Section O</option>
-            <option value="P">Section P</option>
-            <option value="Q">Section Q</option>
-            <option value="R">Section R</option>
-            <option value="S">Section S</option>
-            <option value="T">Section T</option>
-            <option value="U">Section U</option>
-            <option value="V">Section V</option>
-            <option value="W">Section W</option>
-            <option value="X">Section X</option>
-            <option value="Y">Section Y</option>
-            <option value="Z">Section Z</option>
-
-          </select>
+          </div>
 
         </div>
 
-        <!-- MANAGEMENT ACTIONS -->
-        <div class="management-actions">
 
-          <button
-            type="button"
-            id="refreshBtn"
-            class="secondary-btn"
-          >
-            Refresh Students
-          </button>
+        <!-- FILTERS -->
 
-          <button
-            type="button"
-            id="exportCsvBtn"
-            class="primary-btn"
-          >
-            Export CSV
-          </button>
+        <div class="filters-grid">
+
+          <div class="form-group">
+            <label for="gradeFilter">Filter by Grade</label>
+
+            <select id="gradeFilter">
+              <option value="">All Grades</option>
+              <option value="9">Grade 9</option>
+              <option value="10">Grade 10</option>
+              <option value="11">Grade 11</option>
+              <option value="12">Grade 12</option>
+            </select>
+          </div>
+
+
+          <div class="form-group">
+            <label for="streamFilter">Filter by Stream</label>
+
+            <select id="streamFilter">
+              <option value="">All Streams</option>
+              <option value="Social">Social</option>
+              <option value="Natural">Natural</option>
+            </select>
+          </div>
+
+
+          <div class="form-group">
+            <label for="sectionFilter">Filter by Section</label>
+
+            <select id="sectionFilter">
+              <option value="">All Sections</option>
+
+              <option value="A">Section A</option>
+              <option value="B">Section B</option>
+              <option value="C">Section C</option>
+              <option value="D">Section D</option>
+              <option value="E">Section E</option>
+              <option value="F">Section F</option>
+              <option value="G">Section G</option>
+              <option value="H">Section H</option>
+              <option value="I">Section I</option>
+              <option value="J">Section J</option>
+
+            </select>
+          </div>
+
+
+          <div class="form-group">
+            <label for="searchInput">Search Students</label>
+
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search name, email, ID..."
+            >
+          </div>
 
         </div>
 
-        <!-- STUDENT TABLES -->
-        <div id="studentList">
 
-          <p>
-            Loading students...
-          </p>
+        <!-- STUDENT TABLE -->
+
+        <div class="table-container">
+
+          <table class="student-table">
+
+            <thead>
+              <tr>
+                <th>Student Information</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="studentList">
+
+              <tr>
+                <td colspan="2">
+                  Loading student records...
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
 
         </div>
 
       </section>
+
+
+      <!-- =====================================
+           DASHBOARD FOOTER
+      ====================================== -->
+
+      <footer class="dashboard-footer">
+
+        <p>
+          Dedu Secondary School Management System
+        </p>
+
+        <a href="index.html">
+          Visit Public Website
+        </a>
+
+      </footer>
 
     </section>
 
   </main>
 
-  <!-- FOOTER -->
-  <footer class="main-footer">
+
+  <!-- =========================================
+       GENERAL FOOTER
+  ========================================== -->
+
+  <footer class="site-footer">
 
     <p>
       © 2026 Dedu Secondary School.
-      All rights reserved.
+      All Rights Reserved.
     </p>
 
   </footer>
-
-  <!-- PUBLIC WEBSITE LINK -->
-  <a
-    href="index.html"
-    class="public-site-link"
-    title="Go to Public Website"
-    aria-label="Public Website"
-  >
-
-    <span class="public-site-icon">🌐</span>
-
-    <span>PUBLIC WEBSITE</span>
-
-  </a>
 
 </body>
 </html>
