@@ -479,24 +479,49 @@ button:focus-visible {
 
 /* STUDENT ACTION BUTTONS */
 
-.class-group td button {
-  padding: 7px 11px;
+.class-group td:last-child {
+  white-space: nowrap;
+  min-width: 150px;
+}
+
+.class-group .edit-btn,
+.class-group .delete-btn {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative;
+  padding: 9px 13px;
   margin: 3px;
   border: none;
-  border-radius: 6px;
+  border-radius: 7px;
   cursor: pointer;
-  background: #dbeafe;
-  color: var(--primary);
+  font-size: 13px;
   font-weight: bold;
+  line-height: 1.4;
 }
 
-.class-group td button:hover {
-  opacity: 0.8;
+.class-group .edit-btn {
+  background: #dbeafe !important;
+  color: #123b65 !important;
 }
 
-.class-group td button:last-child {
-  background: #fee2e2;
-  color: #b91c1c;
+.class-group .edit-btn:hover {
+  background: #bfdbfe !important;
+}
+
+.class-group .delete-btn {
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+}
+
+.class-group .delete-btn:hover {
+  background: #fecaca !important;
+}
+
+.class-group .edit-btn:disabled,
+.class-group .delete-btn:disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed;
 }
 
 /* EMPTY / LOADING MESSAGES */
@@ -622,6 +647,16 @@ button:focus-visible {
 
   .class-group h3 {
     font-size: 14px;
+  }
+
+  .class-group table {
+    min-width: 650px;
+  }
+
+  .class-group .edit-btn,
+  .class-group .delete-btn {
+    padding: 9px 11px;
+    font-size: 12px;
   }
 
   .registration-id-box h3 {
