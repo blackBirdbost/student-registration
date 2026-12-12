@@ -2,6 +2,7 @@
 // =====================================================
 // DEDU SECONDARY SCHOOL
 // SECURE ADMIN DASHBOARD
+// COMPLETE UPDATED VERSION
 // =====================================================
 
 
@@ -51,30 +52,94 @@ const studentList = getElement("studentList");
 const pendingStudents = getElement("pendingStudents");
 const listHeading = getElement("listHeading");
 
-const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-
 let allStudents = [];
 let pendingList = [];
-
 let dashboardLoading = false;
 
 
 // =====================================================
-// 3. POPULATE SECTION FILTER
+// 3. CHECK REQUIRED ELEMENTS
 // =====================================================
 
-alphabet.forEach(letter => {
-  const option = document.createElement("option");
+const requiredElements = [
+  adminLoginSection,
+  dashboardSection,
+  loginForm,
+  adminEmail,
+  adminPassword,
+  loginMessage,
+  logoutBtn,
+  totalStudentsCard,
+  totalStudentsElement,
+  gradeFilter,
+  streamFilter,
+  sectionFilter,
+  searchInput,
+  refreshBtn,
+  refreshPendingBtn,
+  exportCsvBtn,
+  studentList,
+  pendingStudents,
+  listHeading
+];
 
-  option.value = letter;
-  option.textContent = "Section " + letter;
+if (requiredElements.some(element => !element)) {
+  console.error(
+    "Admin dashboard error: One or more HTML elements are missing."
+  );
+} else {
 
-  sectionFilter.appendChild(option);
-});
+  initializeDashboard();
+
+}
 
 
 // =====================================================
-// 4. VERIFY SCHOOL ADMIN AUTHORIZATION
+// 4. CONTROL SECTION VISIBILITY
+// =====================================================
+
+function showLoginSection() {
+
+  adminLoginSection.hidden = false;
+  adminLoginSection.classList.remove("hidden");
+
+  dashboardSection.hidden = true;
+  dashboardSection.classList.add("hidden");
+
+}
+
+
+function showDashboardSection() {
+
+  adminLoginSection.hidden = true;
+  adminLoginSection.classList.add("hidden");
+
+  dashboardSection.hidden = false;
+  dashboardSection.classList.remove("hidden");
+
+}
+
+
+// =====================================================
+// 5. INITIALIZE DASHBOARD
+// =====================================================
+
+function initializeDashboard() {
+
+  // Show login by default.
+  showLoginSection();
+
+  // Connect all event listeners.
+  setupEventListeners();
+
+  // Check whether an administrator is already logged in.
+  checkAdminSession();
+
+}
+
+
+// =====================================================
+// 6. VERIFY SCHOOL ADMIN AUTHORIZATION
 // =====================================================
 
 async function verifySchoolAdmin() {
@@ -88,15 +153,17 @@ async function verifySchoolAdmin() {
       return false;
     }
 
-    // Check the user's administrator permission
-    // using the existing Supabase function.
-
     const { data, error } = await supabaseClient.rpc(
       "is_school_admin"
     );
 
     if (error) {
-      console.error("Admin authorization error:", error);
+
+      console.error(
+        "Admin authorization error:",
+        error
+      );
+
       return false;
     }
 
@@ -104,18 +171,23 @@ async function verifySchoolAdmin() {
 
   } catch (error) {
 
-    console.error("Authorization error:", error);
+    console.error(
+      "Authorization error:",
+      error
+    );
 
     return false;
+
   }
+
 }
 
 
 // =====================================================
-// 5. ADMIN LOGIN
+// 7. ADMIN LOGIN
 // =====================================================
 
-loginForm.addEventListener("submit", async event => {
+async function handleLogin(event) {
 
   event.preventDefault();
 
@@ -146,10 +218,13 @@ loginForm.addEventListener("submit", async event => {
 
       await supabaseClient.auth.signOut();
 
+      showLoginSection();
+
       loginMessage.textContent =
         "Access denied. This account is not an authorized school administrator.";
 
       return;
+
     }
 
     loginMessage.textContent = "";
@@ -161,18 +236,19 @@ loginForm.addEventListener("submit", async event => {
     console.error("Login error:", error);
 
     loginMessage.textContent =
-      "Login failed. Check your email, password and administrator permissions.";
+      error.message || "Login failed. Please try again.";
 
   } finally {
 
     loginButton.disabled = false;
+
   }
 
-});
+}
 
 
 // =====================================================
-// 6. SHOW DASHBOARD
+// 8. SHOW DASHBOARD
 // =====================================================
 
 async function showDashboard() {
@@ -183,46 +259,55 @@ async function showDashboard() {
 
   try {
 
-    // Always verify administrator permission first.
-
     const authorized = await verifySchoolAdmin();
 
     if (!authorized) {
 
       await supabaseClient.auth.signOut();
 
-      dashboardSection.classList.add("hidden");
-      adminLoginSection.classList.remove("hidden");
-
       allStudents = [];
       pendingList = [];
+
+      showLoginSection();
 
       loginMessage.textContent =
         "Access denied. Administrator permission is required.";
 
       return;
+
     }
 
-    // Only authorized administrators reach here.
-
-    adminLoginSection.classList.add("hidden");
-    dashboardSection.classList.remove("hidden");
+    // IMPORTANT:
+    // This also removes the HTML hidden attribute.
+    showDashboardSection();
 
     await loadStudents();
+
     await loadPendingStudents();
+
+  } catch (error) {
+
+    console.error("Dashboard error:", error);
+
+    showLoginSection();
+
+    loginMessage.textContent =
+      "Unable to open the dashboard. Please try again.";
 
   } finally {
 
     dashboardLoading = false;
+
   }
+
 }
 
 
 // =====================================================
-// 7. LOGOUT
+// 9. LOGOUT
 // =====================================================
 
-logoutBtn.addEventListener("click", async () => {
+async function handleLogout() {
 
   const confirmation = confirm(
     "Are you sure you want to logout?"
@@ -230,61 +315,75 @@ logoutBtn.addEventListener("click", async () => {
 
   if (!confirmation) return;
 
-  const { error } = await supabaseClient.auth.signOut();
+  try {
 
-  if (error) {
+    const { error } =
+      await supabaseClient.auth.signOut();
+
+    if (error) throw error;
+
+    allStudents = [];
+    pendingList = [];
+
+    showLoginSection();
+
+    loginForm.reset();
+
+    loginMessage.textContent = "";
+
+    studentList.textContent = "";
+    pendingStudents.textContent = "";
+
+  } catch (error) {
+
+    console.error("Logout error:", error);
 
     alert("Logout failed: " + error.message);
 
-    return;
   }
 
-  allStudents = [];
-  pendingList = [];
-
-  dashboardSection.classList.add("hidden");
-  adminLoginSection.classList.remove("hidden");
-
-  loginForm.reset();
-
-  loginMessage.textContent = "";
-
-});
+}
 
 
 // =====================================================
-// 8. CHECK EXISTING SESSION
+// 10. CHECK EXISTING ADMIN SESSION
 // =====================================================
 
 async function checkAdminSession() {
 
-  const { data, error } =
-    await supabaseClient.auth.getSession();
+  try {
 
-  if (error) {
+    const { data, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    if (data.session) {
+
+      await showDashboard();
+
+    } else {
+
+      showLoginSection();
+
+    }
+
+  } catch (error) {
 
     console.error("Session error:", error);
 
-    return;
-  }
+    showLoginSection();
 
-  if (data.session) {
-
-    await showDashboard();
-
-  } else {
-
-    dashboardSection.classList.add("hidden");
-    adminLoginSection.classList.remove("hidden");
+    loginMessage.textContent =
+      "Unable to verify your login session. Please sign in again.";
 
   }
+
 }
-
-checkAdminSession();
 
 
 // =====================================================
-// 9. LOAD ALL STUDENTS
+// 11. LOAD ALL STUDENTS
 // =====================================================
 
 async function loadStudents() {
@@ -314,7 +413,7 @@ async function loadStudents() {
     console.error("Load students error:", error);
 
     studentList.textContent =
-      "Unable to load students. Please refresh.";
+      "Unable to load students: " + error.message;
 
   } finally {
 
@@ -322,16 +421,18 @@ async function loadStudents() {
     refreshBtn.textContent = "Refresh Students";
 
   }
+
 }
 
 
 // =====================================================
-// 10. DASHBOARD STATISTICS
+// 12. DASHBOARD STATISTICS
 // =====================================================
 
 function updateStatistics() {
 
-  totalStudentsElement.textContent = allStudents.length;
+  totalStudentsElement.textContent =
+    allStudents.length;
 
   for (let grade = 9; grade <= 12; grade++) {
 
@@ -339,7 +440,9 @@ function updateStatistics() {
       student => Number(student.grade) === grade
     ).length;
 
-    getElement("grade" + grade + "Count").textContent = count;
+    getElement("grade" + grade + "Count").textContent =
+      count;
+
   }
 
   getElement("socialCount").textContent =
@@ -356,12 +459,13 @@ function updateStatistics() {
 
 
 // =====================================================
-// 11. LOAD PENDING APPLICATIONS
+// 13. LOAD PENDING APPLICATIONS
 // =====================================================
 
 async function loadPendingStudents() {
 
-  pendingStudents.textContent = "Loading applications...";
+  pendingStudents.textContent =
+    "Loading applications...";
 
   refreshPendingBtn.disabled = true;
 
@@ -381,21 +485,26 @@ async function loadPendingStudents() {
 
   } catch (error) {
 
-    console.error("Pending applications error:", error);
+    console.error(
+      "Pending applications error:",
+      error
+    );
 
     pendingStudents.textContent =
-      "Unable to load pending applications.";
+      "Unable to load pending applications: " +
+      error.message;
 
   } finally {
 
     refreshPendingBtn.disabled = false;
 
   }
+
 }
 
 
 // =====================================================
-// 12. DISPLAY PENDING APPLICATIONS
+// 14. DISPLAY PENDING APPLICATIONS
 // =====================================================
 
 function displayPendingStudents() {
@@ -408,6 +517,7 @@ function displayPendingStudents() {
       "There are no pending applications.";
 
     return;
+
   }
 
   pendingList.forEach(student => {
@@ -452,21 +562,23 @@ function displayPendingStudents() {
 
     });
 
-    const approveButton = document.createElement("button");
+    const approveButton =
+      document.createElement("button");
 
     approveButton.type = "button";
     approveButton.textContent = "Approve";
-    approveButton.className = "edit-btn";
+    approveButton.className = "approve-btn";
 
     approveButton.addEventListener("click", () => {
       approveStudent(student);
     });
 
-    const rejectButton = document.createElement("button");
+    const rejectButton =
+      document.createElement("button");
 
     rejectButton.type = "button";
     rejectButton.textContent = "Reject";
-    rejectButton.className = "delete-btn";
+    rejectButton.className = "reject-btn";
 
     rejectButton.addEventListener("click", () => {
       rejectStudent(student);
@@ -485,7 +597,7 @@ function displayPendingStudents() {
 
 
 // =====================================================
-// 13. APPROVE STUDENT
+// 15. APPROVE STUDENT
 // =====================================================
 
 async function approveStudent(student) {
@@ -527,7 +639,7 @@ async function approveStudent(student) {
 
 
 // =====================================================
-// 14. REJECT STUDENT
+// 16. REJECT STUDENT
 // =====================================================
 
 async function rejectStudent(student) {
@@ -571,7 +683,7 @@ async function rejectStudent(student) {
 
 
 // =====================================================
-// 15. FILTER STUDENTS
+// 17. FILTER STUDENTS
 // =====================================================
 
 function getFilteredStudents() {
@@ -585,7 +697,8 @@ function getFilteredStudents() {
 
   return allStudents.filter(student => {
 
-    const isApproved = student.status === "approved";
+    const isApproved =
+      student.status === "approved";
 
     const matchesSearch =
 
@@ -625,7 +738,7 @@ function getFilteredStudents() {
 
 
 // =====================================================
-// 16. DISPLAY APPROVED STUDENTS
+// 18. DISPLAY APPROVED STUDENTS
 // =====================================================
 
 function displayStudents() {
@@ -640,6 +753,7 @@ function displayStudents() {
       "No approved students found.";
 
     return;
+
   }
 
   const groups = {};
@@ -743,7 +857,8 @@ function displayStudents() {
 
       const actionCell = document.createElement("td");
 
-      const editButton = document.createElement("button");
+      const editButton =
+        document.createElement("button");
 
       editButton.type = "button";
       editButton.className = "edit-btn";
@@ -753,7 +868,8 @@ function displayStudents() {
         editStudent(student);
       });
 
-      const deleteButton = document.createElement("button");
+      const deleteButton =
+        document.createElement("button");
 
       deleteButton.type = "button";
       deleteButton.className = "delete-btn";
@@ -786,32 +902,78 @@ function displayStudents() {
 
 
 // =====================================================
-// 17. SEARCH AND FILTER EVENTS
+// 19. SEARCH AND FILTER EVENTS
 // =====================================================
 
-searchInput.addEventListener("input", displayStudents);
+function setupEventListeners() {
 
-gradeFilter.addEventListener("change", displayStudents);
+  loginForm.addEventListener(
+    "submit",
+    handleLogin
+  );
 
-streamFilter.addEventListener("change", displayStudents);
+  logoutBtn.addEventListener(
+    "click",
+    handleLogout
+  );
 
-sectionFilter.addEventListener("change", displayStudents);
+  searchInput.addEventListener(
+    "input",
+    displayStudents
+  );
+
+  gradeFilter.addEventListener(
+    "change",
+    displayStudents
+  );
+
+  streamFilter.addEventListener(
+    "change",
+    displayStudents
+  );
+
+  sectionFilter.addEventListener(
+    "change",
+    displayStudents
+  );
+
+  refreshBtn.addEventListener(
+    "click",
+    loadStudents
+  );
+
+  refreshPendingBtn.addEventListener(
+    "click",
+    loadPendingStudents
+  );
+
+  exportCsvBtn.addEventListener(
+    "click",
+    exportStudentsCSV
+  );
+
+  totalStudentsCard.addEventListener(
+    "click",
+    () => {
+
+      searchInput.value = "";
+      gradeFilter.value = "";
+      streamFilter.value = "";
+      sectionFilter.value = "";
+
+      listHeading.textContent =
+        "All Approved Students";
+
+      displayStudents();
+
+    }
+  );
+
+}
 
 
 // =====================================================
-// 18. REFRESH BUTTONS
-// =====================================================
-
-refreshBtn.addEventListener("click", loadStudents);
-
-refreshPendingBtn.addEventListener(
-  "click",
-  loadPendingStudents
-);
-
-
-// =====================================================
-// 19. EXPORT STUDENTS TO CSV
+// 20. EXPORT STUDENTS TO CSV
 // =====================================================
 
 function exportStudentsCSV() {
@@ -823,6 +985,7 @@ function exportStudentsCSV() {
     alert("There are no approved students to export.");
 
     return;
+
   }
 
   const headers = [
@@ -848,24 +1011,18 @@ function exportStudentsCSV() {
     }
 
     return '"' + text.replace(/"/g, '""') + '"';
+
   }
 
   const rows = students.map(student => [
 
     student.student_id || "",
-
     student.registration_id || "",
-
     student.full_name || "",
-
     student.email || "",
-
     student.phone_number || "",
-
     student.grade,
-
     student.stream || "Not applicable",
-
     student.section,
 
     student.created_at
@@ -885,18 +1042,16 @@ function exportStudentsCSV() {
   ].join("\r\n");
 
   const blob = new Blob(
-
     ["\uFEFF" + csv],
-
     { type: "text/csv;charset=utf-8;" }
-
   );
 
   const url = URL.createObjectURL(blob);
 
   const link = document.createElement("a");
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today =
+    new Date().toISOString().slice(0, 10);
 
   link.href = url;
 
@@ -914,32 +1069,6 @@ function exportStudentsCSV() {
   alert(students.length + " student records exported.");
 
 }
-
-exportCsvBtn.addEventListener(
-  "click",
-  exportStudentsCSV
-);
-
-
-// =====================================================
-// 20. SHOW ALL APPROVED STUDENTS
-// =====================================================
-
-totalStudentsCard.addEventListener("click", () => {
-
-  searchInput.value = "";
-
-  gradeFilter.value = "";
-
-  streamFilter.value = "";
-
-  sectionFilter.value = "";
-
-  listHeading.textContent = "All Approved Students";
-
-  displayStudents();
-
-});
 
 
 // =====================================================
@@ -970,9 +1099,7 @@ async function editStudent(student) {
   if (newPhone === null) return;
 
   const cleanName = newName.trim();
-
   const cleanEmail = newEmail.trim().toLowerCase();
-
   const cleanPhone = newPhone.trim();
 
   const validName =
@@ -994,6 +1121,7 @@ async function editStudent(student) {
     );
 
     return;
+
   }
 
   try {
@@ -1003,9 +1131,7 @@ async function editStudent(student) {
       .update({
 
         full_name: cleanName,
-
         email: cleanEmail,
-
         phone_number: cleanPhone
 
       })
@@ -1015,9 +1141,7 @@ async function editStudent(student) {
     if (error) throw error;
 
     if (!data || data.length === 0) {
-
       throw new Error("No student was updated.");
-
     }
 
     alert("Student updated successfully!");
@@ -1067,9 +1191,7 @@ async function deleteStudent(student) {
     if (error) throw error;
 
     if (!data || data.length === 0) {
-
       throw new Error("No student was deleted.");
-
     }
 
     alert("Student deleted successfully!");
@@ -1080,7 +1202,9 @@ async function deleteStudent(student) {
 
     console.error("Delete error:", error);
 
-    alert("Unable to delete student: " + error.message);
+    alert(
+      "Unable to delete student: " + error.message
+    );
 
   }
 
