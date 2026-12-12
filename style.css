@@ -1,8 +1,9 @@
-
-/* =====================================
+/* =========================================
    DEDU SECONDARY SCHOOL
-   MAIN DESIGN
-===================================== */
+   PROFESSIONAL SCHOOL MANAGEMENT DESIGN
+========================================= */
+
+/* GLOBAL */
 
 * {
   margin: 0;
@@ -10,10 +11,23 @@
   box-sizing: border-box;
 }
 
+:root {
+  --primary: #123b65;
+  --primary-light: #1e5285;
+  --background: #f1f5f9;
+  --white: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --success: #15803d;
+  --danger: #dc2626;
+  --shadow: 0 5px 20px rgba(15, 23, 42, 0.07);
+}
+
 body {
   font-family: Arial, Helvetica, sans-serif;
-  background: #f3f6fb;
-  color: #1e293b;
+  background: var(--background);
+  color: var(--text);
   line-height: 1.6;
 }
 
@@ -21,32 +35,45 @@ body {
   display: none !important;
 }
 
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button {
+  transition: 0.2s ease;
+}
+
 /* HEADER */
 
 .main-header {
-  background: #123b65;
+  background: linear-gradient(120deg, #102f50, #1e5285);
   color: white;
   padding: 22px 7%;
   display: flex;
   align-items: center;
-  gap: 15px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+  gap: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
 }
 
 .school-logo {
-  width: 55px;
-  height: 55px;
+  width: 58px;
+  height: 58px;
   background: white;
-  color: #123b65;
+  color: var(--primary);
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 22px;
+  font-size: 23px;
   font-weight: bold;
+  flex-shrink: 0;
+  border: 3px solid #dbeafe;
 }
 
 .main-header h1 {
-  font-size: 23px;
+  font-size: 24px;
+  letter-spacing: 0.3px;
 }
 
 .main-header p {
@@ -58,47 +85,52 @@ body {
 
 .container {
   width: 92%;
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 35px auto;
 }
 
-/* SECTIONS */
+/* MAIN SECTIONS */
 
 .registration-section,
 .admin-section,
 .dashboard-section {
-  background: white;
-  padding: 28px;
-  border-radius: 15px;
+  background: var(--white);
+  padding: 30px;
+  border-radius: 16px;
   margin-bottom: 30px;
-  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  box-shadow: var(--shadow);
+  border: 1px solid #edf1f5;
 }
 
 .section-heading {
-  margin-bottom: 24px;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border);
 }
 
 .section-heading h2 {
-  color: #123b65;
-  font-size: 23px;
+  color: var(--primary);
+  font-size: 24px;
+  margin-bottom: 5px;
 }
 
 .section-heading p {
-  color: #64748b;
+  color: var(--muted);
   font-size: 14px;
 }
 
-/* FORM */
+/* FORMS */
 
 .form-group {
-  margin-bottom: 18px;
+  margin-bottom: 19px;
 }
 
 .form-group label {
   display: block;
   font-weight: bold;
-  margin-bottom: 7px;
+  margin-bottom: 8px;
   color: #334155;
+  font-size: 14px;
 }
 
 .form-group input,
@@ -106,12 +138,14 @@ body {
 .filter-grid input,
 .filter-grid select {
   width: 100%;
-  padding: 13px;
+  padding: 13px 14px;
   border: 1px solid #cbd5e1;
-  border-radius: 8px;
+  border-radius: 9px;
   font-size: 15px;
   background: white;
+  color: var(--text);
   outline: none;
+  transition: 0.2s;
 }
 
 .form-group input:focus,
@@ -119,7 +153,7 @@ body {
 .filter-grid input:focus,
 .filter-grid select:focus {
   border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
 /* BUTTONS */
@@ -129,36 +163,46 @@ body {
 .logout-btn {
   padding: 12px 20px;
   border: none;
-  border-radius: 8px;
+  border-radius: 9px;
   font-weight: bold;
   cursor: pointer;
-  transition: 0.2s;
+  font-size: 14px;
 }
 
 .primary-btn {
   width: 100%;
-  background: #123b65;
+  background: var(--primary);
   color: white;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .primary-btn:hover {
-  background: #1e5285;
+  background: var(--primary-light);
+  transform: translateY(-1px);
 }
 
 .primary-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+  transform: none;
 }
 
 .secondary-btn {
   background: #e0edff;
-  color: #123b65;
+  color: var(--primary);
+}
+
+.secondary-btn:hover {
+  background: #c7ddff;
 }
 
 .logout-btn {
-  background: #dc2626;
+  background: var(--danger);
   color: white;
+}
+
+.logout-btn:hover {
+  background: #b91c1c;
 }
 
 button:focus-visible {
@@ -169,7 +213,7 @@ button:focus-visible {
 /* ERROR MESSAGE */
 
 .error-message {
-  color: #dc2626;
+  color: var(--danger);
   font-size: 14px;
   margin: 10px 0;
   overflow-wrap: anywhere;
@@ -179,27 +223,28 @@ button:focus-visible {
 
 .success-card {
   text-align: center;
-  padding: 25px 15px;
+  padding: 28px 18px;
   border: 1px solid #bbf7d0;
-  border-radius: 14px;
-  background: #f0fdf4;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #f0fdf4, #ffffff);
 }
 
 .success-circle {
-  width: 65px;
-  height: 65px;
+  width: 68px;
+  height: 68px;
   margin: 0 auto 15px;
   display: grid;
   place-items: center;
   border-radius: 50%;
   background: #16a34a;
   color: white;
-  font-size: 35px;
+  font-size: 36px;
   font-weight: bold;
+  box-shadow: 0 5px 15px rgba(22, 163, 74, 0.2);
 }
 
 .success-card h2 {
-  color: #15803d;
+  color: var(--success);
   margin-bottom: 10px;
 }
 
@@ -208,8 +253,8 @@ button:focus-visible {
 }
 
 #successStudentName {
-  color: #123b65;
-  font-size: 23px;
+  color: var(--primary);
+  font-size: 24px;
   margin: 12px 0;
   overflow-wrap: anywhere;
 }
@@ -226,8 +271,8 @@ button:focus-visible {
 
 .registration-id-box {
   margin: 24px auto;
-  padding: 18px;
-  max-width: 350px;
+  padding: 20px;
+  max-width: 370px;
   background: #eff6ff;
   border: 2px dashed #2563eb;
   border-radius: 13px;
@@ -240,7 +285,7 @@ button:focus-visible {
 
 .registration-id-box h3 {
   color: #1d4ed8;
-  font-size: 24px;
+  font-size: 25px;
   letter-spacing: 1px;
   margin: 8px 0;
   overflow-wrap: anywhere;
@@ -248,7 +293,7 @@ button:focus-visible {
 
 .registration-id-box .id-information {
   font-size: 12px;
-  color: #64748b;
+  color: var(--muted);
 }
 
 .success-footer {
@@ -256,50 +301,62 @@ button:focus-visible {
   color: #475569;
 }
 
-/* DASHBOARD */
+/* DASHBOARD HEADER */
 
 .dashboard-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  margin-bottom: 25px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
 }
 
 .dashboard-header h2 {
-  color: #123b65;
+  color: var(--primary);
+  font-size: 25px;
 }
 
 .dashboard-header p {
-  color: #64748b;
+  color: var(--muted);
+  font-size: 14px;
 }
 
-/* STATISTICS */
+/* STATISTICS CARDS */
 
 .statistics-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 15px;
-  margin-bottom: 30px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 32px;
 }
 
 .stat-card {
-  padding: 20px;
-  background: #eff6ff;
-  border-radius: 12px;
+  padding: 23px 18px;
+  background: linear-gradient(145deg, #eff6ff, #ffffff);
+  border-radius: 14px;
   text-align: center;
   border: 1px solid #dbeafe;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+  transition: 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
 }
 
 .stat-card h3 {
   font-size: 14px;
   color: #475569;
+  font-weight: 600;
 }
 
 .stat-card p {
-  font-size: 29px;
+  font-size: 32px;
   font-weight: bold;
-  color: #123b65;
+  color: var(--primary);
   margin-top: 8px;
 }
 
@@ -310,46 +367,84 @@ button:focus-visible {
 /* STUDENT MANAGEMENT */
 
 .student-management {
-  margin-top: 25px;
+  margin-top: 30px;
 }
 
 .management-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 18px;
+  gap: 15px;
+  margin-bottom: 20px;
 }
 
 .management-heading h2 {
-  color: #123b65;
+  color: var(--primary);
   font-size: 21px;
 }
+
+/* MANAGEMENT BUTTONS */
+
+.management-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.management-actions .primary-btn {
+  width: auto;
+  min-width: 140px;
+}
+
+#refreshBtn {
+  background: #e0edff;
+  color: var(--primary);
+}
+
+#refreshBtn:hover {
+  background: #c7ddff;
+}
+
+#exportCsvBtn {
+  background: #15803d;
+  color: white;
+}
+
+#exportCsvBtn:hover {
+  background: #166534;
+}
+
+/* FILTERS */
 
 .filter-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 22px;
+  gap: 13px;
+  margin-bottom: 24px;
 }
 
 /* STUDENT LIST */
 
 .student-list {
+  width: 100%;
   overflow-x: auto;
+  border-radius: 10px;
 }
 
 .class-group {
   margin-bottom: 28px;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   overflow: hidden;
+  background: white;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
 }
 
 .class-group h3 {
-  background: #123b65;
+  background: linear-gradient(100deg, #123b65, #1e5285);
   color: white;
-  padding: 13px;
+  padding: 14px 16px;
   font-size: 16px;
 }
 
@@ -361,30 +456,41 @@ button:focus-visible {
 
 .class-group th,
 .class-group td {
-  padding: 12px;
+  padding: 13px 14px;
   text-align: left;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border);
   font-size: 14px;
 }
 
 .class-group th {
   background: #eff6ff;
-  color: #123b65;
+  color: var(--primary);
+  font-weight: bold;
 }
 
 .class-group tr:hover {
   background: #f8fafc;
 }
 
+.class-group tr:last-child td {
+  border-bottom: none;
+}
+
+/* STUDENT ACTION BUTTONS */
+
 .class-group td button {
-  padding: 7px 10px;
+  padding: 7px 11px;
   margin: 3px;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
   background: #dbeafe;
-  color: #123b65;
+  color: var(--primary);
   font-weight: bold;
+}
+
+.class-group td button:hover {
+  opacity: 0.8;
 }
 
 .class-group td button:last-child {
@@ -392,22 +498,49 @@ button:focus-visible {
   color: #b91c1c;
 }
 
+/* EMPTY / LOADING MESSAGES */
+
+.student-list p {
+  color: var(--muted);
+  padding: 15px;
+}
+
 /* FOOTER */
 
 .main-footer {
   text-align: center;
-  padding: 22px;
-  background: #123b65;
+  padding: 24px 15px;
+  background: linear-gradient(120deg, #102f50, #1e5285);
   color: white;
   font-size: 13px;
+  margin-top: 35px;
 }
 
-/* MOBILE RESPONSIVENESS */
+/* TABLET */
+
+@media (max-width: 850px) {
+
+  .container {
+    width: 94%;
+  }
+
+  .statistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .management-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* MOBILE */
 
 @media (max-width: 600px) {
 
   .main-header {
     padding: 17px 5%;
+    gap: 12px;
   }
 
   .main-header h1 {
@@ -432,31 +565,87 @@ button:focus-visible {
   .registration-section,
   .admin-section,
   .dashboard-section {
-    padding: 19px 15px;
+    padding: 20px 15px;
+    border-radius: 12px;
   }
 
   .section-heading h2 {
     font-size: 20px;
   }
 
-  .filter-grid {
-    grid-template-columns: 1fr;
-  }
-
   .dashboard-header {
     align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-header h2 {
+    font-size: 21px;
   }
 
   .statistics-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .stat-card {
+    padding: 17px 10px;
+  }
+
+  .stat-card h3 {
+    font-size: 12px;
+  }
+
+  .stat-card p {
+    font-size: 26px;
   }
 
   .management-heading h2 {
-    font-size: 17px;
+    font-size: 18px;
+  }
+
+  .management-actions {
+    width: 100%;
+  }
+
+  .management-actions .primary-btn {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 9px;
+    font-size: 12px;
+  }
+
+  .filter-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .class-group h3 {
+    font-size: 14px;
   }
 
   .registration-id-box h3 {
     font-size: 21px;
+  }
+
+  .success-card {
+    padding: 22px 12px;
+  }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 360px) {
+
+  .statistics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .management-actions {
+    flex-direction: column;
+  }
+
+  .management-actions .primary-btn {
+    width: 100%;
   }
 
 }
