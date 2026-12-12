@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +8,7 @@
 
   <title>Dedu Secondary School | Admin Dashboard</title>
 
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="admin.js?v=2" defer></script>
@@ -15,198 +16,324 @@
 
 <body>
 
-  <header class="school-header">
-    <div class="header-content">
-      <div class="school-logo">D</div>
-      <div>
-        <h1>Dedu Secondary School</h1>
-        <p>School Management System</p>
-      </div>
+  <!-- SCHOOL HEADER -->
+  <header class="main-header">
+
+    <div class="school-logo">D</div>
+
+    <div>
+      <h1>Dedu Secondary School</h1>
+      <p>School Administration Portal</p>
     </div>
+
   </header>
 
   <main class="container admin-container">
 
     <!-- ADMIN LOGIN -->
-    <section id="adminLoginSection" class="form-section">
-      <h2>Admin Login</h2>
-      <p>Sign in to manage school records.</p>
+    <section id="adminLoginSection" class="admin-section">
+
+      <div class="section-heading">
+
+        <h2>Administrator Login</h2>
+
+        <p>
+          Sign in to access the school management dashboard.
+        </p>
+
+      </div>
 
       <form id="loginForm">
-        <label for="adminEmail">Email Address</label>
-        <input
-          type="email"
-          id="adminEmail"
-          placeholder="Enter admin email"
-          required
-        >
 
-        <label for="adminPassword">Password</label>
-        <input
-          type="password"
-          id="adminPassword"
-          placeholder="Enter password"
-          required
-        >
+        <div class="form-group">
 
-        <button type="submit" class="primary-btn">
-          Login
+          <label for="adminEmail">
+            Email Address
+          </label>
+
+          <input
+            type="email"
+            id="adminEmail"
+            placeholder="Enter administrator email"
+            required
+          >
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="adminPassword">
+            Password
+          </label>
+
+          <input
+            type="password"
+            id="adminPassword"
+            placeholder="Enter administrator password"
+            required
+          >
+
+        </div>
+
+        <p
+          id="loginMessage"
+          class="error-message"
+          role="alert"
+        ></p>
+
+        <button
+          type="submit"
+          class="primary-btn"
+        >
+          Login to Dashboard
         </button>
 
-        <p id="loginMessage" class="message"></p>
       </form>
+
     </section>
 
     <!-- ADMIN DASHBOARD -->
     <section id="dashboardSection" hidden>
 
-      <div class="dashboard-heading">
+      <!-- DASHBOARD HEADING -->
+      <div class="dashboard-header">
+
         <div>
           <h2>Dashboard</h2>
-          <p>Manage Dedu Secondary School students.</p>
+
+          <p>
+            Manage Dedu Secondary School students.
+          </p>
         </div>
 
-        <button id="logoutBtn" class="logout-btn">
+        <button
+          type="button"
+          id="logoutBtn"
+          class="logout-btn"
+        >
           Logout
         </button>
+
       </div>
 
       <!-- STATISTICS -->
       <section class="statistics-section">
+
         <h2>School Statistics</h2>
 
         <div class="statistics-grid">
 
-          <div class="stat-card total-card" id="totalStudentsCard">
-            <div class="stat-icon">👨‍🎓</div>
+          <!-- TOTAL STUDENTS -->
+          <div
+            class="stat-card"
+            id="totalStudentsCard"
+          >
+
+            <div class="stat-icon">👥</div>
+
             <h3>Total Students</h3>
+
             <p id="totalStudents">0</p>
+
           </div>
 
+          <!-- GRADE 9 -->
           <div class="stat-card grade9-card">
+
             <div class="stat-icon">📘</div>
+
             <h3>Grade 9</h3>
+
             <p id="grade9Count">0</p>
+
           </div>
 
+          <!-- GRADE 10 -->
           <div class="stat-card grade10-card">
+
             <div class="stat-icon">📙</div>
+
             <h3>Grade 10</h3>
+
             <p id="grade10Count">0</p>
+
           </div>
 
+          <!-- GRADE 11 -->
           <div class="stat-card grade11-card">
+
             <div class="stat-icon">📗</div>
+
             <h3>Grade 11</h3>
+
             <p id="grade11Count">0</p>
+
           </div>
 
+          <!-- GRADE 12 -->
           <div class="stat-card grade12-card">
+
             <div class="stat-icon">🎓</div>
+
             <h3>Grade 12</h3>
+
             <p id="grade12Count">0</p>
+
           </div>
 
+          <!-- SOCIAL STREAM -->
           <div class="stat-card social-card">
+
             <div class="stat-icon">🌸</div>
+
             <h3>Social Stream</h3>
+
             <p id="socialCount">0</p>
+
           </div>
 
+          <!-- NATURAL STREAM -->
           <div class="stat-card natural-card">
+
             <div class="stat-icon">🔬</div>
+
             <h3>Natural Stream</h3>
+
             <p id="naturalCount">0</p>
+
           </div>
 
         </div>
+
       </section>
 
       <!-- PENDING APPLICATIONS -->
       <section class="dashboard-section">
-        <div class="section-heading">
+
+        <div class="management-heading">
+
           <h2>Pending Applications</h2>
-          <button id="refreshPendingBtn" class="secondary-btn">
-            Refresh
+
+          <button
+            type="button"
+            id="refreshPendingBtn"
+            class="secondary-btn"
+          >
+            Refresh Applications
           </button>
+
         </div>
 
         <div id="pendingStudents">
-          <p>No pending applications.</p>
+
+          <p>
+            Loading pending applications...
+          </p>
+
         </div>
+
       </section>
 
       <!-- STUDENT MANAGEMENT -->
       <section class="dashboard-section">
 
-        <div class="section-heading">
-          <h2 id="listHeading">Student Management</h2>
+        <div class="management-heading">
+
+          <h2 id="listHeading">
+            Student Management
+          </h2>
+
         </div>
 
+        <!-- SEARCH AND FILTERS -->
         <div class="filter-container">
 
           <input
             type="search"
             id="searchInput"
-            placeholder="Search students..."
+            placeholder="Search by name, email or student ID..."
           >
 
           <select id="gradeFilter">
+
             <option value="">All Grades</option>
             <option value="9">Grade 9</option>
             <option value="10">Grade 10</option>
             <option value="11">Grade 11</option>
             <option value="12">Grade 12</option>
+
           </select>
 
           <select id="streamFilter">
+
             <option value="">All Streams</option>
             <option value="Social">Social</option>
             <option value="Natural">Natural</option>
+
           </select>
 
           <select id="sectionFilter">
+
             <option value="">All Sections</option>
-            <option value="A">A</option>
-            <option value="B">B</option>
-            <option value="C">C</option>
-            <option value="D">D</option>
-            <option value="E">E</option>
-            <option value="F">F</option>
-            <option value="G">G</option>
-            <option value="H">H</option>
-            <option value="I">I</option>
-            <option value="J">J</option>
-            <option value="K">K</option>
-            <option value="L">L</option>
-            <option value="M">M</option>
-            <option value="N">N</option>
-            <option value="O">O</option>
-            <option value="P">P</option>
-            <option value="Q">Q</option>
-            <option value="R">R</option>
-            <option value="S">S</option>
-            <option value="T">T</option>
-            <option value="U">U</option>
-            <option value="V">V</option>
-            <option value="W">W</option>
-            <option value="X">X</option>
-            <option value="Y">Y</option>
-            <option value="Z">Z</option>
+            <option value="A">Section A</option>
+            <option value="B">Section B</option>
+            <option value="C">Section C</option>
+            <option value="D">Section D</option>
+            <option value="E">Section E</option>
+            <option value="F">Section F</option>
+            <option value="G">Section G</option>
+            <option value="H">Section H</option>
+            <option value="I">Section I</option>
+            <option value="J">Section J</option>
+            <option value="K">Section K</option>
+            <option value="L">Section L</option>
+            <option value="M">Section M</option>
+            <option value="N">Section N</option>
+            <option value="O">Section O</option>
+            <option value="P">Section P</option>
+            <option value="Q">Section Q</option>
+            <option value="R">Section R</option>
+            <option value="S">Section S</option>
+            <option value="T">Section T</option>
+            <option value="U">Section U</option>
+            <option value="V">Section V</option>
+            <option value="W">Section W</option>
+            <option value="X">Section X</option>
+            <option value="Y">Section Y</option>
+            <option value="Z">Section Z</option>
+
           </select>
 
-          <button id="refreshBtn" class="secondary-btn">
+        </div>
+
+        <!-- MANAGEMENT ACTIONS -->
+        <div class="management-actions">
+
+          <button
+            type="button"
+            id="refreshBtn"
+            class="secondary-btn"
+          >
             Refresh Students
           </button>
 
-          <button id="exportCsvBtn" class="primary-btn">
+          <button
+            type="button"
+            id="exportCsvBtn"
+            class="primary-btn"
+          >
             Export CSV
           </button>
 
         </div>
 
+        <!-- STUDENT TABLES -->
         <div id="studentList">
-          <p>Loading students...</p>
+
+          <p>
+            Loading students...
+          </p>
+
         </div>
 
       </section>
@@ -215,14 +342,28 @@
 
   </main>
 
-  <footer class="school-footer">
-    <p>© 2026 Dedu Secondary School. All rights reserved.</p>
+  <!-- FOOTER -->
+  <footer class="main-footer">
+
+    <p>
+      © 2026 Dedu Secondary School.
+      All rights reserved.
+    </p>
+
   </footer>
 
   <!-- PUBLIC WEBSITE LINK -->
-  <a href="index.html" class="public-site-link" title="Go to Public Website">
+  <a
+    href="index.html"
+    class="public-site-link"
+    title="Go to Public Website"
+    aria-label="Public Website"
+  >
+
     <span class="public-site-icon">🌐</span>
+
     <span>PUBLIC WEBSITE</span>
+
   </a>
 
 </body>
