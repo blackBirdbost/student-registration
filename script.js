@@ -1,11 +1,14 @@
 
 /* =====================================================
    DEDU SECONDARY SCHOOL
-   PUBLIC STUDENT REGISTRATION SYSTEM
-   SUPABASE CONNECTION
+   STUDENT REGISTRATION + STATUS CHECKER
+   VERSION 9
 ===================================================== */
 
+
+// =====================================================
 // 1. SUPABASE CONFIGURATION
+// =====================================================
 
 const SUPABASE_URL =
   "https://jlmrsnbpavxgugjzjrde.supabase.co";
@@ -19,61 +22,155 @@ const supabaseClient = window.supabase.createClient(
 );
 
 
+// =====================================================
 // 2. GET HTML ELEMENTS
+// =====================================================
+
+const getElement = (id) =>
+  document.getElementById(id);
+
+
+// REGISTRATION ELEMENTS
 
 const registrationForm =
-  document.getElementById("registrationForm");
+  getElement("registrationForm");
 
 const fullNameInput =
-  document.getElementById("fullName");
+  getElement("fullName");
 
 const emailInput =
-  document.getElementById("email");
+  getElement("email");
 
 const phoneInput =
-  document.getElementById("phoneNumber");
+  getElement("phoneNumber");
 
 const gradeInput =
-  document.getElementById("grade");
+  getElement("grade");
 
 const streamInput =
-  document.getElementById("stream");
+  getElement("stream");
 
 const streamContainer =
-  document.getElementById("streamContainer");
+  getElement("streamContainer");
 
 const sectionInput =
-  document.getElementById("section");
+  getElement("section");
 
 const registerBtn =
-  document.getElementById("registerBtn");
+  getElement("registerBtn");
 
 const registrationError =
-  document.getElementById("registrationError");
+  getElement("registrationError");
 
 const registrationMessage =
-  document.getElementById("registrationMessage");
+  getElement("registrationMessage");
 
 const successStudentName =
-  document.getElementById("successStudentName");
+  getElement("successStudentName");
 
 const successGrade =
-  document.getElementById("successGrade");
+  getElement("successGrade");
 
 const successStream =
-  document.getElementById("successStream");
+  getElement("successStream");
 
 const successSection =
-  document.getElementById("successSection");
+  getElement("successSection");
 
 const successRegistrationId =
-  document.getElementById("successRegistrationId");
+  getElement("successRegistrationId");
 
 const registerAnotherBtn =
-  document.getElementById("registerAnotherBtn");
+  getElement("registerAnotherBtn");
 
 
-// 3. POPULATE SECTION OPTIONS
+// STATUS CHECKER ELEMENTS
+
+const statusCheckForm =
+  getElement("statusCheckForm");
+
+const checkRegistrationId =
+  getElement("checkRegistrationId");
+
+const checkEmail =
+  getElement("checkEmail");
+
+const checkStatusBtn =
+  getElement("checkStatusBtn");
+
+const statusCheckError =
+  getElement("statusCheckError");
+
+const statusResult =
+  getElement("statusResult");
+
+const resultRegistrationId =
+  getElement("resultRegistrationId");
+
+const resultStatus =
+  getElement("resultStatus");
+
+const studentIdResult =
+  getElement("studentIdResult");
+
+const resultStudentId =
+  getElement("resultStudentId");
+
+const statusInformation =
+  getElement("statusInformation");
+
+
+// =====================================================
+// 3. CHECK REQUIRED HTML ELEMENTS
+// =====================================================
+
+const requiredElements = [
+  registrationForm,
+  fullNameInput,
+  emailInput,
+  phoneInput,
+  gradeInput,
+  streamInput,
+  streamContainer,
+  sectionInput,
+  registerBtn,
+  registrationError,
+  registrationMessage,
+  successStudentName,
+  successGrade,
+  successStream,
+  successSection,
+  successRegistrationId,
+  registerAnotherBtn,
+  statusCheckForm,
+  checkRegistrationId,
+  checkEmail,
+  checkStatusBtn,
+  statusCheckError,
+  statusResult,
+  resultRegistrationId,
+  resultStatus,
+  studentIdResult,
+  resultStudentId,
+  statusInformation
+];
+
+if (requiredElements.some(element => !element)) {
+
+  console.error(
+    "Some required HTML elements are missing. Check index.html IDs."
+  );
+
+  throw new Error(
+    "Website initialization failed: missing HTML elements."
+  );
+
+}
+
+
+// =====================================================
+// 4. POPULATE SECTION OPTIONS
+// =====================================================
 
 function populateSections() {
 
@@ -82,12 +179,16 @@ function populateSections() {
 
   for (let i = 65; i <= 90; i++) {
 
-    const letter = String.fromCharCode(i);
+    const letter =
+      String.fromCharCode(i);
 
-    const option = document.createElement("option");
+    const option =
+      document.createElement("option");
 
     option.value = letter;
-    option.textContent = "Section " + letter;
+
+    option.textContent =
+      "Section " + letter;
 
     sectionInput.appendChild(option);
 
@@ -98,21 +199,27 @@ function populateSections() {
 populateSections();
 
 
-// 4. HANDLE GRADE AND STREAM
+// =====================================================
+// 5. GRADE AND STREAM CONTROL
+// =====================================================
 
 function updateStreamVisibility() {
 
-  const grade = Number(gradeInput.value);
+  const grade =
+    Number(gradeInput.value);
 
   if (grade === 11 || grade === 12) {
 
     streamContainer.style.display = "block";
+
     streamInput.required = true;
 
   } else {
 
     streamContainer.style.display = "none";
+
     streamInput.required = false;
+
     streamInput.value = "";
 
   }
@@ -127,7 +234,9 @@ gradeInput.addEventListener(
 updateStreamVisibility();
 
 
-// 5. VALIDATION FUNCTIONS
+// =====================================================
+// 6. VALIDATION FUNCTIONS
+// =====================================================
 
 function validateFullName(name) {
 
@@ -159,25 +268,20 @@ function validatePhone(phone) {
 }
 
 
-// 6. DISPLAY ERROR
+// =====================================================
+// 7. ERROR DISPLAY FUNCTIONS
+// =====================================================
 
-function showError(message) {
+function showRegistrationError(message) {
 
   registrationError.textContent = message;
 
   registrationError.style.display = "block";
 
-  registrationError.scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
-
 }
 
 
-// 7. CLEAR ERROR
-
-function clearError() {
+function clearRegistrationError() {
 
   registrationError.textContent = "";
 
@@ -186,7 +290,27 @@ function clearError() {
 }
 
 
-// 8. SUBMIT REGISTRATION
+function showStatusError(message) {
+
+  statusCheckError.textContent = message;
+
+  statusCheckError.style.display = "block";
+
+}
+
+
+function clearStatusError() {
+
+  statusCheckError.textContent = "";
+
+  statusCheckError.style.display = "none";
+
+}
+
+
+// =====================================================
+// 8. STUDENT REGISTRATION
+// =====================================================
 
 registrationForm.addEventListener(
   "submit",
@@ -194,9 +318,7 @@ registrationForm.addEventListener(
 
     event.preventDefault();
 
-    clearError();
-
-    // Get form values
+    clearRegistrationError();
 
     const fullName =
       fullNameInput.value.trim();
@@ -217,11 +339,11 @@ registrationForm.addEventListener(
       sectionInput.value;
 
 
-    // Validate full name
+    // VALIDATE FULL NAME
 
     if (!validateFullName(fullName)) {
 
-      showError(
+      showRegistrationError(
         "Enter a valid full name using 3–50 English letters."
       );
 
@@ -230,11 +352,11 @@ registrationForm.addEventListener(
     }
 
 
-    // Validate email
+    // VALIDATE EMAIL
 
     if (!validateEmail(email)) {
 
-      showError(
+      showRegistrationError(
         "Please enter a valid email address."
       );
 
@@ -243,11 +365,11 @@ registrationForm.addEventListener(
     }
 
 
-    // Validate phone
+    // VALIDATE PHONE
 
     if (!validatePhone(phoneNumber)) {
 
-      showError(
+      showRegistrationError(
         "Enter a valid Ethiopian phone number: 09XXXXXXXX, 07XXXXXXXX, +2519XXXXXXXX or +2517XXXXXXXX."
       );
 
@@ -256,11 +378,11 @@ registrationForm.addEventListener(
     }
 
 
-    // Validate grade
+    // VALIDATE GRADE
 
     if (![9, 10, 11, 12].includes(grade)) {
 
-      showError(
+      showRegistrationError(
         "Please select a valid grade."
       );
 
@@ -269,14 +391,14 @@ registrationForm.addEventListener(
     }
 
 
-    // Validate stream
+    // VALIDATE STREAM
 
     if (
       (grade === 11 || grade === 12) &&
       !["Social", "Natural"].includes(stream)
     ) {
 
-      showError(
+      showRegistrationError(
         "Please select Social or Natural stream."
       );
 
@@ -285,11 +407,11 @@ registrationForm.addEventListener(
     }
 
 
-    // Validate section
+    // VALIDATE SECTION
 
     if (!/^[A-Z]$/.test(section)) {
 
-      showError(
+      showRegistrationError(
         "Please select a valid section."
       );
 
@@ -298,16 +420,17 @@ registrationForm.addEventListener(
     }
 
 
-    // Disable button
+    // DISABLE REGISTER BUTTON
 
     registerBtn.disabled = true;
 
-    registerBtn.textContent = "Submitting...";
+    registerBtn.textContent =
+      "Submitting...";
 
 
     try {
 
-      // 9. SEND DATA TO SUPABASE
+      // CALL SUPABASE REGISTRATION FUNCTION
 
       const { data, error } =
         await supabaseClient.rpc(
@@ -330,7 +453,7 @@ registrationForm.addEventListener(
       }
 
 
-      // 10. GET REGISTRATION ID
+      // EXTRACT REGISTRATION ID
 
       let registrationId = null;
 
@@ -358,28 +481,31 @@ registrationForm.addEventListener(
       if (!registrationId) {
 
         throw new Error(
-          "Registration was submitted, but the registration ID was not returned. Please contact the school administrator before submitting again."
+          "Registration ID was not returned by the database."
         );
 
       }
 
 
-      // 11. DISPLAY SUCCESS INFORMATION
+      // DISPLAY STUDENT INFORMATION
 
-      successStudentName.textContent = fullName;
+      successStudentName.textContent =
+        fullName;
 
-      successGrade.textContent = grade;
+      successGrade.textContent =
+        "Grade: " + grade;
 
       successStream.textContent =
-        stream || "Not applicable";
+        "Stream: " + (stream || "Not applicable");
 
-      successSection.textContent = section;
+      successSection.textContent =
+        "Section: " + section;
 
       successRegistrationId.textContent =
         registrationId;
 
 
-      // 12. SHOW SUCCESS MESSAGE
+      // SHOW SUCCESS MESSAGE
 
       registrationForm.style.display = "none";
 
@@ -390,6 +516,7 @@ registrationForm.addEventListener(
         block: "start"
       });
 
+
     } catch (error) {
 
       console.error(
@@ -397,34 +524,17 @@ registrationForm.addEventListener(
         error
       );
 
-      const message =
-        error.message || "Unknown error";
-
-      if (
-        message.toLowerCase().includes("duplicate") ||
-        message.toLowerCase().includes("already exists")
-      ) {
-
-        showError(
-          "This email or registration information may already exist. Please check your details."
-        );
-
-      } else {
-
-        showError(
-          "Registration failed: " + message
-        );
-
-      }
+      showRegistrationError(
+        error.message ||
+        "Registration failed. Please try again."
+      );
 
     } finally {
-
-      // 13. RESTORE BUTTON
 
       registerBtn.disabled = false;
 
       registerBtn.textContent =
-        "Submit Registration";
+        "Register Student";
 
     }
 
@@ -432,7 +542,9 @@ registrationForm.addEventListener(
 );
 
 
-// 14. REGISTER ANOTHER STUDENT
+// =====================================================
+// 9. REGISTER ANOTHER STUDENT
+// =====================================================
 
 registerAnotherBtn.addEventListener(
   "click",
@@ -440,7 +552,7 @@ registerAnotherBtn.addEventListener(
 
     registrationForm.reset();
 
-    clearError();
+    clearRegistrationError();
 
     registrationMessage.style.display = "none";
 
@@ -457,12 +569,205 @@ registerAnotherBtn.addEventListener(
 );
 
 
-// 15. INITIAL PAGE STATE
+// =====================================================
+// 10. CHECK REGISTRATION STATUS
+// =====================================================
+
+statusCheckForm.addEventListener(
+  "submit",
+  async function (event) {
+
+    event.preventDefault();
+
+    clearStatusError();
+
+    statusResult.style.display = "none";
+
+    studentIdResult.style.display = "none";
+
+    const registrationId =
+      checkRegistrationId.value.trim();
+
+    const email =
+      checkEmail.value.trim().toLowerCase();
+
+
+    // VALIDATE INPUTS
+
+    if (!registrationId || !validateEmail(email)) {
+
+      showStatusError(
+        "Please enter your Registration ID and a valid email address."
+      );
+
+      return;
+
+    }
+
+
+    // DISABLE BUTTON
+
+    checkStatusBtn.disabled = true;
+
+    checkStatusBtn.textContent =
+      "Checking...";
+
+
+    try {
+
+      // CALL SUPABASE STATUS FUNCTION
+
+      const { data, error } =
+        await supabaseClient.rpc(
+          "check_registration_status",
+          {
+            p_registration_id: registrationId,
+            p_email: email
+          }
+        );
+
+
+      if (error) {
+
+        throw error;
+
+      }
+
+
+      // CHECK RESPONSE
+
+      if (!data || data.length === 0) {
+
+        showStatusError(
+          "No matching application found. Check your Registration ID and email address."
+        );
+
+        return;
+
+      }
+
+
+      const student = data[0];
+
+      const status =
+        String(
+          student.application_status
+        ).toLowerCase();
+
+
+      // DISPLAY REGISTRATION ID
+
+      resultRegistrationId.textContent =
+        registrationId;
+
+
+      // DISPLAY STATUS
+
+      resultStatus.textContent =
+        status.toUpperCase();
+
+
+      // RESET STUDENT ID
+
+      resultStudentId.textContent = "";
+
+
+      // PENDING APPLICATION
+
+      if (status === "pending") {
+
+        statusInformation.textContent =
+          "Your application is waiting for administrator approval.";
+
+      }
+
+
+      // APPROVED APPLICATION
+
+      else if (status === "approved") {
+
+        statusInformation.textContent =
+          "Congratulations! Your application has been approved.";
+
+        if (student.assigned_student_id) {
+
+          resultStudentId.textContent =
+            student.assigned_student_id;
+
+          studentIdResult.style.display = "block";
+
+        }
+
+      }
+
+
+      // REJECTED APPLICATION
+
+      else if (status === "rejected") {
+
+        statusInformation.textContent =
+          "Your application was not approved. Please contact the school administration.";
+
+      }
+
+
+      // UNKNOWN STATUS
+
+      else {
+
+        statusInformation.textContent =
+          "Your application status is currently unavailable.";
+
+      }
+
+
+      // SHOW RESULT
+
+      statusResult.style.display = "block";
+
+      statusResult.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+
+    } catch (error) {
+
+      console.error(
+        "Status checking error:",
+        error
+      );
+
+      showStatusError(
+        "Unable to check your status. Please try again."
+      );
+
+    } finally {
+
+      checkStatusBtn.disabled = false;
+
+      checkStatusBtn.textContent =
+        "Check My Status";
+
+    }
+
+  }
+);
+
+
+// =====================================================
+// 11. INITIAL PAGE STATE
+// =====================================================
 
 registrationMessage.style.display = "none";
 
 registrationError.style.display = "none";
 
+statusResult.style.display = "none";
+
+statusCheckError.style.display = "none";
+
+
 console.log(
-  "Dedu Secondary School Registration System Ready."
+  "Dedu Secondary School Portal Ready."
 );
