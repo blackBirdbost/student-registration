@@ -10,6 +10,69 @@
 
   <link rel="stylesheet" href="style.css?v=10">
 
+  <style>
+    /* CIRCULAR ADMIN LOGIN BUTTON */
+
+    .admin-login-link {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #1d5fa0, #123b65);
+      border: 3px solid #f5b942;
+      color: white;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      box-shadow: 0 5px 18px rgba(18, 59, 101, 0.35);
+      z-index: 1000;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .admin-login-link .admin-icon {
+      font-size: 25px;
+      line-height: 1;
+    }
+
+    .admin-login-link:hover {
+      transform: translateY(-5px) scale(1.06);
+      box-shadow: 0 9px 24px rgba(18, 59, 101, 0.45);
+      background: linear-gradient(145deg, #2563a8, #123b65);
+    }
+
+    .admin-login-link:active {
+      transform: scale(0.95);
+    }
+
+    .admin-login-link:focus-visible {
+      outline: 3px solid #f5b942;
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .admin-login-link {
+        width: 70px;
+        height: 70px;
+        right: 15px;
+        bottom: 15px;
+        font-size: 10px;
+      }
+
+      .admin-login-link .admin-icon {
+        font-size: 22px;
+      }
+    }
+  </style>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js?v=10" defer></script>
 </head>
@@ -40,32 +103,20 @@
 
         <div class="form-group">
           <label for="fullName">Full Name</label>
-          <input
-            type="text"
-            id="fullName"
-            placeholder="Enter your full name"
-            required
-          >
+          <input type="text" id="fullName"
+            placeholder="Enter your full name" required>
         </div>
 
         <div class="form-group">
           <label for="email">Email Address</label>
-          <input
-            type="email"
-            id="email"
-            placeholder="Enter your email"
-            required
-          >
+          <input type="email" id="email"
+            placeholder="Enter your email" required>
         </div>
 
         <div class="form-group">
           <label for="phoneNumber">Phone Number</label>
-          <input
-            type="tel"
-            id="phoneNumber"
-            placeholder="09XXXXXXXX"
-            required
-          >
+          <input type="tel" id="phoneNumber"
+            placeholder="09XXXXXXXX" required>
         </div>
 
         <div class="form-group">
@@ -116,27 +167,17 @@
       </p>
 
       <div class="success-details">
+        <p><strong>Student Name:</strong>
+          <span id="successStudentName"></span></p>
 
-        <p>
-          <strong>Student Name:</strong>
-          <span id="successStudentName"></span>
-        </p>
+        <p><strong>Grade:</strong>
+          <span id="successGrade"></span></p>
 
-        <p>
-          <strong>Grade:</strong>
-          <span id="successGrade"></span>
-        </p>
+        <p><strong>Stream:</strong>
+          <span id="successStream"></span></p>
 
-        <p>
-          <strong>Stream:</strong>
-          <span id="successStream"></span>
-        </p>
-
-        <p>
-          <strong>Section:</strong>
-          <span id="successSection"></span>
-        </p>
-
+        <p><strong>Section:</strong>
+          <span id="successSection"></span></p>
       </div>
 
       <div class="registration-id-box">
@@ -148,11 +189,8 @@
         Keep your Registration ID. You will need it to check your application status.
       </p>
 
-      <button
-        type="button"
-        id="registerAnotherBtn"
-        class="secondary-btn"
-      >
+      <button type="button" id="registerAnotherBtn"
+        class="secondary-btn">
         Register Another Student
       </button>
 
@@ -170,31 +208,19 @@
 
         <div class="form-group">
           <label for="checkRegistrationId">Registration ID</label>
-          <input
-            type="text"
-            id="checkRegistrationId"
-            placeholder="Enter Registration ID"
-            required
-          >
+          <input type="text" id="checkRegistrationId"
+            placeholder="Enter Registration ID" required>
         </div>
 
         <div class="form-group">
           <label for="checkEmail">Email Address</label>
-          <input
-            type="email"
-            id="checkEmail"
-            placeholder="Enter registered email"
-            required
-          >
+          <input type="email" id="checkEmail"
+            placeholder="Enter registered email" required>
         </div>
 
         <div id="statusCheckError" class="error-message hidden"></div>
 
-        <button
-          type="submit"
-          id="checkStatusBtn"
-          class="primary-btn"
-        >
+        <button type="submit" id="checkStatusBtn" class="primary-btn">
           Check Status
         </button>
 
@@ -204,21 +230,15 @@
 
         <h3>Application Information</h3>
 
-        <p>
-          <strong>Registration ID:</strong>
-          <span id="resultRegistrationId"></span>
-        </p>
+        <p><strong>Registration ID:</strong>
+          <span id="resultRegistrationId"></span></p>
 
-        <p>
-          <strong>Status:</strong>
-          <span id="resultStatus"></span>
-        </p>
+        <p><strong>Status:</strong>
+          <span id="resultStatus"></span></p>
 
         <div id="studentIdResult" class="hidden">
-          <p>
-            <strong>Student ID:</strong>
-            <span id="resultStudentId"></span>
-          </p>
+          <p><strong>Student ID:</strong>
+            <span id="resultStudentId"></span></p>
         </div>
 
         <p id="statusInformation"></p>
@@ -231,20 +251,20 @@
 
   <!-- FOOTER -->
   <footer class="main-footer">
-
-    <p>
-      &copy; 2026 Dedu Secondary School. All Rights Reserved.
-    </p>
-
-    <p>
-      Student Registration System
-    </p>
-
-    <a href="admin.html" class="admin-login-link">
-      Admin Login
-    </a>
-
+    <p>&copy; 2026 Dedu Secondary School. All Rights Reserved.</p>
+    <p>Student Registration System</p>
   </footer>
+
+  <!-- FLOATING CIRCULAR ADMIN LOGIN -->
+  <a href="admin.html"
+     class="admin-login-link"
+     aria-label="Open Admin Login"
+     title="Admin Login">
+
+    <span class="admin-icon">🔐</span>
+    <span>ADMIN</span>
+
+  </a>
 
 </body>
 </html>
