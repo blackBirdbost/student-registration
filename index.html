@@ -1,405 +1,663 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123b65">
+/* =====================================================
+   DEDU SECONDARY SCHOOL
+   STUDENT REGISTRATION + STATUS CHECKER
+===================================================== */
 
-  <meta
-    name="description"
-    content="Official student registration portal of Dedu Secondary School."
-  >
 
-  <title>Dedu Secondary School | Student Portal</title>
+// 1. SUPABASE CONFIGURATION
 
-  <link rel="stylesheet" href="style.css?v=7">
+const SUPABASE_URL =
+  "https://jlmrsnbpavxgugjzjrde.supabase.co";
 
-  <!-- SUPABASE -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+const SUPABASE_KEY =
+  "sb_publishable_M1wE0gEnYzCTE-SnFlbU1A_O03aaGxr";
 
-  <!-- REGISTRATION AND STATUS CHECKING -->
-  <script src="script.js?v=9" defer></script>
-</head>
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-<body>
 
-  <!-- HEADER -->
+// 2. GET HTML ELEMENTS
 
-  <header class="main-header">
+const getElement = (id) =>
+  document.getElementById(id);
 
-    <div class="school-logo">DS</div>
 
-    <div>
-      <h1>Dedu Secondary School</h1>
-      <p>Student Registration Portal</p>
-    </div>
+// REGISTRATION ELEMENTS
 
-  </header>
+const registrationForm =
+  getElement("registrationForm");
 
+const fullNameInput =
+  getElement("fullName");
 
-  <main class="container">
+const emailInput =
+  getElement("email");
 
-    <!-- =====================================
-         STUDENT REGISTRATION
-    ====================================== -->
+const phoneInput =
+  getElement("phoneNumber");
 
-    <section class="registration-section">
+const gradeInput =
+  getElement("grade");
 
-      <div class="section-heading">
+const streamInput =
+  getElement("stream");
 
-        <h2>Student Registration</h2>
+const streamContainer =
+  getElement("streamContainer");
 
-        <p>
-          Complete the form below to register at
-          Dedu Secondary School.
-        </p>
+const sectionInput =
+  getElement("section");
 
-      </div>
+const registerBtn =
+  getElement("registerBtn");
 
+const registrationError =
+  getElement("registrationError");
 
-      <form id="registrationForm">
+const registrationMessage =
+  getElement("registrationMessage");
 
-        <!-- FULL NAME -->
+const successStudentName =
+  getElement("successStudentName");
 
-        <div class="form-group">
+const successGrade =
+  getElement("successGrade");
 
-          <label for="fullName">Full Name</label>
+const successStream =
+  getElement("successStream");
 
-          <input
-            type="text"
-            id="fullName"
-            name="fullName"
-            placeholder="Enter your full name"
-            minlength="3"
-            maxlength="50"
-            autocomplete="name"
-            required
-          >
+const successSection =
+  getElement("successSection");
 
-          <small>
-            Enter your full name (3–50 characters).
-          </small>
+const successRegistrationId =
+  getElement("successRegistrationId");
 
-        </div>
+const registerAnotherBtn =
+  getElement("registerAnotherBtn");
 
 
-        <!-- EMAIL -->
+// STATUS CHECKER ELEMENTS
 
-        <div class="form-group">
+const statusCheckForm =
+  getElement("statusCheckForm");
 
-          <label for="email">Email Address</label>
+const checkRegistrationId =
+  getElement("checkRegistrationId");
 
-          <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="Enter your email address"
-            autocomplete="email"
-            required
-          >
+const checkEmail =
+  getElement("checkEmail");
 
-        </div>
+const checkStatusBtn =
+  getElement("checkStatusBtn");
 
+const statusCheckError =
+  getElement("statusCheckError");
 
-        <!-- PHONE -->
+const statusResult =
+  getElement("statusResult");
 
-        <div class="form-group">
+const resultRegistrationId =
+  getElement("resultRegistrationId");
 
-          <label for="phoneNumber">Phone Number</label>
+const resultStatus =
+  getElement("resultStatus");
 
-          <input
-            type="tel"
-            id="phoneNumber"
-            name="phoneNumber"
-            placeholder="09XXXXXXXX or +2519XXXXXXXX"
-            minlength="10"
-            maxlength="13"
-            inputmode="tel"
-            autocomplete="tel"
-            required
-          >
+const studentIdResult =
+  getElement("studentIdResult");
 
-          <small>
-            Accepted formats:
-            09XXXXXXXX, 07XXXXXXXX,
-            +2519XXXXXXXX or +2517XXXXXXXX.
-          </small>
+const resultStudentId =
+  getElement("resultStudentId");
 
-        </div>
+const statusInformation =
+  getElement("statusInformation");
 
 
-        <!-- GRADE -->
+// 3. POPULATE SECTIONS
 
-        <div class="form-group">
+function populateSections() {
 
-          <label for="grade">Select Grade</label>
+  sectionInput.innerHTML =
+    '<option value="">Choose Section</option>';
 
-          <select id="grade" name="grade" required>
+  for (let i = 65; i <= 90; i++) {
 
-            <option value="">Choose Grade</option>
+    const letter =
+      String.fromCharCode(i);
 
-            <option value="9">Grade 9</option>
+    const option =
+      document.createElement("option");
 
-            <option value="10">Grade 10</option>
+    option.value = letter;
 
-            <option value="11">Grade 11</option>
+    option.textContent =
+      "Section " + letter;
 
-            <option value="12">Grade 12</option>
+    sectionInput.appendChild(option);
 
-          </select>
+  }
 
-        </div>
+}
 
+populateSections();
 
-        <!-- STREAM -->
 
-        <div
-          class="form-group"
-          id="streamContainer"
-          style="display:none;"
-        >
+// 4. GRADE AND STREAM CONTROL
 
-          <label for="stream">Select Stream</label>
+function updateStreamVisibility() {
 
-          <select id="stream" name="stream">
+  const grade =
+    Number(gradeInput.value);
 
-            <option value="">Choose Stream</option>
+  if (grade === 11 || grade === 12) {
 
-            <option value="Social">Social</option>
+    streamContainer.style.display = "block";
 
-            <option value="Natural">Natural</option>
+    streamInput.required = true;
 
-          </select>
+  } else {
 
-        </div>
+    streamContainer.style.display = "none";
 
+    streamInput.required = false;
 
-        <!-- SECTION -->
+    streamInput.value = "";
 
-        <div class="form-group">
+  }
 
-          <label for="section">Select Section</label>
+}
 
-          <select id="section" name="section" required>
+gradeInput.addEventListener(
+  "change",
+  updateStreamVisibility
+);
 
-            <option value="">Choose Section</option>
+updateStreamVisibility();
 
-          </select>
 
-        </div>
+// 5. VALIDATION FUNCTIONS
 
+function validateFullName(name) {
 
-        <!-- ERROR MESSAGE -->
+  return /^[A-Za-z][A-Za-z\s'-]{1,48}[A-Za-z]$/.test(name);
 
-        <p
-          id="registrationError"
-          class="error-message"
-          role="alert"
-          style="display:none;"
-        ></p>
+}
 
 
-        <!-- REGISTER BUTTON -->
+function validateEmail(email) {
 
-        <button
-          type="submit"
-          id="registerBtn"
-          class="primary-btn"
-        >
-          Register Student
-        </button>
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-      </form>
+}
 
 
-      <!-- REGISTRATION SUCCESS -->
+function validatePhone(phone) {
 
-      <div
-        id="registrationMessage"
-        class="success-card"
-        aria-live="polite"
-        style="display:none;"
-      >
+  return /^(09|07)\d{8}$|^\+251[97]\d{8}$/.test(phone);
 
-        <div class="success-circle">✓</div>
+}
 
-        <h2>Registration Successful!</h2>
 
-        <p class="success-intro">Congratulations!</p>
+// 6. ERROR DISPLAY FUNCTIONS
 
-        <h3 id="successStudentName"></h3>
+function showRegistrationError(message) {
 
-        <p id="successGrade"></p>
+  registrationError.textContent = message;
 
-        <p id="successStream"></p>
+  registrationError.style.display = "block";
 
-        <p id="successSection"></p>
+}
 
 
-        <div class="registration-id-box">
+function clearRegistrationError() {
 
-          <p>Your Registration ID</p>
+  registrationError.textContent = "";
 
-          <h3 id="successRegistrationId"></h3>
+  registrationError.style.display = "none";
 
-          <p class="id-information">
-            Please keep this ID for future reference.
-          </p>
+}
 
-        </div>
 
+function showStatusError(message) {
 
-        <p class="success-footer">
-          Your registration application has been
-          submitted to
-          <strong>Dedu Secondary School</strong>.
-          Please wait for administrator approval.
-        </p>
+  statusCheckError.textContent = message;
 
+  statusCheckError.style.display = "block";
 
-        <button
-          type="button"
-          id="registerAnotherBtn"
-          class="primary-btn"
-        >
-          Register Another Student
-        </button>
+}
 
-      </div>
 
-    </section>
+function clearStatusError() {
 
+  statusCheckError.textContent = "";
 
-    <!-- =====================================
-         STUDENT STATUS CHECKER
-    ====================================== -->
+  statusCheckError.style.display = "none";
 
-    <section class="registration-section">
+}
 
-      <div class="section-heading">
 
-        <h2>Check Registration Status</h2>
+// 7. STUDENT REGISTRATION
 
-        <p>
-          Already registered?
-          Check your application status below.
-        </p>
+registrationForm.addEventListener(
+  "submit",
+  async function (event) {
 
-      </div>
+    event.preventDefault();
 
+    clearRegistrationError();
 
-      <form id="statusCheckForm">
+    const fullName =
+      fullNameInput.value.trim();
 
-        <!-- REGISTRATION ID -->
+    const email =
+      emailInput.value.trim().toLowerCase();
 
-        <div class="form-group">
+    const phoneNumber =
+      phoneInput.value.trim();
 
-          <label for="checkRegistrationId">
-            Registration ID
-          </label>
+    const grade =
+      Number(gradeInput.value);
 
-          <input
-            type="text"
-            id="checkRegistrationId"
-            name="registrationId"
-            placeholder="Enter your Registration ID"
-            required
-          >
+    const stream =
+      grade >= 11 ? streamInput.value : null;
 
-        </div>
+    const section =
+      sectionInput.value;
 
 
-        <!-- REGISTERED EMAIL -->
+    // VALIDATE FULL NAME
 
-        <div class="form-group">
+    if (!validateFullName(fullName)) {
 
-          <label for="checkEmail">
-            Registered Email Address
-          </label>
+      showRegistrationError(
+        "Enter a valid full name using 3–50 English letters."
+      );
 
-          <input
-            type="email"
-            id="checkEmail"
-            name="email"
-            placeholder="Enter your registered email"
-            required
-          >
+      return;
 
-        </div>
+    }
 
 
-        <!-- ERROR MESSAGE -->
+    // VALIDATE EMAIL
 
-        <p
-          id="statusCheckError"
-          class="error-message"
-          role="alert"
-          style="display:none;"
-        ></p>
+    if (!validateEmail(email)) {
 
+      showRegistrationError(
+        "Please enter a valid email address."
+      );
 
-        <!-- CHECK BUTTON -->
+      return;
 
-        <button
-          type="submit"
-          id="checkStatusBtn"
-          class="primary-btn"
-        >
-          Check My Status
-        </button>
+    }
 
-      </form>
 
+    // VALIDATE PHONE
 
-      <!-- STATUS RESULT -->
+    if (!validatePhone(phoneNumber)) {
 
-      <div
-        id="statusResult"
-        class="success-card"
-        aria-live="polite"
-        style="display:none;"
-      >
+      showRegistrationError(
+        "Enter a valid Ethiopian phone number."
+      );
 
-        <h2>Application Status</h2>
+      return;
 
-        <p>
-          Registration ID:
-          <strong id="resultRegistrationId"></strong>
-        </p>
+    }
 
-        <p>
-          Status:
-          <strong id="resultStatus"></strong>
-        </p>
 
-        <div id="studentIdResult" style="display:none;">
+    // VALIDATE GRADE
 
-          <p>Your Student ID:</p>
+    if (![9, 10, 11, 12].includes(grade)) {
 
-          <h3 id="resultStudentId"></h3>
+      showRegistrationError(
+        "Please select a valid grade."
+      );
 
-        </div>
+      return;
 
-        <p id="statusInformation"></p>
+    }
 
-      </div>
 
-    </section>
+    // VALIDATE STREAM
 
-  </main>
+    if (
+      (grade === 11 || grade === 12) &&
+      !["Social", "Natural"].includes(stream)
+    ) {
 
+      showRegistrationError(
+        "Please select Social or Natural stream."
+      );
 
-  <!-- FOOTER -->
+      return;
 
-  <footer class="main-footer">
+    }
 
-    <p>
-      © 2026 Dedu Secondary School.
-      Student Registration Portal.
-    </p>
 
-  </footer>
+    // VALIDATE SECTION
 
-</body>
-</html>
+    if (!/^[A-Z]$/.test(section)) {
+
+      showRegistrationError(
+        "Please select a valid section."
+      );
+
+      return;
+
+    }
+
+
+    registerBtn.disabled = true;
+
+    registerBtn.textContent =
+      "Submitting...";
+
+
+    try {
+
+      // CALL SUPABASE REGISTRATION FUNCTION
+
+      const { data, error } =
+        await supabaseClient.rpc(
+          "register_student",
+          {
+            p_full_name: fullName,
+            p_email: email,
+            p_grade: grade,
+            p_stream: stream,
+            p_section: section,
+            p_phone_number: phoneNumber
+          }
+        );
+
+
+      if (error) {
+
+        throw error;
+
+      }
+
+
+      // EXTRACT REGISTRATION ID
+
+      let registrationId = null;
+
+      if (typeof data === "string") {
+
+        registrationId = data;
+
+      } else if (Array.isArray(data)) {
+
+        registrationId =
+          data[0]?.registration_id ??
+          data[0]?.register_student ??
+          data[0]?.id;
+
+      } else if (data && typeof data === "object") {
+
+        registrationId =
+          data.registration_id ??
+          data.register_student ??
+          data.id;
+
+      }
+
+
+      if (!registrationId) {
+
+        throw new Error(
+          "Registration ID was not returned by the database."
+        );
+
+      }
+
+
+      // DISPLAY STUDENT INFORMATION
+
+      successStudentName.textContent =
+        fullName;
+
+      successGrade.textContent =
+        "Grade: " + grade;
+
+      successStream.textContent =
+        "Stream: " + (stream || "Not applicable");
+
+      successSection.textContent =
+        "Section: " + section;
+
+      successRegistrationId.textContent =
+        registrationId;
+
+
+      // SHOW SUCCESS MESSAGE
+
+      registrationForm.style.display = "none";
+
+      registrationMessage.style.display = "block";
+
+      registrationMessage.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+
+    } catch (error) {
+
+      console.error(
+        "Registration error:",
+        error
+      );
+
+      showRegistrationError(
+        error.message ||
+        "Registration failed. Please try again."
+      );
+
+    } finally {
+
+      registerBtn.disabled = false;
+
+      registerBtn.textContent =
+        "Register Student";
+
+    }
+
+  }
+);
+
+
+// 8. REGISTER ANOTHER STUDENT
+
+registerAnotherBtn.addEventListener(
+  "click",
+  function () {
+
+    registrationForm.reset();
+
+    clearRegistrationError();
+
+    registrationMessage.style.display = "none";
+
+    registrationForm.style.display = "block";
+
+    updateStreamVisibility();
+
+    registrationForm.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  }
+);
+
+
+// 9. CHECK REGISTRATION STATUS
+
+statusCheckForm.addEventListener(
+  "submit",
+  async function (event) {
+
+    event.preventDefault();
+
+    clearStatusError();
+
+    statusResult.style.display = "none";
+
+    studentIdResult.style.display = "none";
+
+
+    const registrationId =
+      checkRegistrationId.value.trim();
+
+    const email =
+      checkEmail.value.trim().toLowerCase();
+
+
+    if (!registrationId || !validateEmail(email)) {
+
+      showStatusError(
+        "Please enter your Registration ID and a valid email address."
+      );
+
+      return;
+
+    }
+
+
+    checkStatusBtn.disabled = true;
+
+    checkStatusBtn.textContent =
+      "Checking...";
+
+
+    try {
+
+      // CALL SUPABASE STATUS FUNCTION
+
+      const { data, error } =
+        await supabaseClient.rpc(
+          "check_registration_status",
+          {
+            p_registration_id: registrationId,
+            p_email: email
+          }
+        );
+
+
+      if (error) {
+
+        throw error;
+
+      }
+
+
+      // CHECK RESPONSE
+
+      if (!data || data.length === 0) {
+
+        showStatusError(
+          "No matching application found. Check your Registration ID and email address."
+        );
+
+        return;
+
+      }
+
+
+      const student = data[0];
+
+      const status =
+        String(student.application_status).toLowerCase();
+
+
+      // DISPLAY RESULT
+
+      resultRegistrationId.textContent =
+        registrationId;
+
+      resultStatus.textContent =
+        status.toUpperCase();
+
+
+      // STATUS INFORMATION
+
+      if (status === "pending") {
+
+        statusInformation.textContent =
+          "Your application is waiting for administrator approval.";
+
+      } else if (status === "approved") {
+
+        statusInformation.textContent =
+          "Congratulations! Your application has been approved.";
+
+        if (student.assigned_student_id) {
+
+          resultStudentId.textContent =
+            student.assigned_student_id;
+
+          studentIdResult.style.display = "block";
+
+        }
+
+      } else if (status === "rejected") {
+
+        statusInformation.textContent =
+          "Your application was not approved. Please contact the school administration.";
+
+      } else {
+
+        statusInformation.textContent =
+          "Your application status is currently unavailable.";
+
+      }
+
+
+      statusResult.style.display = "block";
+
+      statusResult.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+
+    } catch (error) {
+
+      console.error(
+        "Status checking error:",
+        error
+      );
+
+      showStatusError(
+        "Unable to check your status. Please try again."
+      );
+
+    } finally {
+
+      checkStatusBtn.disabled = false;
+
+      checkStatusBtn.textContent =
+        "Check My Status";
+
+    }
+
+  }
+);
+
+
+// 10. INITIAL PAGE STATE
+
+registrationMessage.style.display = "none";
+
+registrationError.style.display = "none";
+
+statusResult.style.display = "none";
+
+statusCheckError.style.display = "none";
+
+
+console.log(
+  "Dedu Secondary School Portal Ready."
+);
