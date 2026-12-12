@@ -7,10 +7,10 @@
 
   <title>Dedu Secondary School | Student Registration</title>
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="script.js" defer></script>
+  <script src="script.js?v=3" defer></script>
 </head>
 
 <body>
@@ -24,8 +24,6 @@
   </header>
 
   <main class="container">
-
-    <!-- STUDENT REGISTRATION -->
 
     <section class="registration-section">
 
@@ -62,9 +60,7 @@
 
         <div class="form-group" id="streamContainer"
           style="display:none;">
-
           <label for="stream">Select Stream</label>
-
           <select id="stream">
             <option value="">Choose Stream</option>
             <option value="Social">Social</option>
@@ -81,17 +77,13 @@
 
         <p id="registrationError" class="error-message"></p>
 
-        <button type="submit" id="registerBtn"
-          class="primary-btn">
+        <button type="submit" id="registerBtn" class="primary-btn">
           Register Student
         </button>
 
       </form>
 
-      <!-- SUCCESS CARD -->
-
-      <div id="registrationMessage"
-        class="success-card hidden">
+      <div id="registrationMessage" class="success-card hidden">
 
         <div class="success-circle">✓</div>
 
@@ -116,16 +108,13 @@
           <strong>Dedu Secondary School</strong>.
         </p>
 
-        <button type="button" id="registerAnotherBtn"
-          class="primary-btn">
+        <button type="button" id="registerAnotherBtn" class="primary-btn">
           Register Another Student
         </button>
 
       </div>
 
     </section>
-
-    <!-- ADMIN LOGIN -->
 
     <section id="adminLoginSection" class="admin-section">
 
@@ -158,10 +147,7 @@
 
     </section>
 
-    <!-- ADMIN DASHBOARD -->
-
-    <section id="dashboardSection"
-      class="dashboard-section hidden">
+    <section id="dashboardSection" class="dashboard-section hidden">
 
       <div class="dashboard-header">
         <div>
@@ -173,8 +159,6 @@
           Logout
         </button>
       </div>
-
-      <!-- STATISTICS -->
 
       <div class="statistics-grid">
 
@@ -215,8 +199,6 @@
 
       </div>
 
-      <!-- STUDENT MANAGEMENT -->
-
       <div class="student-management">
 
         <div class="management-heading">
@@ -224,8 +206,6 @@
             All Students - Alphabetical Order
           </h2>
         </div>
-
-        <!-- SEARCH AND FILTERS -->
 
         <div class="filter-grid">
 
@@ -278,23 +258,17 @@
 
         </div>
 
-        <!-- REFRESH AND CSV EXPORT -->
-
         <div class="management-actions">
 
-          <button type="button" id="refreshBtn"
-            class="primary-btn">
+          <button type="button" id="refreshBtn" class="primary-btn">
             🔄 Refresh Students
           </button>
 
-          <button type="button" id="exportCsvBtn"
-            class="primary-btn">
+          <button type="button" id="exportCsvBtn" class="primary-btn">
             📥 Export CSV
           </button>
 
         </div>
-
-        <!-- STUDENT RECORDS -->
 
         <div id="studentList" class="student-list">
           <p>Login to view registered students.</p>
@@ -314,4 +288,4 @@
   </footer>
 
 </body>
-</html>
+                                         </html>
