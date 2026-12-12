@@ -6,192 +6,497 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#123b65">
 
+  <meta
+    name="description"
+    content="Dedu Secondary School Administrator Dashboard"
+  >
+
   <title>Dedu Secondary School | Admin Dashboard</title>
 
-  <link rel="stylesheet" href="style.css?v=6">
+  <!-- WEBSITE DESIGN -->
+  <link rel="stylesheet" href="style.css?v=7">
 
+  <!-- SUPABASE LIBRARY -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="admin.js?v=1" defer></script>
+
+  <!-- ADMIN JAVASCRIPT -->
+  <script src="admin.js?v=2" defer></script>
 </head>
 
 <body>
 
-<header class="main-header">
-  <div class="school-logo">DS</div>
+  <!-- =========================================
+       SCHOOL HEADER
+  ========================================== -->
 
-  <div>
-    <h1>Dedu Secondary School</h1>
-    <p>School Administration Portal</p>
-  </div>
-</header>
+  <header class="main-header">
 
-<main class="container">
+    <div class="school-logo">DS</div>
 
-  <!-- ADMIN LOGIN -->
-
-  <section id="adminLoginSection" class="registration-section">
-
-    <h2>Administrator Login</h2>
-
-    <p>Authorized school administrators only.</p>
-
-    <form id="loginForm">
-
-      <label for="adminEmail">Admin Email</label>
-
-      <input
-        type="email"
-        id="adminEmail"
-        placeholder="Enter administrator email"
-        required
-      >
-
-      <label for="adminPassword">Password</label>
-
-      <input
-        type="password"
-        id="adminPassword"
-        placeholder="Enter password"
-        required
-      >
-
-      <p id="loginMessage" class="error-message"></p>
-
-      <button type="submit">Login</button>
-
-    </form>
-
-  </section>
-
-
-  <!-- ADMIN DASHBOARD -->
-
-  <section id="dashboardSection" class="dashboard-section hidden">
-
-    <div class="dashboard-header">
-      <div>
-        <h2>Admin Dashboard</h2>
-        <p>Manage Dedu Secondary School students.</p>
-      </div>
-
-      <button id="logoutBtn" class="logout-btn" type="button">
-        Logout
-      </button>
+    <div>
+      <h1>Dedu Secondary School</h1>
+      <p>School Administration Portal</p>
     </div>
 
+  </header>
 
-    <!-- STATISTICS -->
 
-    <div class="stats-grid">
+  <main class="container">
 
-      <div class="stat-card" id="totalStudentsCard">
-        <h3>Total Students</h3>
-        <p id="totalStudents">0</p>
+    <!-- =========================================
+         ADMIN LOGIN
+    ========================================== -->
+
+    <section
+      id="adminLoginSection"
+      class="registration-section"
+    >
+
+      <div class="section-heading">
+
+        <h2>Administrator Login</h2>
+
+        <p>
+          Authorized school administrators only.
+          Please log in to manage student records.
+        </p>
+
       </div>
 
-      <div class="stat-card">
-        <h3>Grade 9</h3>
-        <p id="grade9Count">0</p>
-      </div>
+      <form id="loginForm">
 
-      <div class="stat-card">
-        <h3>Grade 10</h3>
-        <p id="grade10Count">0</p>
-      </div>
+        <!-- ADMIN EMAIL -->
 
-      <div class="stat-card">
-        <h3>Grade 11</h3>
-        <p id="grade11Count">0</p>
-      </div>
+        <div class="form-group">
 
-      <div class="stat-card">
-        <h3>Grade 12</h3>
-        <p id="grade12Count">0</p>
-      </div>
+          <label for="adminEmail">
+            Admin Email
+          </label>
 
-      <div class="stat-card">
-        <h3>Social Stream</h3>
-        <p id="socialCount">0</p>
-      </div>
+          <input
+            type="email"
+            id="adminEmail"
+            placeholder="Enter administrator email"
+            autocomplete="username"
+            required
+          >
 
-      <div class="stat-card">
-        <h3>Natural Stream</h3>
-        <p id="naturalCount">0</p>
-      </div>
-
-    </div>
+        </div>
 
 
-    <!-- PENDING APPLICATIONS -->
+        <!-- ADMIN PASSWORD -->
 
-    <section class="registration-section">
+        <div class="form-group">
 
-      <h2>Pending Applications</h2>
+          <label for="adminPassword">
+            Password
+          </label>
 
-      <p>Review applications and verify students through school records.</p>
+          <input
+            type="password"
+            id="adminPassword"
+            placeholder="Enter password"
+            autocomplete="current-password"
+            required
+          >
 
-      <button id="refreshPendingBtn" type="button">
-        Refresh Applications
-      </button>
+        </div>
 
-      <div id="pendingStudents">
-        Loading applications...
-      </div>
+
+        <!-- LOGIN MESSAGE -->
+
+        <p
+          id="loginMessage"
+          class="error-message"
+          role="alert"
+        ></p>
+
+
+        <!-- LOGIN BUTTON -->
+
+        <button
+          type="submit"
+          class="primary-btn"
+        >
+          Login to Dashboard
+        </button>
+
+      </form>
 
     </section>
 
 
-    <!-- APPROVED STUDENTS -->
+    <!-- =========================================
+         ADMIN DASHBOARD
+    ========================================== -->
 
-    <section class="registration-section">
+    <section
+      id="dashboardSection"
+      class="dashboard-section hidden"
+    >
 
-      <h2 id="listHeading">Approved Students</h2>
+      <!-- DASHBOARD HEADER -->
 
-      <input
-        type="search"
-        id="searchInput"
-        placeholder="Search name, email, phone or Student ID"
-      >
+      <div class="dashboard-header">
 
-      <select id="gradeFilter">
-        <option value="">All Grades</option>
-        <option value="9">Grade 9</option>
-        <option value="10">Grade 10</option>
-        <option value="11">Grade 11</option>
-        <option value="12">Grade 12</option>
-      </select>
+        <div>
 
-      <select id="streamFilter">
-        <option value="">All Streams</option>
-        <option value="Social">Social</option>
-        <option value="Natural">Natural</option>
-      </select>
+          <h2>Admin Dashboard</h2>
 
-      <select id="sectionFilter">
-        <option value="">All Sections</option>
-      </select>
+          <p>
+            Manage Dedu Secondary School students.
+          </p>
 
-      <button id="refreshBtn" type="button">
-        Refresh Students
-      </button>
+        </div>
 
-      <button id="exportCsvBtn" type="button">
-        Export CSV
-      </button>
+        <button
+          id="logoutBtn"
+          class="logout-btn"
+          type="button"
+        >
+          Logout
+        </button>
 
-      <div id="studentList">
-        Loading students...
       </div>
+
+
+      <!-- =====================================
+           STATISTICS
+      ====================================== -->
+
+      <section class="stats-grid">
+
+        <!-- TOTAL STUDENTS -->
+
+        <div
+          class="stat-card"
+          id="totalStudentsCard"
+        >
+
+          <h3>Total Students</h3>
+
+          <p id="totalStudents">0</p>
+
+        </div>
+
+
+        <!-- GRADE 9 -->
+
+        <div class="stat-card">
+
+          <h3>Grade 9</h3>
+
+          <p id="grade9Count">0</p>
+
+        </div>
+
+
+        <!-- GRADE 10 -->
+
+        <div class="stat-card">
+
+          <h3>Grade 10</h3>
+
+          <p id="grade10Count">0</p>
+
+        </div>
+
+
+        <!-- GRADE 11 -->
+
+        <div class="stat-card">
+
+          <h3>Grade 11</h3>
+
+          <p id="grade11Count">0</p>
+
+        </div>
+
+
+        <!-- GRADE 12 -->
+
+        <div class="stat-card">
+
+          <h3>Grade 12</h3>
+
+          <p id="grade12Count">0</p>
+
+        </div>
+
+
+        <!-- SOCIAL STREAM -->
+
+        <div class="stat-card">
+
+          <h3>Social Stream</h3>
+
+          <p id="socialCount">0</p>
+
+        </div>
+
+
+        <!-- NATURAL STREAM -->
+
+        <div class="stat-card">
+
+          <h3>Natural Stream</h3>
+
+          <p id="naturalCount">0</p>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================
+           PENDING APPLICATIONS
+      ====================================== -->
+
+      <section class="registration-section">
+
+        <div class="section-heading">
+
+          <h2>Pending Applications</h2>
+
+          <p>
+            Review student applications before approval.
+          </p>
+
+        </div>
+
+
+        <!-- REFRESH PENDING APPLICATIONS -->
+
+        <div class="management-actions">
+
+          <button
+            id="refreshPendingBtn"
+            class="primary-btn"
+            type="button"
+          >
+            Refresh Applications
+          </button>
+
+        </div>
+
+
+        <!-- PENDING STUDENTS -->
+
+        <div
+          id="pendingStudents"
+          class="student-list"
+          aria-live="polite"
+        >
+
+          <p>Login to view pending applications.</p>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================
+           APPROVED STUDENT MANAGEMENT
+      ====================================== -->
+
+      <section class="registration-section">
+
+        <div class="management-heading">
+
+          <h2 id="listHeading">
+            All Approved Students
+          </h2>
+
+          <p>
+            Search, filter, edit, delete and export approved student records.
+          </p>
+
+        </div>
+
+
+        <!-- SEARCH AND FILTERS -->
+
+        <div class="filter-grid">
+
+          <!-- SEARCH -->
+
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search name, email, phone, Student ID or Registration ID"
+            aria-label="Search students"
+          >
+
+
+          <!-- GRADE FILTER -->
+
+          <select
+            id="gradeFilter"
+            aria-label="Filter by grade"
+          >
+
+            <option value="">All Grades</option>
+
+            <option value="9">Grade 9</option>
+
+            <option value="10">Grade 10</option>
+
+            <option value="11">Grade 11</option>
+
+            <option value="12">Grade 12</option>
+
+          </select>
+
+
+          <!-- STREAM FILTER -->
+
+          <select
+            id="streamFilter"
+            aria-label="Filter by stream"
+          >
+
+            <option value="">All Streams</option>
+
+            <option value="Social">Social</option>
+
+            <option value="Natural">Natural</option>
+
+          </select>
+
+
+          <!-- SECTION FILTER -->
+
+          <select
+            id="sectionFilter"
+            aria-label="Filter by section"
+          >
+
+            <option value="">All Sections</option>
+
+            <option value="A">Section A</option>
+
+            <option value="B">Section B</option>
+
+            <option value="C">Section C</option>
+
+            <option value="D">Section D</option>
+
+            <option value="E">Section E</option>
+
+            <option value="F">Section F</option>
+
+            <option value="G">Section G</option>
+
+            <option value="H">Section H</option>
+
+            <option value="I">Section I</option>
+
+            <option value="J">Section J</option>
+
+            <option value="K">Section K</option>
+
+            <option value="L">Section L</option>
+
+            <option value="M">Section M</option>
+
+            <option value="N">Section N</option>
+
+            <option value="O">Section O</option>
+
+            <option value="P">Section P</option>
+
+            <option value="Q">Section Q</option>
+
+            <option value="R">Section R</option>
+
+            <option value="S">Section S</option>
+
+            <option value="T">Section T</option>
+
+            <option value="U">Section U</option>
+
+            <option value="V">Section V</option>
+
+            <option value="W">Section W</option>
+
+            <option value="X">Section X</option>
+
+            <option value="Y">Section Y</option>
+
+            <option value="Z">Section Z</option>
+
+          </select>
+
+        </div>
+
+
+        <!-- =================================
+             MANAGEMENT ACTIONS
+        ================================== -->
+
+        <div class="management-actions">
+
+          <!-- REFRESH STUDENTS -->
+
+          <button
+            id="refreshBtn"
+            class="primary-btn"
+            type="button"
+          >
+            Refresh Students
+          </button>
+
+
+          <!-- EXPORT CSV -->
+
+          <button
+            id="exportCsvBtn"
+            class="primary-btn"
+            type="button"
+          >
+            Export CSV
+          </button>
+
+        </div>
+
+
+        <!-- =================================
+             APPROVED STUDENT LIST
+        ================================== -->
+
+        <div
+          id="studentList"
+          class="student-list"
+          aria-live="polite"
+        >
+
+          <p>Login to view approved students.</p>
+
+        </div>
+
+      </section>
 
     </section>
 
-  </section>
+  </main>
 
-</main>
 
-<footer class="main-footer">
-  <p>© 2026 Dedu Secondary School. All Rights Reserved.</p>
-</footer>
+  <!-- =========================================
+       FOOTER
+  ========================================== -->
+
+  <footer class="main-footer">
+
+    <p>
+      © 2026 Dedu Secondary School.
+      All Rights Reserved.
+    </p>
+
+    <p>
+      Student Management System
+    </p>
+
+  </footer>
 
 </body>
 </html>
