@@ -9,7 +9,7 @@
 
   <title>Dedu Secondary School | Student Registration</title>
 
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=14">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js?v=12" defer></script>
@@ -19,17 +19,20 @@
 
   <!-- SCHOOL HEADER -->
   <header class="main-header">
+
     <div class="school-logo">D</div>
 
     <div>
       <h1>Dedu Secondary School</h1>
       <p>Student Registration Portal</p>
     </div>
+
   </header>
+
 
   <main class="container">
 
-    <!-- REGISTRATION SECTION -->
+    <!-- STUDENT REGISTRATION -->
     <section class="registration-section">
 
       <div class="section-heading">
@@ -44,7 +47,6 @@
 
       <form id="registrationForm">
 
-        <!-- FULL NAME -->
         <div class="form-group">
           <label for="fullName">Full Name</label>
 
@@ -58,7 +60,7 @@
           >
         </div>
 
-        <!-- EMAIL -->
+
         <div class="form-group">
           <label for="email">Email Address</label>
 
@@ -70,7 +72,7 @@
           >
         </div>
 
-        <!-- PHONE NUMBER -->
+
         <div class="form-group">
           <label for="phoneNumber">Phone Number</label>
 
@@ -84,7 +86,7 @@
           <small>Enter an Ethiopian phone number.</small>
         </div>
 
-        <!-- GENDER -->
+
         <div class="form-group">
           <label for="gender">Gender</label>
 
@@ -95,7 +97,7 @@
           </select>
         </div>
 
-        <!-- GRADE -->
+
         <div class="form-group">
           <label for="grade">Grade</label>
 
@@ -108,7 +110,8 @@
           </select>
         </div>
 
-        <!-- STREAM: ONLY FOR GRADES 11 AND 12 -->
+
+        <!-- STREAM -->
         <div class="form-group" id="streamContainer" hidden>
 
           <label for="stream">Stream</label>
@@ -124,6 +127,7 @@
           </small>
 
         </div>
+
 
         <!-- SECTION -->
         <div class="form-group">
@@ -160,12 +164,14 @@
           </select>
         </div>
 
+
         <!-- ERROR MESSAGE -->
         <p
           id="registrationError"
           class="error-message"
           role="alert">
         </p>
+
 
         <!-- SUBMIT -->
         <button
@@ -178,6 +184,7 @@
       </form>
 
     </section>
+
 
     <!-- REGISTRATION SUCCESS -->
     <section id="successCard" class="success-card" hidden>
@@ -219,6 +226,7 @@
 
     </section>
 
+
     <!-- APPLICATION STATUS CHECKER -->
     <section class="registration-section">
 
@@ -229,6 +237,7 @@
           Check your registration using your Registration ID and email.
         </p>
       </div>
+
 
       <form id="statusCheckForm">
 
@@ -247,6 +256,7 @@
 
         </div>
 
+
         <div class="form-group">
 
           <label for="checkEmail">Email Address</label>
@@ -260,11 +270,13 @@
 
         </div>
 
+
         <p
           id="statusCheckError"
           class="error-message"
           role="alert">
         </p>
+
 
         <button
           type="submit"
@@ -274,6 +286,7 @@
         </button>
 
       </form>
+
 
       <!-- STATUS RESULT -->
       <div id="statusResult" class="success-card" hidden>
@@ -300,13 +313,17 @@
 
   </main>
 
+
   <!-- FOOTER -->
   <footer class="main-footer">
+
     <p>
       © 2026 Dedu Secondary School.
       All rights reserved.
     </p>
+
   </footer>
+
 
   <!-- ADMIN LOGIN LINK -->
   <a
