@@ -1,373 +1,223 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123b65">
-
-  <title>Dedu Secondary School | Admin Dashboard</title>
-
-  <link rel="stylesheet" href="style.css?v=14">
-
+  <title>Admin Panel · EduQuiz</title>
+  <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="admin.js?v=3" defer></script>
 </head>
-
 <body>
-
-  <!-- ADMIN LOGIN -->
-  <section id="adminLoginSection" class="auth-section">
-
-    <div class="auth-card">
-
-      <div class="auth-header">
-
-        <div class="school-logo">D</div>
-
-        <h2>Dedu Secondary School</h2>
-
-        <p>Administrator Login</p>
-
+<div class="page">
+  <div class="card xwide">
+    <div class="row" style="justify-content: space-between; margin-bottom: 20px;">
+      <div>
+        <h2 class="gradient-text">Admin Control Panel</h2>
+        <p id="adminGreeting" style="font-size:14px">Verifying admin access...</p>
       </div>
-
-
-      <form id="loginForm">
-
-        <div class="form-group">
-
-          <label for="adminEmail">Email Address</label>
-
-          <input
-            type="email"
-            id="adminEmail"
-            placeholder="Enter administrator email"
-            required
-          >
-
-        </div>
-
-
-        <div class="form-group">
-
-          <label for="adminPassword">Password</label>
-
-          <input
-            type="password"
-            id="adminPassword"
-            placeholder="Enter password"
-            required
-          >
-
-        </div>
-
-
-        <p
-          id="loginMessage"
-          class="message"
-          role="alert">
-        </p>
-
-
-        <button
-          type="submit"
-          class="btn btn-primary full-width">
-          Login
-        </button>
-
-      </form>
-
-
-      <div class="auth-footer">
-
-        <a href="index.html">
-          ← Back to Student Registration
-        </a>
-
-      </div>
-
+      <button class="ghost small" onclick="logout()" style="width:auto">Logout</button>
     </div>
 
-  </section>
-
-
-  <!-- ADMIN DASHBOARD -->
-  <section id="dashboardSection" class="dashboard-section" hidden>
-
-    <!-- DASHBOARD HEADER -->
-    <header class="dashboard-header">
-
-      <div>
-
-        <h1>Dedu Secondary School</h1>
-
-        <p>Administrator Dashboard</p>
-
+    <div id="mainContent" class="hidden">
+      <!-- TABS -->
+      <div class="tabs">
+        <button class="tab active" id="tabBtnStudents" onclick="switchTab('students')">👥 Approve Students</button>
+        <button class="tab" id="tabBtnQuestions" onclick="switchTab('questions')">✍️ Manage Questions</button>
       </div>
 
-
-      <div class="dashboard-actions">
-
-        <button
-          type="button"
-          id="refreshBtn"
-          class="btn btn-primary">
-          Refresh Dashboard
-        </button>
-
-
-        <button
-          type="button"
-          id="logoutBtn"
-          class="btn btn-danger">
-          Logout
-        </button>
-
+      <!-- TAB 1: PENDING STUDENTS -->
+      <div id="tab-students">
+        <h3>Pending Approvals</h3>
+        <div id="pendingList"></div>
       </div>
 
-    </header>
-
-
-    <!-- STATISTICS -->
-    <section class="stats-section">
-
-      <div class="stats-grid">
-
-        <div
-          class="stat-card"
-          id="totalStudentsCard">
-
-          <h3>Total Approved Students</h3>
-
-          <p id="totalStudents">0</p>
-
-        </div>
-
-
-        <div class="stat-card">
-
-          <h3>Grade 9</h3>
-
-          <p id="grade9Count">0</p>
-
-        </div>
-
-
-        <div class="stat-card">
-
-          <h3>Grade 10</h3>
-
-          <p id="grade10Count">0</p>
-
-        </div>
-
-
-        <div class="stat-card">
-
-          <h3>Grade 11</h3>
-
-          <p id="grade11Count">0</p>
-
-        </div>
-
-
-        <div class="stat-card">
-
-          <h3>Grade 12</h3>
-
-          <p id="grade12Count">0</p>
-
-        </div>
-
-
-        <div class="stat-card">
-
-          <h3>Social Stream</h3>
-
-          <p id="socialCount">0</p>
-
-        </div>
-
-
-        <div class="stat-card">
-
-          <h3>Natural Stream</h3>
-
-          <p id="naturalCount">0</p>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- PENDING APPLICATIONS -->
-    <section class="dashboard-card">
-
-      <div class="section-heading">
-
-        <h2>Pending Applications</h2>
-
-        <button
-          type="button"
-          id="refreshPendingBtn"
-          class="btn btn-secondary">
-          Refresh Pending
-        </button>
-
-      </div>
-
-
-      <p>
-        Review student applications and approve or reject them.
-      </p>
-
-
-      <div id="pendingStudents" class="pending-list">
-
-        <p>No pending applications loaded.</p>
-
-      </div>
-
-    </section>
-
-
-    <!-- APPROVED STUDENTS -->
-    <section class="dashboard-card">
-
-      <div class="section-heading">
-
-        <h2 id="listHeading">Approved Students</h2>
-
-        <button
-          type="button"
-          id="exportCsvBtn"
-          class="btn btn-success">
-          Export CSV
-        </button>
-
-      </div>
-
-
-      <!-- FILTERS -->
-      <div class="filters-grid">
-
-        <div class="form-group">
-
-          <label for="gradeFilter">Filter by Grade</label>
-
-          <select id="gradeFilter">
-
-            <option value="">All Grades</option>
-
-            <option value="9">Grade 9</option>
-            <option value="10">Grade 10</option>
-            <option value="11">Grade 11</option>
-            <option value="12">Grade 12</option>
-
+      <!-- TAB 2: MANAGE QUESTIONS -->
+      <div id="tab-questions" class="hidden">
+        <h3>Add Questions (Bulk)</h3>
+        <p style="font-size:13px;color:var(--text-dim);margin-bottom:12px">
+          Format: <code>Question|Option1|Option2|Option3|Option4|CorrectOptionNumber(0-3)</code><br>
+          Example: <code>What is 2+2?|1|2|3|4|3</code>
+        </p>
+        
+        <div class="row">
+          <select id="qSubject"></select>
+          <select id="qType">
+            <option value="quiz">Quiz</option>
+            <option value="mid">Mid Exam</option>
+            <option value="final">Final Exam</option>
           </select>
-
         </div>
 
-
-        <div class="form-group">
-
-          <label for="streamFilter">Filter by Stream</label>
-
-          <select id="streamFilter">
-
-            <option value="">All Streams</option>
-
-            <option value="Social">Social</option>
-            <option value="Natural">Natural</option>
-
-          </select>
-
-        </div>
-
-
-        <div class="form-group">
-
-          <label for="sectionFilter">Filter by Section</label>
-
-          <select id="sectionFilter">
-
-            <option value="">All Sections</option>
-
-            <option value="A">Section A</option>
-            <option value="B">Section B</option>
-            <option value="C">Section C</option>
-            <option value="D">Section D</option>
-            <option value="E">Section E</option>
-            <option value="F">Section F</option>
-            <option value="G">Section G</option>
-            <option value="H">Section H</option>
-            <option value="I">Section I</option>
-            <option value="J">Section J</option>
-            <option value="K">Section K</option>
-            <option value="L">Section L</option>
-            <option value="M">Section M</option>
-            <option value="N">Section N</option>
-            <option value="O">Section O</option>
-            <option value="P">Section P</option>
-            <option value="Q">Section Q</option>
-            <option value="R">Section R</option>
-            <option value="S">Section S</option>
-            <option value="T">Section T</option>
-            <option value="U">Section U</option>
-            <option value="V">Section V</option>
-            <option value="W">Section W</option>
-            <option value="X">Section X</option>
-            <option value="Y">Section Y</option>
-            <option value="Z">Section Z</option>
-
-          </select>
-
-        </div>
-
-
-        <div class="form-group">
-
-          <label for="searchInput">Search Students</label>
-
-          <input
-            type="search"
-            id="searchInput"
-            placeholder="Search by name, email or ID"
-          >
-
-        </div>
-
+        <textarea id="qBulk" rows="8" placeholder="What is 2+2?|1|2|3|4|3"></textarea>
+        <button onclick="addQuestions()">🚀 Upload Questions</button>
+        <p id="qMsg" class="msg hidden"></p>
       </div>
+    </div>
 
+    <!-- BACK TO LOGIN LINK ADDED HERE -->
+    <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border);">
+      <a href="index.html" style="color: var(--text-dim); text-decoration: none; font-size: 14px; font-weight: 600; transition: color 0.2s;" onmouseover="this.style.color='var(--brand-1)'" onmouseout="this.style.color='var(--text-dim)'">
+        ⬅️ Back to Student Login
+      </a>
+    </div>
 
-      <!-- STUDENT RECORDS -->
-      <div class="table-container">
+  </div>
+</div>
 
-        <div id="studentList" class="student-list">
+<script src="app.js"></script>
+<script>
+// Initialize Page
+(async () => {
+  try {
+    const { data: { user }, error: authErr } = await supabase.auth.getUser();
+    
+    if (!user || authErr) {
+      location.href = 'index.html';
+      return;
+    }
 
-          <p>Loading student records...</p>
+    const { data: prof, error: profErr } = await supabase.from('profiles').select('*').eq('id', user.id).single();
+    
+    if (profErr || !prof) {
+      alert("Error loading profile. Please log in again.");
+      location.href = 'index.html';
+      return;
+    }
+    
+    // TEMPORARY ADMIN MAKER
+    if (prof.role !== 'admin') {
+      const makeAdmin = confirm("You are not an admin. Would you like to make this account the Admin right now?");
+      if (makeAdmin) {
+        await supabase.from('profiles').update({ role: 'admin', status: 'approved' }).eq('id', user.id);
+        alert("Success! You are now the Admin. Reloading...");
+        location.reload();
+        return;
+      } else {
+        location.href = 'dashboard.html';
+        return;
+      }
+    }
 
-        </div>
+    document.getElementById('adminGreeting').textContent = `Welcome, ${prof.full_name}`;
+    document.getElementById('mainContent').classList.remove('hidden');
+    
+    loadPendingStudents();
+    loadSubjects();
 
+  } catch (err) {
+    alert("A system error occurred: " + err.message);
+  }
+})();
+
+function switchTab(tab) {
+  document.getElementById('tabBtnStudents').classList.remove('active');
+  document.getElementById('tabBtnQuestions').classList.remove('active');
+  
+  if (tab === 'students') {
+    document.getElementById('tabBtnStudents').classList.add('active');
+    document.getElementById('tab-students').classList.remove('hidden');
+    document.getElementById('tab-questions').classList.add('hidden');
+  } else {
+    document.getElementById('tabBtnQuestions').classList.add('active');
+    document.getElementById('tab-students').classList.add('hidden');
+    document.getElementById('tab-questions').classList.remove('hidden');
+  }
+}
+
+async function loadPendingStudents() {
+  const { data: pending, error } = await supabase.from('profiles')
+    .select('*')
+    .eq('status', 'pending')
+    .order('created_at', { ascending: true });
+
+  const list = document.getElementById('pendingList');
+  
+  if (error) {
+     list.innerHTML = `<p style="color:red">Error loading students: ${error.message}</p>`;
+     return;
+  }
+
+  if (!pending || pending.length === 0) {
+    list.innerHTML = `<p style="padding:20px;text-align:center;color:var(--text-dim)">No pending students right now. 🎉</p>`;
+    return;
+  }
+
+  list.innerHTML = pending.map(p => `
+    <div class="pending-row" style="display:flex; gap:12px; align-items:center; padding:14px; background:var(--surface); border-radius:12px; margin-bottom:8px; flex-wrap:wrap">
+      <div style="flex:1;min-width:200px">
+        <b>${p.full_name}</b> · G${p.grade}${p.stream?` (${p.stream})`:''}<br>
+        <small style="color:var(--text-dim)">📞 ${p.phone} · ✉️ ${p.email}</small>
       </div>
+      <div style="display:flex; gap:8px;">
+        <button class="small success" onclick="approveStudent('${p.id}', 'approved')" style="margin:0">✅ Approve</button>
+        <button class="small danger" onclick="approveStudent('${p.id}', 'rejected')" style="margin:0">❌ Reject</button>
+      </div>
+    </div>
+  `).join('');
+}
 
-    </section>
+async function approveStudent(id, status) {
+  const { error } = await supabase.from('profiles').update({ status }).eq('id', id);
+  if (error) return alert(error.message);
+  loadPendingStudents();
+}
 
+async function loadSubjects() {
+  const { data: subs, error } = await supabase.from('subjects').select('*').order('grade');
+  if (error) return;
+  
+  const sel = document.getElementById('qSubject');
+  sel.innerHTML = subs.map(s => `<option value="${s.id}">G${s.grade} ${s.stream?`(${s.stream})`:''} — ${s.name}</option>`).join('');
+}
 
-    <!-- DASHBOARD FOOTER -->
-    <footer class="dashboard-footer">
+async function addQuestions() {
+  const subId = document.getElementById('qSubject').value;
+  const type = document.getElementById('qType').value;
+  const text = document.getElementById('qBulk').value.trim();
+  const msg = document.getElementById('qMsg');
 
-      <p>
-        © 2026 Dedu Secondary School.
-        Administrator Dashboard.
-      </p>
+  if (!text) return;
 
-    </footer>
+  const lines = text.split('\n');
+  const rows = [];
 
-  </section>
+  for (const line of lines) {
+    const parts = line.split('|').map(s => s.trim());
+    if (parts.length >= 6) {
+      rows.push({
+        subject_id: subId,
+        exam_type: type,
+        question_text: parts[0],
+        options: [parts[1], parts[2], parts[3], parts[4]],
+        correct_index: parseInt(parts[5])
+      });
+    }
+  }
 
+  if (rows.length === 0) {
+    msg.textContent = "Invalid format. Please check your lines.";
+    msg.className = "msg err";
+    msg.classList.remove('hidden');
+    return;
+  }
+
+  const { error } = await supabase.from('questions').insert(rows);
+
+  if (error) {
+    msg.textContent = error.message;
+    msg.className = "msg err";
+  } else {
+    msg.textContent = `✅ Successfully added ${rows.length} questions!`;
+    msg.className = "msg ok";
+    document.getElementById('qBulk').value = '';
+  }
+  msg.classList.remove('hidden');
+}
+
+async function logout() {
+  await supabase.auth.signOut();
+  location.href = 'index.html';
+}
+</script>
 </body>
 </html>
