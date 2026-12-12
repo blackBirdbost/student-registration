@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -39,21 +38,15 @@
 
         <div class="form-group">
           <label for="fullName">Full Name</label>
-          <input
-            type="text"
-            id="fullName"
+          <input type="text" id="fullName"
             placeholder="Enter your full name"
-            minlength="3"
-            required>
+            minlength="3" required>
         </div>
 
         <div class="form-group">
           <label for="email">Email Address</label>
-          <input
-            type="email"
-            id="email"
-            placeholder="Enter your email"
-            required>
+          <input type="email" id="email"
+            placeholder="Enter your email" required>
         </div>
 
         <div class="form-group">
@@ -67,9 +60,7 @@
           </select>
         </div>
 
-        <div
-          class="form-group"
-          id="streamContainer"
+        <div class="form-group" id="streamContainer"
           style="display:none;">
 
           <label for="stream">Select Stream</label>
@@ -79,12 +70,10 @@
             <option value="Social">Social</option>
             <option value="Natural">Natural</option>
           </select>
-
         </div>
 
         <div class="form-group">
           <label for="section">Select Section</label>
-
           <select id="section" required>
             <option value="">Choose Section</option>
           </select>
@@ -92,7 +81,8 @@
 
         <p id="registrationError" class="error-message"></p>
 
-        <button type="submit" id="registerBtn" class="primary-btn">
+        <button type="submit" id="registerBtn"
+          class="primary-btn">
           Register Student
         </button>
 
@@ -100,32 +90,25 @@
 
       <!-- SUCCESS CARD -->
 
-      <div id="registrationMessage" class="success-card hidden">
+      <div id="registrationMessage"
+        class="success-card hidden">
 
         <div class="success-circle">✓</div>
 
         <h2>Registration Successful!</h2>
-
         <p class="success-intro">Congratulations!</p>
 
         <h3 id="successStudentName"></h3>
-
         <p id="successGrade"></p>
-
         <p id="successStream"></p>
-
         <p id="successSection"></p>
 
         <div class="registration-id-box">
-
           <p>Your Registration ID</p>
-
           <h3 id="successRegistrationId"></h3>
-
           <p class="id-information">
             Please keep this ID for future reference.
           </p>
-
         </div>
 
         <p class="success-footer">
@@ -133,13 +116,9 @@
           <strong>Dedu Secondary School</strong>.
         </p>
 
-        <button
-          type="button"
-          id="registerAnotherBtn"
+        <button type="button" id="registerAnotherBtn"
           class="primary-btn">
-
           Register Another Student
-
         </button>
 
       </div>
@@ -159,22 +138,14 @@
 
         <div class="form-group">
           <label for="adminEmail">Admin Email</label>
-
-          <input
-            type="email"
-            id="adminEmail"
-            placeholder="Administrator email"
-            required>
+          <input type="email" id="adminEmail"
+            placeholder="Administrator email" required>
         </div>
 
         <div class="form-group">
           <label for="adminPassword">Password</label>
-
-          <input
-            type="password"
-            id="adminPassword"
-            placeholder="Enter password"
-            required>
+          <input type="password" id="adminPassword"
+            placeholder="Enter password" required>
         </div>
 
         <p id="loginMessage" class="error-message"></p>
@@ -189,7 +160,8 @@
 
     <!-- ADMIN DASHBOARD -->
 
-    <section id="dashboardSection" class="dashboard-section hidden">
+    <section id="dashboardSection"
+      class="dashboard-section hidden">
 
       <div class="dashboard-header">
         <div>
@@ -248,18 +220,16 @@
       <div class="student-management">
 
         <div class="management-heading">
-          <h2 id="listHeading">Registered Students</h2>
-
-          <button id="refreshBtn" class="secondary-btn">
-            Refresh
-          </button>
+          <h2 id="listHeading">
+            All Students - Alphabetical Order
+          </h2>
         </div>
+
+        <!-- SEARCH AND FILTERS -->
 
         <div class="filter-grid">
 
-          <input
-            type="search"
-            id="searchInput"
+          <input type="search" id="searchInput"
             placeholder="Search name, email or registration ID">
 
           <select id="gradeFilter">
@@ -308,6 +278,24 @@
 
         </div>
 
+        <!-- REFRESH AND CSV EXPORT -->
+
+        <div class="management-actions">
+
+          <button type="button" id="refreshBtn"
+            class="primary-btn">
+            🔄 Refresh Students
+          </button>
+
+          <button type="button" id="exportCsvBtn"
+            class="primary-btn">
+            📥 Export CSV
+          </button>
+
+        </div>
+
+        <!-- STUDENT RECORDS -->
+
         <div id="studentList" class="student-list">
           <p>Login to view registered students.</p>
         </div>
@@ -327,4 +315,3 @@
 
 </body>
 </html>
-
