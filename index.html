@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,26 +12,24 @@
   <link rel="stylesheet" href="style.css?v=12">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="script.js?v=10" defer></script>
+  <script src="script.js?v=11" defer></script>
 </head>
 
 <body>
 
   <!-- SCHOOL HEADER -->
   <header class="main-header">
-
     <div class="school-logo">D</div>
 
     <div>
       <h1>Dedu Secondary School</h1>
       <p>Student Registration Portal</p>
     </div>
-
   </header>
 
   <main class="container">
 
-    <!-- INTRODUCTION -->
+    <!-- REGISTRATION SECTION -->
     <section class="registration-section">
 
       <div class="section-heading">
@@ -43,12 +42,10 @@
         Make sure your information is correct before submitting.
       </p>
 
-      <!-- REGISTRATION FORM -->
       <form id="registrationForm">
 
         <div class="form-group">
           <label for="fullName">Full Name</label>
-
           <input
             type="text"
             id="fullName"
@@ -61,7 +58,6 @@
 
         <div class="form-group">
           <label for="email">Email Address</label>
-
           <input
             type="email"
             id="email"
@@ -72,17 +68,13 @@
 
         <div class="form-group">
           <label for="phoneNumber">Phone Number</label>
-
           <input
             type="tel"
             id="phoneNumber"
             placeholder="09XXXXXXXX or 07XXXXXXXX"
             required
           >
-
-          <small>
-            Enter an Ethiopian phone number.
-          </small>
+          <small>Enter an Ethiopian phone number.</small>
         </div>
 
         <div class="form-group">
@@ -97,17 +89,18 @@
           </select>
         </div>
 
-        <div class="form-group">
+        <!-- STREAM: ONLY FOR GRADES 11 AND 12 -->
+        <div class="form-group" id="streamContainer" hidden>
           <label for="stream">Stream</label>
 
-          <select id="stream" required>
+          <select id="stream">
             <option value="">Select Stream</option>
             <option value="Social">Social</option>
             <option value="Natural">Natural</option>
           </select>
 
           <small>
-            Stream selection is applicable to Grades 11 and 12.
+            Stream selection is required for Grades 11 and 12 only.
           </small>
         </div>
 
@@ -145,19 +138,14 @@
           </select>
         </div>
 
-        <!-- ERROR MESSAGE -->
-        <p
-          id="registrationError"
-          class="error-message"
-          role="alert"
-        ></p>
+        <p id="registrationError"
+           class="error-message"
+           role="alert"></p>
 
-        <!-- SUBMIT BUTTON -->
         <button
           type="submit"
           id="registerBtn"
-          class="primary-btn"
-        >
+          class="primary-btn">
           Submit Registration
         </button>
 
@@ -183,15 +171,12 @@
       <p id="successSection"></p>
 
       <div class="registration-id-box">
-
         <p>Your Registration ID</p>
-
         <h3 id="successRegistrationId"></h3>
 
         <p class="id-information">
           Keep this ID safe. You will need it to check your application.
         </p>
-
       </div>
 
       <p id="registrationMessage" class="success-footer"></p>
@@ -199,8 +184,7 @@
       <button
         type="button"
         id="registerAnotherBtn"
-        class="primary-btn"
-      >
+        class="primary-btn">
         Register Another Student
       </button>
 
@@ -220,7 +204,6 @@
       <form id="statusCheckForm">
 
         <div class="form-group">
-
           <label for="checkRegistrationId">
             Registration ID
           </label>
@@ -231,14 +214,10 @@
             placeholder="Enter your Registration ID"
             required
           >
-
         </div>
 
         <div class="form-group">
-
-          <label for="checkEmail">
-            Email Address
-          </label>
+          <label for="checkEmail">Email Address</label>
 
           <input
             type="email"
@@ -246,20 +225,16 @@
             placeholder="Enter your registered email"
             required
           >
-
         </div>
 
-        <p
-          id="statusCheckError"
-          class="error-message"
-          role="alert"
-        ></p>
+        <p id="statusCheckError"
+           class="error-message"
+           role="alert"></p>
 
         <button
           type="submit"
           id="checkStatusBtn"
-          class="primary-btn"
-        >
+          class="primary-btn">
           Check Status
         </button>
 
@@ -303,10 +278,11 @@
     href="admin.html"
     class="admin-login-link"
     title="Admin Login"
-    aria-label="Admin Login"
-  >
+    aria-label="Admin Login">
+
     <span class="admin-login-icon">🔐</span>
     <span>ADMIN LOGIN</span>
+
   </a>
 
 </body>
